@@ -822,33 +822,55 @@ visitLink.href=destination;
 visitLink.classList.add("show");
 }
  function startPopupCountdown(){
+
+  if(!destination){
+    hint.textContent = "No destination available.";
+    return;
+  }
+
   clearInterval(popupTimer);
 
   popupCountdown = 3;
   hint.textContent = "Opening in 3 seconds...";
 
   popupTimer = setInterval(()=>{
+
     popupCountdown--;
 
     if(popupCountdown <= 0){
+
       clearInterval(popupTimer);
 
-      if(destination){
-        window.location.href = destination;
+      const safeDestination = safeUrl(destination);
+
+      if(safeDestination){
+        window.open(
+          safeDestination,
+          "_blank",
+          "noopener,noreferrer"
+        );
       }
 
       hint.textContent = "Opening...";
+
     }else{
+
       hint.textContent =
         "Opening in " + popupCountdown + " seconds...";
+
     }
+
   },1000);
 }
 
 holder.onclick = startPopupCountdown;
-  visitLink.onclick = function(event){
+
+visitLink.onclick = function(event){
   event.preventDefault();
   startPopupCountdown();
+};
+
+popup.classList.add("show");
 };
 popup.classList.add("show");
 }catch(error){
