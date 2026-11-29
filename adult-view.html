@@ -201,7 +201,11 @@ async function loadPhoto(){
 
     const data = snap.data();
 
-    const safeImageUrl = safeHttpsUrl(data.imageUrl);
+const safeImageUrl = safeHttpsUrl(data.imageUrl);
+
+if(!safeImageUrl){
+  throw new Error("Unsafe image URL blocked.");
+}
 
 photo.src = safeImageUrl;
 photo.alt = data.title || "NUVIFLICKHUB Photo";
@@ -220,23 +224,20 @@ try{
 }
 
 downloadBtn.disabled = !downloadUrl;
-    }
 
-    photo.src = data.imageUrl;
-    photo.alt = data.title || "NUVIFLICKHUB Photo";
+// Each photo has its own password
+downloadPassword =
+  typeof data.downloadPassword === "string"
+    ? data.downloadPassword
+    : "";
 
-    title.textContent = data.title || "";
+copyPasswordBtn.disabled =
+  !downloadPassword.trim();
 
-    downloadUrl = data.downloadUrl || data.imageUrl;
-
-    // Each photo has its own password
-    downloadPassword =
-      typeof data.downloadPassword === "string"
-        ? data.downloadPassword
-        : "";
-
-    downloadBtn.disabled = false;
-
+if(!downloadPassword.trim()){
+  copyTimer.textContent =
+    "Password is not available for this photo.";
+}
     copyPasswordBtn.disabled =
       !downloadPassword.trim();
 
