@@ -1016,6 +1016,133 @@ $("downloadBackupBtn").addEventListener("click",async()=>{
  }
 });
  
+/* RESTORE BACKUP SYSTEM */
+
+$("restoreBackupBtn").addEventListener("click",async()=>{
+ const btn=$("restoreBackupBtn");
+ const fileInput=$("restoreBackupFile");
+ const file=fileInput.files[0];
+
+ try{
+  if(!isAdmin(auth.currentUser)){
+   throw new Error("Admin access required.");
+  }
+
+  if(!file){
+   throw new Error("Pehle backup JSON file select karo.");
+  }
+
+  message("backupMessage","Checking backup file...");
+
+  const backup=JSON.parse(await file.text());
+
+  if(
+   backup.app!=="NUVIFLICKHUB" ||
+   backup.type!=="FULL_BACKUP" ||
+   backup.version!==1 ||
+   !backup.data ||
+   !Array.isArray(backup.data.movies) ||
+   !Array.isArray(backup.data.adultPhotos)
+  ){
+   throw new Error("Invalid NUVIFLICKHUB backup file.");
+  }
+
+  const movies=backup.data.movies;
+  const photos=backup.data.adultPhotos;
+  const theme=backup.data.theme;
+  const popup=backup.data.popup;
+
+  const operations=[];
+
+  for(const item of movies){
+   if(!item || typeof item!=="object" || Array.isArray(item) || typeof item.id!=="string" || !item.id.trim() || item.id.includes("/")){
+    throw new Error("Backup mein invalid movie record mila.");
+   }
+   const {id,...data}=item;
+   operations.push({
+    ref:doc(db,"movies",id),
+    data
+   });
+  }
+
+  for(const item of photos){
+   if(!item || typeof item!=="object" || Array.isArray(item) || typeof item.id!=="string" || !item.id.trim() || item.id.includes("/")){
+    throw new Error("Backup mein invalid photo record mila.");
+   }
+   const {id,...data}=item;
+   operations.push({
+    ref:doc(db,"adultPhotos",id),
+    data
+   });
+  }
+
+  if(theme!==null && theme!==undefined){
+   if(typeof theme!=="object" || Array.isArray(theme)){
+    throw new Error("Invalid theme settings.");
+   }
+   operations.push({
+    ref:doc(db,"siteSettings","theme"),
+    data:theme
+   });
+  }
+
+  if(popup!==null && popup!==undefined){
+   if(typeof popup!=="object" || Array.isArray(popup)){
+    throw new Error("Invalid popup settings.");
+   }
+   operations.push({
+    ref:doc(db,"siteSettings","popup"),
+    data:popup
+   });
+  }
+
+  const ok=confirm(
+   "Restore "+movies.length+" movies and "+
+   photos.length+" photos, along with available settings? "+
+   "Matching existing records will be updated. Extra records will NOT be deleted."
+  );
+
+  if(!ok){
+   message("backupMessage","Restore cancelled.");
+   return;
+  }
+
+  btn.disabled=true;
+  message("backupMessage","Restoring data...");
+
+  for(let i=0;i<operations.length;i+=450){
+   const batch=writeBatch(db);
+   const part=operations.slice(i,i+450);
+
+   for(const op of part){
+    batch.set(op.ref,op.data,{merge:true});
+   }
+
+   await batch.commit();
+  }
+
+  message(
+   "backupMessage",
+   "Restore successful! Movies: "+movies.length+
+   ", Photos: "+photos.length+"."
+  );
+
+  fileInput.value="";
+
+  await Promise.all([
+   loadMovies(),
+   loadThemeSettings(),
+   loadPopupSettings(),
+   loadAdultPhotos()
+  ]);
+
+ }catch(error){
+  message("backupMessage","Restore failed: "+error.message,"error");
+ }finally{
+  btn.disabled=false;
+ }
+});
+ 
 /* INITIAL STATUS */
 
 message("loginMessage","Firebase connection starting...");
