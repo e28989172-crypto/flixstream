@@ -827,12 +827,16 @@ async function loadAdultPhotos(){
       title.textContent = data.title || "Untitled";
 
       const preview = document.createElement("img");
-      preview.src = data.imageUrl || "";
-      preview.alt = data.title || "Photo Preview";
-      preview.style.width = "150px";
-      preview.style.height = "auto";
-      preview.style.borderRadius = "10px";
-      preview.style.display = "block";
+
+const safePreviewUrl = safePixhostImageUrl(data.imageUrl);
+
+preview.src = safePreviewUrl;
+
+preview.alt = data.title || "Photo Preview";
+preview.style.width = "150px";
+preview.style.height = "auto";
+preview.style.borderRadius = "10px";
+preview.style.display = "block";
 
       const status = document.createElement("p");
       status.textContent = "Image loading...";
