@@ -166,8 +166,23 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
   <div id="popupMessage" aria-live="polite"></div>
  </section>
  
-<label>Photo Title</label>
+<section class="panel">
+  <h2>Backup & Recovery</h2>
+  <p class="note">Website data ka backup download karein aur zaroorat padne par restore karein.</p>
 
+  <button id="downloadBackupBtn" type="button">
+    Download Full Backup
+  </button>
+
+  <label>Select Backup File for Recovery</label>
+  <input id="restoreBackupFile" type="file" accept=".json,application/json">
+
+  <button id="restoreBackupBtn" type="button" class="secondary">
+    Restore Backup
+  </button>
+
+  <div id="backupMessage" aria-live="polite"></div>
+</section>
 <section class="panel">
   <h2>18+ Photo Manager</h2>
   <p class="note">Sirf legal aur non-explicit photos ke authorized links add karein.</p>
@@ -951,6 +966,56 @@ $("addAdultPhotoBtn").addEventListener("click",async()=>{
 
 });
 
+/* BACKUP SYSTEM */
+
+$("downloadBackupBtn").addEventListener("click",async()=>{
+ try{
+  if(!isAdmin(auth.currentUser)){
+   throw new Error("Admin access required.");
+  }
+
+  message("backupMessage","Backup preparing...");
+
+  const [moviesSnap,photosSnap,themeSnap,popupSnap]=await Promise.all([
+   getDocs(collection(db,"movies")),
+   getDocs(collection(db,"adultPhotos")),
+   getDoc(doc(db,"siteSettings","theme")),
+   getDoc(doc(db,"siteSettings","popup"))
+  ]);
+
+  const backup={
+   app:"NUVIFLICKHUB",
+   type:"FULL_BACKUP",
+   version:1,
+   createdAt:new Date().toISOString(),
+   data:{
+    movies:moviesSnap.docs.map(d=>({id:d.id,...d.data()})),
+    adultPhotos:photosSnap.docs.map(d=>({id:d.id,...d.data()})),
+    theme:themeSnap.exists()?themeSnap.data():null,
+    popup:popupSnap.exists()?popupSnap.data():null
+   }
+  };
+
+  const blob=new Blob(
+   [JSON.stringify(backup,null,2)],
+   {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="NUVIFLICKHUB-Backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  message("backupMessage","Backup downloaded successfully!");
+ }catch(error){
+  message("backupMessage","Backup failed: "+error.message,"error");
+ }
+});
+ 
 /* INITIAL STATUS */
 
 message("loginMessage","Firebase connection starting...");
