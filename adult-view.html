@@ -154,6 +154,25 @@ const copyPasswordBtn = document.getElementById("copyPasswordBtn");
 
 const downloadTimer = document.getElementById("downloadTimer");
 const copyTimer = document.getElementById("copyTimer");
+  // SECURITY: Allow only safe HTTPS URLs
+function safeHttpsUrl(value){
+
+  if(typeof value !== "string" || !value.trim()){
+    throw new Error("URL missing.");
+  }
+
+  const url = new URL(value.trim());
+
+  if(
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password
+  ){
+    throw new Error("Unsafe URL blocked.");
+  }
+
+  return url.href;
+}
 
 let downloadUrl = "";
 let downloadPassword = "";
@@ -182,8 +201,25 @@ async function loadPhoto(){
 
     const data = snap.data();
 
-    if(!data.imageUrl){
-      throw new Error("Image URL nahi mila.");
+    const safeImageUrl = safeHttpsUrl(data.imageUrl);
+
+photo.src = safeImageUrl;
+photo.alt = data.title || "NUVIFLICKHUB Photo";
+
+title.textContent = data.title || "";
+
+downloadUrl = "";
+
+try{
+  downloadUrl = safeHttpsUrl(
+    data.downloadUrl || safeImageUrl
+  );
+}catch(error){
+  downloadTimer.textContent =
+    "Unsafe download link blocked.";
+}
+
+downloadBtn.disabled = !downloadUrl;
     }
 
     photo.src = data.imageUrl;
