@@ -238,14 +238,7 @@ if(!downloadPassword.trim()){
   copyTimer.textContent =
     "Password is not available for this photo.";
 }
-    copyPasswordBtn.disabled =
-      !downloadPassword.trim();
-
-    if(!downloadPassword.trim()){
-      copyTimer.textContent =
-        "Password is not available for this photo.";
-    }
-
+  
     photo.onerror = () => {
       downloadTimer.textContent =
         "Photo load nahi hui. Image link check karein.";
