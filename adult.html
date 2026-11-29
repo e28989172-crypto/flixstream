@@ -243,10 +243,11 @@ async function loadGallery(){
 
       const data = photoDoc.data();
 
-      if(typeof data.imageUrl !== "string" || !data.imageUrl){
-        return;
-      }
+      const imageUrl = safeImageUrl(data.imageUrl);
 
+if(!imageUrl){
+  return;
+}
       const link = document.createElement("a");
 
       link.href =
