@@ -449,6 +449,11 @@ rating:clean(data.rating),
 poster:safeUrl(data.poster||data.posterUrl),
 trailer:safeUrl(data.trailer||data.trailerUrl),
 watch:safeUrl(data.watch||data.watchUrl||data.watchLink),
+
+download720:safeUrl(data.download720),
+download1080:safeUrl(data.download1080),
+download2k:safeUrl(data.download2k),
+
 story:clean(data.story),
 createdAt:data.createdAt||null
 };
