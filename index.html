@@ -412,12 +412,26 @@ let activeCategory="All";
 function clean(value){
 return String(value??"").trim();
 }
+
 function safeUrl(value){
-try{
-const u=new URL(clean(value));
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch{return "";}
+  try{
+    const u = new URL(clean(value));
+
+    if(
+      u.protocol !== "https:" ||
+      u.username ||
+      u.password
+    ){
+      return "";
+    }
+
+    return u.href;
+
+  }catch(error){
+    return "";
+  }
 }
+
 function makeText(tag,className,text){
 const el=document.createElement(tag);
 if(className)el.className=className;
