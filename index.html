@@ -842,15 +842,26 @@ visitLink.classList.add("show");
       const safeDestination = safeUrl(destination);
 
       if(safeDestination){
-        window.open(
-          safeDestination,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      }
 
-      hint.textContent = "Opening...";
+  const newTab = window.open(
+    safeDestination,
+    "_blank",
+    "noopener,noreferrer"
+  );
 
+  if(!newTab){
+    hint.textContent =
+      "Popup blocked. Please allow popups in your browser.";
+    return;
+  }
+
+  hint.textContent = "Opening...";
+
+}else{
+
+  hint.textContent = "Invalid destination URL.";
+
+}
     }else{
 
       hint.textContent =
