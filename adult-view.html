@@ -224,7 +224,7 @@ async function loadPhoto(){
 
     const data = snap.data();
 
-const safeImageUrl = safeHttpsUrl(data.imageUrl);
+const safeImageUrl = safePixhostImageUrl(data.imageUrl);
 
 if(!safeImageUrl){
   throw new Error("Unsafe image URL blocked.");
