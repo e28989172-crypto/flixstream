@@ -158,11 +158,9 @@ const PAGE_SIZE = 12;
   // XSS / Unsafe Image URL Protection
 function safeImageUrl(value){
 
-  const imageUrl = safeImageUrl(data.imageUrl);
-
-if(!imageUrl){
-  return;
-}
+  if(typeof value !== "string" || !value.trim()){
+    return "";
+  }
 
   try{
 
@@ -186,7 +184,6 @@ if(!imageUrl){
     return "";
   }
 }
-
 let lastVisible = null;
 let isLoading = false;
 let hasMore = true;
