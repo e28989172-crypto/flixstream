@@ -155,6 +155,37 @@ const status = document.getElementById("galleryStatus");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
 
 const PAGE_SIZE = 12;
+  // XSS / Unsafe Image URL Protection
+function safeImageUrl(value){
+
+  const imageUrl = safeImageUrl(data.imageUrl);
+
+if(!imageUrl){
+  return;
+}
+
+  try{
+
+    const url = new URL(value.trim());
+
+    const allowedHost =
+      /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+
+    if(
+      url.protocol !== "https:" ||
+      !allowedHost ||
+      url.username ||
+      url.password
+    ){
+      return "";
+    }
+
+    return url.href;
+
+  }catch(error){
+    return "";
+  }
+}
 
 let lastVisible = null;
 let isLoading = false;
