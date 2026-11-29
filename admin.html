@@ -323,7 +323,6 @@ function makeId(value){
  return slug||"movie-"+Date.now();
 }
 function getYouTubeEmbedUrl(value){
-function getYouTubeEmbedUrl(value){
 
  try{
 
@@ -1115,14 +1114,18 @@ $("downloadBackupBtn").addEventListener("click",async()=>{
  }
 });
  
+
 /* RESTORE BACKUP SYSTEM */
 
 $("restoreBackupBtn").addEventListener("click",async()=>{
+
  const btn=$("restoreBackupBtn");
  const fileInput=$("restoreBackupFile");
  const file=fileInput.files[0];
 
  try{
+
+  // ADMIN CHECK
   if(!isAdmin(auth.currentUser)){
    throw new Error("Admin access required.");
   }
@@ -1131,15 +1134,23 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
    throw new Error("Pehle backup JSON file select karo.");
   }
 
+  if(file.size > 10 * 1024 * 1024){
+   throw new Error("Backup file 10 MB se badi nahi honi chahiye.");
+  }
+
   message("backupMessage","Checking backup file...");
 
   const backup=JSON.parse(await file.text());
 
   if(
-   backup.app!=="NUVIFLICKHUB" ||
-   backup.type!=="FULL_BACKUP" ||
-   backup.version!==1 ||
+   !backup ||
+   typeof backup !== "object" ||
+   Array.isArray(backup) ||
+   backup.app !== "NUVIFLICKHUB" ||
+   backup.type !== "FULL_BACKUP" ||
+   backup.version !== 1 ||
    !backup.data ||
+   typeof backup.data !== "object" ||
    !Array.isArray(backup.data.movies) ||
    !Array.isArray(backup.data.adultPhotos)
   ){
@@ -1151,54 +1162,306 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
   const theme=backup.data.theme;
   const popup=backup.data.popup;
 
-  const operations=[];
+  if(movies.length + photos.length > 5000){
+   throw new Error("Backup mein bahut zyada records hain.");
+  }
 
-  for(const item of movies){
-   if(!item || typeof item!=="object" || Array.isArray(item) || typeof item.id!=="string" || !item.id.trim() || item.id.includes("/")){
-    throw new Error("Backup mein invalid movie record mila.");
+  const operations=[];
+  const usedIds=new Set();
+
+  // SAFE TEXT VALIDATION
+  function backupText(value,field,max=10000){
+
+   if(value===undefined || value===null){
+    return "";
    }
-   const {id,...data}=item;
+
+   if(typeof value !== "string"){
+    throw new Error("Invalid text field: "+field);
+   }
+
+   if(value.length > max){
+    throw new Error("Text too long: "+field);
+   }
+
+   return value;
+  }
+
+  // OPTIONAL HTTPS URL VALIDATION
+  function backupUrl(value,field){
+
+   if(value===undefined || value===null || value===""){
+    return "";
+   }
+
+   if(typeof value !== "string"){
+    throw new Error("Invalid URL field: "+field);
+   }
+
+   const result=validUrl(value);
+
+   if(!result){
+    throw new Error("Unsafe URL blocked: "+field);
+   }
+
+   return result;
+  }
+
+  // SAFE DOCUMENT ID
+  function backupId(value,prefix){
+
+   if(
+    typeof value !== "string" ||
+    !/^[a-zA-Z0-9_-]{1,150}$/.test(value)
+   ){
+    throw new Error("Invalid "+prefix+" ID.");
+   }
+
+   const key=prefix+"/"+value;
+
+   if(usedIds.has(key)){
+    throw new Error("Duplicate record ID: "+value);
+   }
+
+   usedIds.add(key);
+
+   return value;
+  }
+
+  // MOVIE RECORD VALIDATION
+  for(const item of movies){
+
+   if(
+    !item ||
+    typeof item !== "object" ||
+    Array.isArray(item)
+   ){
+    throw new Error("Invalid movie record.");
+   }
+
+   const id=backupId(item.id,"movie");
+
+   const title=backupText(item.title || item.name,"movie title",300);
+
+   if(!title.trim()){
+    throw new Error("Movie title missing.");
+   }
+
+   let screenshots=[];
+
+   if(item.screenshots!==undefined){
+
+    if(!Array.isArray(item.screenshots) || item.screenshots.length>20){
+     throw new Error("Invalid movie screenshots.");
+    }
+
+    screenshots=item.screenshots.map((url,index)=>
+     backupUrl(url,"screenshot "+index)
+    ).filter(Boolean);
+   }
+
+   const data={
+
+    title,
+    name:title,
+
+    year:backupText(item.year,"year",20),
+    genre:backupText(item.genre,"genre",200),
+    rating:backupText(item.rating,"rating",30),
+
+    director:backupText(item.director,"director",500),
+    cast:backupText(item.cast,"cast",2000),
+    story:backupText(item.story,"story",10000),
+
+    poster:backupUrl(item.poster,"poster"),
+    screenshots,
+
+    trailer:backupUrl(item.trailer,"trailer"),
+
+    watch:backupUrl(item.watch || item.watchUrl || item.watchLink,"watch"),
+
+    download720:backupUrl(item.download720,"download720"),
+    download1080:backupUrl(item.download1080,"download1080"),
+    download2k:backupUrl(item.download2k,"download2k"),
+
+    updatedAt:serverTimestamp(),
+    createdAt:serverTimestamp()
+   };
+
    operations.push({
     ref:doc(db,"movies",id),
     data
    });
   }
 
+  // ADULT PHOTO VALIDATION
   for(const item of photos){
-   if(!item || typeof item!=="object" || Array.isArray(item) || typeof item.id!=="string" || !item.id.trim() || item.id.includes("/")){
-    throw new Error("Backup mein invalid photo record mila.");
+
+   if(
+    !item ||
+    typeof item !== "object" ||
+    Array.isArray(item)
+   ){
+    throw new Error("Invalid photo record.");
    }
-   const {id,...data}=item;
+
+   const id=backupId(item.id,"photo");
+
+   const title=backupText(item.title,"photo title",300);
+
+   if(!title.trim()){
+    throw new Error("Photo title missing.");
+   }
+
+   if(
+    typeof item.imageUrl !== "string" ||
+    typeof item.downloadUrl !== "string"
+   ){
+    throw new Error("Photo URLs missing.");
+   }
+
+   const imageUrl=safePixhostImageUrl(item.imageUrl);
+   const downloadUrl=backupUrl(item.downloadUrl,"photo download");
+
+   const downloadPassword=backupText(
+    item.downloadPassword,
+    "download password",
+    500
+   );
+
+   if(!downloadPassword){
+    throw new Error("Photo download password missing.");
+   }
+
    operations.push({
+
     ref:doc(db,"adultPhotos",id),
-    data
+
+    data:{
+     title,
+     imageUrl,
+     downloadUrl,
+     downloadPassword,
+     updatedAt:serverTimestamp(),
+     createdAt:serverTimestamp()
+    }
+
    });
+  }
+
+  // SAFE THEME SETTINGS
+  function validateSettings(value,depth=0){
+
+   if(depth>5){
+    throw new Error("Settings structure too deep.");
+   }
+
+   if(value===null || typeof value==="boolean"){
+    return value;
+   }
+
+   if(typeof value==="string"){
+    if(value.length>1000){
+     throw new Error("Settings text too long.");
+    }
+    return value;
+   }
+
+   if(typeof value==="number"){
+    if(!Number.isFinite(value)){
+     throw new Error("Invalid settings number.");
+    }
+    return value;
+   }
+
+   if(Array.isArray(value)){
+    if(value.length>100){
+     throw new Error("Settings array too large.");
+    }
+    return value.map(v=>validateSettings(v,depth+1));
+   }
+
+   if(typeof value==="object"){
+
+    const clean={};
+
+    for(const key of Object.keys(value)){
+
+     if(
+      ["__proto__","constructor","prototype"].includes(key)
+     ){
+      throw new Error("Unsafe settings field blocked.");
+     }
+
+     clean[key]=validateSettings(value[key],depth+1);
+    }
+
+    return clean;
+   }
+
+   throw new Error("Unsupported settings value.");
   }
 
   if(theme!==null && theme!==undefined){
+
    if(typeof theme!=="object" || Array.isArray(theme)){
     throw new Error("Invalid theme settings.");
    }
+
+   const cleanTheme=validateSettings(theme);
+   cleanTheme.updatedAt=serverTimestamp();
+
    operations.push({
     ref:doc(db,"siteSettings","theme"),
-    data:theme
+    data:cleanTheme
    });
   }
 
+  // SAFE POPUP SETTINGS
   if(popup!==null && popup!==undefined){
-   if(typeof popup!=="object" || Array.isArray(popup)){
+
+   if(
+    typeof popup!=="object" ||
+    Array.isArray(popup)
+   ){
     throw new Error("Invalid popup settings.");
    }
+
+   if(
+    popup.enabled!==undefined &&
+    typeof popup.enabled!=="boolean"
+   ){
+    throw new Error("Invalid popup enabled setting.");
+   }
+
+   const cleanPopup={
+
+    type:backupText(popup.type,"popup type",30),
+
+    mediaUrl:backupUrl(popup.mediaUrl,"popup media"),
+
+    destinationUrl:backupUrl(
+     popup.destinationUrl,
+     "popup destination"
+    ),
+
+    enabled:popup.enabled===true,
+
+    updatedAt:serverTimestamp()
+   };
+
    operations.push({
     ref:doc(db,"siteSettings","popup"),
-    data:popup
+    data:cleanPopup
    });
   }
 
+  // CONFIRM RESTORE
   const ok=confirm(
    "Restore "+movies.length+" movies and "+
    photos.length+" photos, along with available settings? "+
-   "Matching existing records will be updated. Extra records will NOT be deleted."
+   "Matching existing records will be updated. "+
+   "Extra records will NOT be deleted."
   );
 
   if(!ok){
@@ -1207,10 +1470,14 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
   }
 
   btn.disabled=true;
+
   message("backupMessage","Restoring data...");
 
+  // FIRESTORE BATCH RESTORE
   for(let i=0;i<operations.length;i+=450){
+
    const batch=writeBatch(db);
+
    const part=operations.slice(i,i+450);
 
    for(const op of part){
@@ -1236,12 +1503,21 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
   ]);
 
  }catch(error){
-  message("backupMessage","Restore failed: "+error.message,"error");
+
+  message(
+   "backupMessage",
+   "Restore failed: "+error.message,
+   "error"
+  );
+
  }finally{
+
   btn.disabled=false;
+
  }
+
 });
- 
+
 /* INITIAL STATUS */
 
 message("loginMessage","Firebase connection starting...");
