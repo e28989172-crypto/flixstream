@@ -947,7 +947,7 @@ $("addAdultPhotoBtn").addEventListener("click",async()=>{
   try{
 
     const title = $("adultPhotoTitle").value.trim();
-    const imageUrl = validUrl($("adultPhotoImage").value.trim());
+    const imageUrl = safePixhostImageUrl($("adultPhotoImage").value.trim());
     const downloadUrl = validUrl($("adultPhotoDownload").value.trim());
     const downloadPassword = $("adultPhotoPassword").value.trim();
 
