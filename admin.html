@@ -323,20 +323,62 @@ function makeId(value){
  return slug||"movie-"+Date.now();
 }
 function getYouTubeEmbedUrl(value){
+function getYouTubeEmbedUrl(value){
+
  try{
-  const u=new URL(value);
-  let id="";
-  if(u.hostname==="youtu.be")id=u.pathname.slice(1);
-  else if(u.hostname.includes("youtube.com")){
-   id=u.searchParams.get("v")||"";
+
+  const u = new URL(value.trim());
+
+  const allowedHosts = [
+   "youtu.be",
+   "youtube.com",
+   "www.youtube.com",
+   "m.youtube.com",
+   "youtube-nocookie.com",
+   "www.youtube-nocookie.com"
+  ];
+
+  if(
+   u.protocol !== "https:" ||
+   !allowedHosts.includes(u.hostname.toLowerCase()) ||
+   u.username ||
+   u.password
+  ){
+   return "";
+  }
+
+  let id = "";
+
+  if(u.hostname.toLowerCase() === "youtu.be"){
+
+   id = u.pathname.split("/").filter(Boolean)[0] || "";
+
+  }else{
+
+   id = u.searchParams.get("v") || "";
+
    if(!id){
-    const p=u.pathname.split("/").filter(Boolean);
-    if(["embed","shorts","live"].includes(p[0]))id=p[1]||"";
+
+    const parts = u.pathname.split("/").filter(Boolean);
+
+    if(["embed","shorts","live"].includes(parts[0])){
+     id = parts[1] || "";
+    }
    }
   }
-  return /^[a-zA-Z0-9_-]{11}$/.test(id)
-   ?"https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1&rel=0":"";
- }catch{return "";}
+
+  if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
+   return "";
+  }
+
+  return "https://www.youtube-nocookie.com/embed/" +
+   id + "?playsinline=1&rel=0";
+
+ }catch(error){
+
+  return "";
+
+ }
 }
  /* LOGIN */
 
