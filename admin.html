@@ -863,10 +863,19 @@ preview.style.display = "block";
         : "Download Password: Not set";
 
       const link = document.createElement("a");
-      link.href = data.imageUrl || "#";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View Photo";
+
+const safePhotoLink = safePixhostImageUrl(data.imageUrl);
+
+link.href = safePhotoLink || "#";
+link.target = "_blank";
+link.rel = "noopener noreferrer";
+link.textContent = "View Photo";
+
+if(!safePhotoLink){
+  link.removeAttribute("target");
+  link.textContent = "Invalid Photo URL";
+  link.style.pointerEvents = "none";
+}
 
       const edit = document.createElement("button");
       edit.type = "button";
