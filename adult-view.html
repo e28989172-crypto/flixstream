@@ -189,9 +189,7 @@ async function loadPhoto(){
     photo.src = data.imageUrl;
     photo.alt = data.title || "NUVIFLICKHUB Photo";
 
-    title.textContent =
-      "NUVIFLICKHUB 18+ | " +
-      (data.title || "Photo View");
+    title.textContent = data.title || "";
 
     downloadUrl = data.downloadUrl || data.imageUrl;
 
