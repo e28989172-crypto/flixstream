@@ -173,6 +173,29 @@ function safeHttpsUrl(value){
 
   return url.href;
 }
+  // Allow only direct Pixhost image URLs
+function safePixhostImageUrl(value){
+
+  if(typeof value !== "string" || !value.trim()){
+    throw new Error("Image URL missing.");
+  }
+
+  const url = new URL(value.trim());
+
+  const allowedHost =
+    /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+
+  if(
+    url.protocol !== "https:" ||
+    !allowedHost ||
+    url.username ||
+    url.password
+  ){
+    throw new Error("Unsafe Pixhost image URL blocked.");
+  }
+
+  return url.href;
+}
 
 let downloadUrl = "";
 let downloadPassword = "";
