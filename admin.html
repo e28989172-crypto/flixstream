@@ -287,6 +287,35 @@ function validUrl(value){
   return "";
  }
 }
+ // Allow only direct Pixhost image URLs
+function safePixhostImageUrl(value){
+
+  if(typeof value !== "string" || !value.trim()){
+    return "";
+  }
+
+  try{
+
+    const url = new URL(value.trim());
+
+    const allowedHost =
+      /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+
+    if(
+      url.protocol !== "https:" ||
+      !allowedHost ||
+      url.username ||
+      url.password
+    ){
+      return "";
+    }
+
+    return url.href;
+
+  }catch(error){
+    return "";
+  }
+}
 
 function makeId(value){
  let slug=value.toLowerCase().trim()
