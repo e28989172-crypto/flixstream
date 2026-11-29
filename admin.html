@@ -266,13 +266,28 @@ function clearMessage(id){
  if(el){el.textContent="";el.className="";}
 }
 function isAdmin(user){return !!user&&user.uid===ADMIN_UID;}
+
 function validUrl(value){
- if(!value)return "";
+ if(typeof value !== "string" || !value.trim())return "";
+
  try{
-  const u=new URL(value);
-  return ["http:","https:"].includes(u.protocol)?u.href:"";
- }catch{return "";}
+  const u = new URL(value.trim());
+
+  if(
+   u.protocol !== "https:" ||
+   u.username ||
+   u.password
+  ){
+   return "";
+  }
+
+  return u.href;
+
+ }catch(error){
+  return "";
+ }
 }
+
 function makeId(value){
  let slug=value.toLowerCase().trim()
   .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
