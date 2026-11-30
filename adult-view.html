@@ -305,42 +305,93 @@ function safePixhostImageUrl(value){
   }
 }
 
-downloadBtn.disabled = !downloadUrl;
+let downloadUrl = "";
+let downloadPassword = "";
 
-// Each photo has its own password
-downloadPassword =
-  typeof data.downloadPassword === "string"
-    ? data.downloadPassword
-    : "";
+let downloading = false;
+let copying = false;
 
-copyPasswordBtn.disabled =
-  !downloadPassword.trim();
+async function loadPhoto(){
 
-if(!downloadPassword.trim()){
-  copyTimer.textContent =
-    "Password is not available for this photo.";
+  try{
+
+    const photoId =
+      new URLSearchParams(location.search).get("photo");
+
+    if(!photoId){
+      throw new Error("Photo ID nahi mila.");
+    }
+
+    const snap = await getDoc(
+      doc(db,"adultPhotos",photoId)
+    );
+
+    if(!snap.exists()){
+      throw new Error("Photo nahi mili.");
+    }
+
+    const data = snap.data();
+
+    const safeImageUrl =
+      safePixhostImageUrl(data.imageUrl);
+
+    photo.onerror = () => {
+      downloadTimer.textContent =
+        "Photo load nahi hui. Image link check karein.";
+    };
+
+    photo.onload = () => {
+      downloadTimer.textContent = "";
+    };
+
+    photo.alt = data.title || "NUVIFLICKHUB Photo";
+    title.textContent = data.title || "";
+
+    photo.src = safeImageUrl;
+
+    downloadUrl = "";
+
+    try{
+
+      downloadUrl = safeHttpsUrl(
+        data.downloadUrl || safeImageUrl
+      );
+
+    }catch(error){
+
+      downloadTimer.textContent =
+        "Unsafe download link blocked.";
+
+    }
+
+    downloadBtn.disabled = !downloadUrl;
+
+    downloadPassword =
+      typeof data.downloadPassword === "string"
+        ? data.downloadPassword
+        : "";
+
+    copyPasswordBtn.disabled =
+      !downloadPassword.trim();
+
+    if(!downloadPassword.trim()){
+      copyTimer.textContent =
+        "Password is not available for this photo.";
+    }
+
+  }catch(error){
+
+    console.error("Photo loading error:", error);
+
+    downloadTimer.textContent =
+      "Photo load error: " + error.message;
+
+    downloadBtn.disabled = true;
+    copyPasswordBtn.disabled = true;
+
+  }
 }
-
-photo.onerror = () => {
-  downloadTimer.textContent =
-    "Photo load nahi hui. Image link check karein.";
-};
-
-photo.onload = () => {
-  downloadTimer.textContent = "";
-};
-
-}catch(error){
-
-  downloadTimer.textContent =
-    "Photo load error: " + error.message;
-
-  downloadBtn.disabled = true;
-  copyPasswordBtn.disabled = true;
-
-}
-}
-
+  
 // DOWNLOAD TIMER - 6 SECONDS
 
 downloadBtn.addEventListener("click",()=>{
