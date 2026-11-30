@@ -713,7 +713,107 @@ allowNotifications.addEventListener("click",async()=>{
 });
 
 loadPhoto();
+// NUVIFLICKHUB DOWNLOAD TUTORIAL
 
+const tutorialPopup =
+  document.getElementById("downloadTutorialPopup");
+
+const tutorialHolder =
+  document.getElementById("tutorialVideoHolder");
+
+const openTutorialBtn =
+  document.getElementById("openTutorialBtn");
+
+const closeTutorialBtn =
+  document.getElementById("closeTutorialPopup");
+
+async function openTutorial(){
+
+  try{
+
+    const snap = await getDoc(
+      doc(db,"siteSettings","popup")
+    );
+
+    if(!snap.exists()){
+      alert("Tutorial video Admin Panel mein set nahi hai.");
+      return;
+    }
+
+    const data = snap.data();
+
+    if(
+      data.enabled !== true ||
+      (data.type || data.mediaType) !== "youtube"
+    ){
+      alert("Admin Panel mein enabled YouTube popup set karo.");
+      return;
+    }
+
+    const u = new URL(data.mediaUrl);
+
+    if(u.protocol !== "https:") throw new Error("Invalid URL");
+
+    const host = u.hostname.replace(/^www\./,"");
+    let youtubeId = "";
+
+    if(host === "youtu.be"){
+      youtubeId = u.pathname.split("/").filter(Boolean)[0] || "";
+    }
+    else if(
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ){
+      const parts = u.pathname.split("/").filter(Boolean);
+
+      if(["shorts","embed","live","v"].includes(parts[0])){
+        youtubeId = parts[1] || "";
+      }else{
+        youtubeId = u.searchParams.get("v") || "";
+      }
+    }
+
+    if(!/^[a-zA-Z0-9_-]{11}$/.test(youtubeId)){
+      throw new Error("Invalid YouTube video ID");
+    }
+
+    tutorialHolder.replaceChildren();
+
+    const frame = document.createElement("iframe");
+
+    frame.src =
+      "https://www.youtube-nocookie.com/embed/" +
+      youtubeId +
+      "?autoplay=1&mute=1&playsinline=1&rel=0";
+
+    frame.title = "How to Download Video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+
+    tutorialHolder.append(frame);
+
+    tutorialPopup.classList.add("show");
+
+  }catch(error){
+
+    console.error("Tutorial error:",error);
+    alert("Tutorial video load nahi ho paya.");
+
+  }
+
+}
+
+function closeTutorial(){
+
+  tutorialPopup.classList.remove("show");
+  tutorialHolder.replaceChildren();
+
+}
+
+openTutorialBtn.addEventListener("click",openTutorial);
+
+closeTutorialBtn.addEventListener("click",closeTutorial);
 </script>
 
 </body>
