@@ -1011,7 +1011,11 @@ $("addAdultPhotoBtn").addEventListener("click",async()=>{
     const downloadPassword = $("adultPhotoPassword").value.trim();
 
     if(!title)throw new Error("Photo title daalo.");
-    if(!imageUrl)throw new Error("Valid image URL daalo.");
+    if(!imageUrl){
+  console.log("Entered URL:", $("adultPhotoImage").value);
+  console.log("Pixhost validation failed");
+  throw new Error("Pixhost URL validation failed. Check console.");
+}
     if(!downloadUrl)throw new Error("Valid download URL daalo.");
     if(!downloadPassword)throw new Error("Download password daalo.");
 
