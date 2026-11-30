@@ -287,7 +287,8 @@ function validUrl(value){
   return "";
  }
 }
- // Allow only direct Pixhost image URLs
+ 
+// Allow direct Pixhost image URLs
 function safePixhostImageUrl(value){
 
   if(typeof value !== "string" || !value.trim()){
@@ -299,11 +300,15 @@ function safePixhostImageUrl(value){
     const url = new URL(value.trim());
 
     const allowedHost =
-      /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+      /^img\d+\.pixhost\.(to|cc)$/i.test(url.hostname);
+
+    const validPath =
+      /^\/images\/\d+\/[^/]+\.(webp|jpg|jpeg|png|gif)$/i.test(url.pathname);
 
     if(
       url.protocol !== "https:" ||
       !allowedHost ||
+      !validPath ||
       url.username ||
       url.password
     ){
