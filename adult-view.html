@@ -214,9 +214,21 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import {
   getFirestore,
   doc,
-  getDoc
+  getDoc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getMessaging,
+  getToken,
+  isSupported
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
 const firebaseConfig = {
   apiKey:"AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
   authDomain:"flixstream-b6d48.firebaseapp.com",
@@ -228,6 +240,9 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+  const auth = getAuth(app);
+
+const VAPID_KEY = "BJPZw6-BDM49w1bfBnP7ug1Uq7RCINJCE4vBCPSFFsWi9cOxa3J0zRljTj5CuoPF78s1Nc5ERQJ92sdkoTNfpvo";
 
 const photo = document.querySelector(".photo img");
 const title = document.getElementById("photoTitle");
