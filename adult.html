@@ -155,7 +155,8 @@ const status = document.getElementById("galleryStatus");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
 
 const PAGE_SIZE = 12;
-  // XSS / Unsafe Image URL Protection
+  
+// XSS / Unsafe Image URL Protection
 function safeImageUrl(value){
 
   if(typeof value !== "string" || !value.trim()){
@@ -167,11 +168,15 @@ function safeImageUrl(value){
     const url = new URL(value.trim());
 
     const allowedHost =
-      /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+      /^img\d+\.pixhost\.(to|cc)$/i.test(url.hostname);
+
+    const validPath =
+      /^\/images\/\d+\/[^/]+\.(webp|jpg|jpeg|png|gif)$/i.test(url.pathname);
 
     if(
       url.protocol !== "https:" ||
       !allowedHost ||
+      !validPath ||
       url.username ||
       url.password
     ){
@@ -184,6 +189,7 @@ function safeImageUrl(value){
     return "";
   }
 }
+
 let lastVisible = null;
 let isLoading = false;
 let hasMore = true;
