@@ -494,6 +494,7 @@ const messaging = getMessaging(app);
 
 const VAPID_KEY = "BJPZw6-BDM49w1bfBnP7ug1Uq7RCINJCE4vBCPSFFsWi9cOxa3J0zRljTj5CuoPF78s1Nc5ERQJ92sdkoTNfpvo";
 
+
 async function enableNotifications(){
 
   try{
@@ -504,12 +505,13 @@ async function enableNotifications(){
     }
 
     const permission = await Notification.requestPermission();
-    await signInAnonymously(auth);
 
     if(permission !== "granted"){
       alert("Notification permission not granted.");
       return;
     }
+
+    await signInAnonymously(auth);
 
     const registration = await navigator.serviceWorker.register(
       "/flixstream/firebase-messaging-sw.js"
@@ -520,28 +522,31 @@ async function enableNotifications(){
       serviceWorkerRegistration: registration
     });
 
-    if(token){
+    if(!token){
+      throw new Error("Notification token could not be generated.");
+    }
 
-  await setDoc(doc(db,"notificationTokens",auth.currentUser.uid),{
-    token: token,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp()
-  });
+    await setDoc(doc(db,"notificationTokens",auth.currentUser.uid),{
+      token: token,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
 
-  alert("Notifications enabled successfully!");
-
-}else{
-  alert("Notification token could not be generated.");
-}
+    alert("Notifications enabled successfully!");
 
   }catch(error){
 
     console.error("Notification error:",error);
-    alert("Notification setup failed. Please try again.");
+
+    alert(
+      "Error Code: " + (error.code || "Unknown") +
+      "\nError: " + (error.message || error)
+    );
 
   }
 
 }
+
 
 const enableBtn =
   document.getElementById("enableNotifications");
