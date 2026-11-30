@@ -505,49 +505,7 @@ info.append(makeText("h3","",movie.title));
 info.append(makeText("p","",[movie.genre,movie.year].filter(Boolean).join(" • ")||"Movie"));
 
 link.append(poster,info);
-card.append(link);
-
-const actionsInfo=document.createElement("div");
-actionsInfo.className="info";
-actionsInfo.style.paddingTop="0";
-
-const actions=document.createElement("div");
-actions.className="movie-actions";
-
-if(movie.trailer){
-const trailer=document.createElement("a");
-trailer.className="watch";
-trailer.href=movie.trailer;
-trailer.target="_blank";
-trailer.rel="noopener";
-trailer.textContent="Watch Trailer ↗";
-actions.append(trailer);
-}else{
-const details=document.createElement("a");
-details.className="watch";
-details.href=link.href;
-details.textContent="Movie Details";
-actions.append(details);
-}
-
-if(movie.watch){
-const watch=document.createElement("a");
-watch.className="watch stream";
-watch.href=movie.watch;
-watch.target="_blank";
-watch.rel="noopener";
-watch.textContent="Where to Watch ↗";
-actions.append(watch);
-}else{
-const details=document.createElement("a");
-details.className="watch stream";
-details.href=link.href;
-details.textContent="Details ↗";
-actions.append(details);
-}
-  
-actionsInfo.append(actions);
-card.append(actionsInfo);
+card.append(link); 
 movieList.append(card);
 });
 
