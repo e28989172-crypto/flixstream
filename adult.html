@@ -133,6 +133,8 @@ import {
   getFirestore,
   collection,
   getDocs,
+  getDoc,
+  doc,
   query,
   limit,
   startAfter
@@ -311,6 +313,24 @@ loadMoreBtn.addEventListener("click",loadGallery);
 loadGallery();
 
 </script>
+  <!-- NUVIFLICKHUB DOWNLOAD TUTORIAL POPUP -->
+<div id="downloadTutorialPopup">
+
+  <div class="tutorial-box">
+
+    <button id="closeTutorialPopup" type="button">×</button>
+
+    <h3>How to Download Video</h3>
+
+    <div id="tutorialVideoHolder"></div>
+
+  </div>
+
+</div>
+
+<button id="openTutorialPopup" type="button">
+  How to Download Video
+</button>
 
 </body>
 </html>
