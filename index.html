@@ -385,15 +385,28 @@ style="display:none;background:#000;color:white;padding:7px 10px;border-radius:6
 </div>
 </div>
 
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import {
+
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
   getMessaging,
   getToken,
   onMessage
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
+
 import {
-getFirestore,collection,getDocs,doc,getDoc,onSnapshot
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
@@ -406,6 +419,7 @@ const firebaseConfig={
 };
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+  const auth = getAuth(app);
 
 
 // NUVIFLICKHUB PUSH NOTIFICATIONS
@@ -424,6 +438,7 @@ async function enableNotifications(){
     }
 
     const permission = await Notification.requestPermission();
+    await signInAnonymously(auth);
 
     if(permission !== "granted"){
       alert("Notification permission not granted.");
