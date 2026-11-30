@@ -557,6 +557,38 @@ const popupAllowBtn =
 if(popupAllowBtn){
   popupAllowBtn.addEventListener("click", enableNotifications);
 }
+  // SHOW NOTIFICATION POPUP
+
+const notificationPopup =
+  document.getElementById("notificationPopup");
+
+const laterNotifications =
+  document.getElementById("laterNotifications");
+
+const closeNotificationPopup =
+  document.getElementById("closeNotificationPopup");
+
+if(
+  notificationPopup &&
+  "Notification" in window &&
+  Notification.permission !== "granted"
+){
+  setTimeout(()=>{
+    notificationPopup.classList.add("show");
+  },3000);
+}
+
+if(closeNotificationPopup){
+  closeNotificationPopup.addEventListener("click",()=>{
+    notificationPopup.classList.remove("show");
+  });
+}
+
+if(laterNotifications){
+  laterNotifications.addEventListener("click",()=>{
+    notificationPopup.classList.remove("show");
+  });
+}
 
 
 const movieList=document.getElementById("movieList");
