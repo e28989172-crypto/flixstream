@@ -457,10 +457,18 @@ async function enableNotifications(){
     });
 
     if(token){
-      alert("Notifications enabled successfully!");
-    }else{
-      alert("Notification token could not be generated.");
-    }
+
+  await setDoc(doc(db,"notificationTokens",auth.currentUser.uid),{
+    token: token,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  });
+
+  alert("Notifications enabled successfully!");
+
+}else{
+  alert("Notification token could not be generated.");
+}
 
   }catch(error){
 
