@@ -415,12 +415,9 @@ const VAPID_KEY = "BJPZw6-BDM49w1bfBnP7ug1Uq7RCINJCE4vBCPSFFsWi9cOxa3J0zRljTj5Cu
 
 const messaging = getMessaging(app);
 
-const VAPID_KEY = "YAHAN_APNI_PUBLIC_KEY_PASTE_KARO";
-
 async function enableNotifications(){
-
   try{
-
+    
     if(!("Notification" in window)){
       alert("Your browser does not support notifications.");
       return;
