@@ -1,7 +1,5 @@
-
-importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js");
-importScripts("https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js");
-
+importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging-compat.js");
 firebase.initializeApp({
   apiKey: "AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
   authDomain: "flixstream-b6d48.firebaseapp.com",
@@ -18,7 +16,7 @@ messaging.onBackgroundMessage((payload) => {
 
   const options = {
     body: payload.notification?.body || "Nayi update aa gayi hai!",
-    icon: "/flixstream/favicon.png",
+    icon: "/flixstream/",
     image: payload.notification?.image || payload.data?.image || undefined,
     data: {
       link: payload.data?.link || "/flixstream/"
