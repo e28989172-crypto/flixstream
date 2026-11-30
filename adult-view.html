@@ -322,6 +322,8 @@ async function loadPhoto(){
 
     const data = snap.data();
 
+const data = snap.data();
+
 const safeImageUrl = safePixhostImageUrl(data.imageUrl);
 
 if(!safeImageUrl){
@@ -359,27 +361,26 @@ if(!downloadPassword.trim()){
   copyTimer.textContent =
     "Password is not available for this photo.";
 }
-  
-    photo.onerror = () => {
-      downloadTimer.textContent =
-        "Photo load nahi hui. Image link check karein.";
-    };
 
-    photo.onload = () => {
-      downloadTimer.textContent = "";
-    };
+photo.onerror = () => {
+  downloadTimer.textContent =
+    "Photo load nahi hui. Image link check karein.";
+};
 
-  }catch(error){
+photo.onload = () => {
+  downloadTimer.textContent = "";
+};
 
-    downloadTimer.textContent =
-      "Photo load error: " + error.message;
+}catch(error){
 
-    downloadBtn.disabled = true;
-    copyPasswordBtn.disabled = true;
+  downloadTimer.textContent =
+    "Photo load error: " + error.message;
 
-  }
+  downloadBtn.disabled = true;
+  copyPasswordBtn.disabled = true;
+
 }
-
+}
 
 // DOWNLOAD TIMER - 6 SECONDS
 
