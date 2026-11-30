@@ -272,78 +272,37 @@ function safeHttpsUrl(value){
   return url.href;
 }
   // Allow only direct Pixhost image URLs
+
 function safePixhostImageUrl(value){
 
   if(typeof value !== "string" || !value.trim()){
     throw new Error("Image URL missing.");
   }
 
-  const url = new URL(value.trim());
+  try{
+    const url = new URL(value.trim());
 
-  const allowedHost =
-    /^img\d+\.pixhost\.cc$/i.test(url.hostname);
+    const allowedHost =
+      /^img\d+\.pixhost\.(to|cc)$/i.test(url.hostname);
 
-  if(
-    url.protocol !== "https:" ||
-    !allowedHost ||
-    url.username ||
-    url.password
-  ){
+    const validPath =
+      /^\/images\/\d+\/[^/]+\.(webp|jpg|jpeg|png|gif)$/i.test(url.pathname);
+
+    if(
+      url.protocol !== "https:" ||
+      !allowedHost ||
+      !validPath ||
+      url.username ||
+      url.password
+    ){
+      throw new Error("Unsafe Pixhost image URL blocked.");
+    }
+
+    return url.href;
+
+  }catch(error){
     throw new Error("Unsafe Pixhost image URL blocked.");
   }
-
-  return url.href;
-}
-
-let downloadUrl = "";
-let downloadPassword = "";
-
-let downloading = false;
-let copying = false;
-
-async function loadPhoto(){
-
-  try{
-
-    const photoId =
-      new URLSearchParams(location.search).get("photo");
-
-    if(!photoId){
-      throw new Error("Photo ID nahi mila.");
-    }
-
-    const snap = await getDoc(
-      doc(db,"adultPhotos",photoId)
-    );
-
-    if(!snap.exists()){
-      throw new Error("Photo nahi mili.");
-    }
-
-    const data = snap.data();
-
-const data = snap.data();
-
-const safeImageUrl = safePixhostImageUrl(data.imageUrl);
-
-if(!safeImageUrl){
-  throw new Error("Unsafe image URL blocked.");
-}
-
-photo.src = safeImageUrl;
-photo.alt = data.title || "NUVIFLICKHUB Photo";
-
-title.textContent = data.title || "";
-
-downloadUrl = "";
-
-try{
-  downloadUrl = safeHttpsUrl(
-    data.downloadUrl || safeImageUrl
-  );
-}catch(error){
-  downloadTimer.textContent =
-    "Unsafe download link blocked.";
 }
 
 downloadBtn.disabled = !downloadUrl;
