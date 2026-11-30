@@ -99,6 +99,71 @@ text-decoration:none;
   margin:8px auto 12px;
   text-align:center;
   }
+  /* NOTIFICATION POPUP */
+.notification-popup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:calc(100% - 36px);
+  max-width:340px;
+  padding:22px;
+  background:#101522;
+  border:1px solid #3b82f6;
+  border-radius:15px;
+  box-shadow:0 15px 50px rgba(0,0,0,.7);
+  z-index:10000;
+  text-align:center;
+}
+
+.notification-popup.show{
+  display:block;
+}
+
+.notification-popup h3{
+  color:#60a5fa;
+  font-size:19px;
+}
+
+.notification-popup p{
+  color:#b7c3d1;
+  font-size:13px;
+  line-height:1.6;
+}
+
+#allowNotifications,
+#laterNotifications{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#allowNotifications{
+  background:#3b82f6;
+  color:white;
+}
+
+#laterNotifications{
+  background:#080b12;
+  color:white;
+  border:1px solid #283546;
+}
+
+#closeNotificationPopup{
+  position:absolute;
+  top:8px;
+  right:10px;
+  background:none;
+  border:0;
+  color:#b7c3d1;
+  font-size:23px;
+  cursor:pointer;
+}
 </style>
 </head>
 
