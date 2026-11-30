@@ -477,8 +477,20 @@ async function enableNotifications(){
 
 }
 
-document.getElementById("enableNotifications")
-  .addEventListener("click", enableNotifications);
+const enableBtn =
+  document.getElementById("enableNotifications");
+
+if(enableBtn){
+  enableBtn.addEventListener("click", enableNotifications);
+}
+
+// Homepage popup ka Allow button
+const popupAllowBtn =
+  document.getElementById("allowNotifications");
+
+if(popupAllowBtn){
+  popupAllowBtn.addEventListener("click", enableNotifications);
+}
 
 
 const movieList=document.getElementById("movieList");
