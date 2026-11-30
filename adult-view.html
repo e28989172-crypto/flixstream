@@ -440,7 +440,32 @@ downloadBtn.addEventListener("click",()=>{
 
 });
 
+// REPORT PHOTO BY EMAIL
 
+reportPhotoBtn.addEventListener("click",()=>{
+
+  const photoId =
+    new URLSearchParams(location.search).get("photo");
+
+  const subject =
+    "NUVIFLICKHUB Photo Report";
+
+  const body =
+    "I want to report this photo.\n\n" +
+    "Photo Title: " + title.textContent + "\n" +
+    "Photo ID: " + (photoId || "Unknown") + "\n" +
+    "Page: " + location.href + "\n\n" +
+    "Reason for report: ";
+
+  const mailto =
+    "mailto:nuviflickhub@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailto;
+
+});
+  
 // COPY PASSWORD TIMER - 5 SECONDS
 
 copyPasswordBtn.addEventListener("click",()=>{
