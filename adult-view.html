@@ -169,6 +169,59 @@ text-decoration:none;
   font-size:23px;
   cursor:pointer;
 }
+  /* DOWNLOAD TUTORIAL POPUP */
+
+.tutorial-popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#000c;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.tutorial-popup.show{
+  display:flex;
+}
+
+.tutorial-box{
+  width:100%;
+  max-width:500px;
+  padding:18px;
+  position:relative;
+  background:#101522;
+  border:1px solid #283546;
+  border-radius:14px;
+}
+
+.tutorial-box h3{
+  color:#60a5fa;
+  font-size:18px;
+  margin:5px 35px 15px 0;
+}
+
+#closeTutorialPopup{
+  position:absolute;
+  right:12px;
+  top:10px;
+  background:#273444;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-size:24px;
+  width:35px;
+  height:35px;
+  cursor:pointer;
+}
+
+#tutorialVideoHolder iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:9px;
+}
 </style>
 </head>
 
@@ -185,6 +238,9 @@ text-decoration:none;
 </button>
 
 <div class="status" id="downloadTimer"></div>
+  <button class="btn" id="openTutorialBtn" type="button">
+  ▶ How to Download
+  </button>
   <button class="btn report-btn" id="reportPhotoBtn" type="button">
   ⚑ REPORT PHOTO
   </button>
@@ -196,6 +252,20 @@ text-decoration:none;
 <div class="status" id="copyTimer"></div>
 
 <a class="back" href="adult.html">← Back to Gallery</a>
+  <!-- DOWNLOAD TUTORIAL POPUP -->
+<div id="downloadTutorialPopup" class="tutorial-popup">
+
+  <div class="tutorial-box">
+
+    <button id="closeTutorialPopup" type="button">×</button>
+
+    <h3>How to Download Video</h3>
+
+    <div id="tutorialVideoHolder"></div>
+
+  </div>
+
+</div>
   <!-- NUVIFLICKHUB Notification Popup -->
 <div id="notificationPopup" class="notification-popup">
 
