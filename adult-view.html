@@ -483,6 +483,118 @@ copyPasswordBtn.addEventListener("click",()=>{
 
 downloadBtn.disabled = true;
 copyPasswordBtn.disabled = true;
+  // NUVIFLICKHUB NOTIFICATION POPUP
+
+const notificationPopup =
+  document.getElementById("notificationPopup");
+
+const allowNotifications =
+  document.getElementById("allowNotifications");
+
+const laterNotifications =
+  document.getElementById("laterNotifications");
+
+const closeNotificationPopup =
+  document.getElementById("closeNotificationPopup");
+
+function hideNotificationPopup(){
+  notificationPopup.classList.remove("show");
+}
+
+// Show popup every visit until permission is granted
+if(
+  "Notification" in window &&
+  Notification.permission !== "granted"
+){
+  setTimeout(()=>{
+    notificationPopup.classList.add("show");
+  },3000);
+}
+
+// Close button: hide only for this visit
+closeNotificationPopup.addEventListener("click",()=>{
+  hideNotificationPopup();
+});
+
+// Maybe Later: go back to 18+ section
+laterNotifications.addEventListener("click",()=>{
+  window.location.href = "18plus.html";
+});
+
+// Allow Notifications
+allowNotifications.addEventListener("click",async()=>{
+
+  allowNotifications.disabled = true;
+
+  try{
+
+    if(!("Notification" in window)){
+      alert("Your browser does not support notifications.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if(permission !== "granted"){
+
+      if(permission === "denied"){
+        alert("Notifications are blocked. Please allow them from your browser's site settings.");
+      }else{
+        alert("Notification permission was not granted.");
+      }
+
+      return;
+    }
+
+    if(!await isSupported()){
+      alert("Push notifications are not supported in this browser.");
+      return;
+    }
+
+    await signInAnonymously(auth);
+
+    const registration =
+      await navigator.serviceWorker.register(
+        "/flixstream/firebase-messaging-sw.js"
+      );
+
+    const messaging = getMessaging(app);
+
+    const token = await getToken(messaging,{
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if(!token){
+      throw new Error("Notification token could not be generated.");
+    }
+
+    await setDoc(
+      doc(db,"notificationTokens",auth.currentUser.uid),
+      {
+        token: token,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    hideNotificationPopup();
+
+    alert("Notifications enabled successfully!");
+
+  }catch(error){
+
+    console.error("Notification error:",error);
+
+    alert("Notification setup failed. Please try again.");
+
+  }finally{
+
+    allowNotifications.disabled = false;
+
+  }
+
+});
 
 loadPhoto();
 
