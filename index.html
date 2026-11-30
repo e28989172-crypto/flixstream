@@ -407,17 +407,17 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 
+
 // NUVIFLICKHUB PUSH NOTIFICATIONS
 
 const messaging = getMessaging(app);
 
 const VAPID_KEY = "BJPZw6-BDM49w1bfBnP7ug1Uq7RCINJCE4vBCPSFFsWi9cOxa3J0zRljTj5CuoPF78s1Nc5ERQJ92sdkoTNfpvo";
 
-const messaging = getMessaging(app);
-
 async function enableNotifications(){
+
   try{
-    
+
     if(!("Notification" in window)){
       alert("Your browser does not support notifications.");
       return;
@@ -440,8 +440,9 @@ async function enableNotifications(){
     });
 
     if(token){
-      console.log("Notification token:",token);
       alert("Notifications enabled successfully!");
+    }else{
+      alert("Notification token could not be generated.");
     }
 
   }catch(error){
@@ -452,6 +453,10 @@ async function enableNotifications(){
   }
 
 }
+
+document.getElementById("enableNotifications")
+  .addEventListener("click", enableNotifications);
+
 
 const movieList=document.getElementById("movieList");
 const loadStatus=document.getElementById("loadStatus");
