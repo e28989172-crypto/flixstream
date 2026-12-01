@@ -391,8 +391,13 @@ let activeCategory = "All";
 
 function getPhotoCategory(title){
 
-  const match = (title || "").match(/\[([^\]]+)\]/);
-  const tag = match ? match[1].trim().toLowerCase() : "";
+  const normalTitle = (title || "").normalize("NFKC");
+
+  const match = normalTitle.match(/\[([^\]]+)\]/);
+
+  const tag = match
+    ? match[1].trim().toLowerCase()
+    : "";
 
   const categories = {
     hindi: "Hindi",
