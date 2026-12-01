@@ -277,11 +277,55 @@ background:#1d4ed8;
   border-color:#2563eb;
   color:white;
 }
+  
+/* NUVIFLICKHUB AUTO MOVIE BANNER */
+
+#movieBanner{
+  width:calc(100% + 40px);
+  margin:-20px -20px 16px;
+  overflow:hidden;
+  background:#101522;
+  height:125px;
+  border-bottom:1px solid #283546;
+}
+
+#movieBannerTrack{
+  display:flex;
+  width:max-content;
+  height:100%;
+  animation:movieAutoSlide 24s linear infinite;
+}
+
+.banner-movie{
+  flex:0 0 25vw;
+  height:100%;
+  overflow:hidden;
+  padding:3px;
+}
+
+.banner-movie img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:5px;
+  display:block;
+}
+
+@keyframes movieAutoSlide{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+  
   </style>
 </head>
   
 <body>
-
+  
+<!-- NUVIFLICKHUB MOVIE BANNER -->
+<div id="movieBanner">
+  <div id="movieBannerTrack"></div>
+</div>
+  
 <!-- MAINTENANCE SCREEN -->
 <div id="maintenanceScreen" class="show">
   <div class="maintenance-content">
