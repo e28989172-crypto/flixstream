@@ -803,61 +803,96 @@ function normalizeMovieText(value){
     .trim();
       }
   
+
 function renderMovies(){
-const query=clean(document.getElementById("search").value).toLowerCase();
+
+const query = normalizeMovieText(
+  document.getElementById("search").value
+);
+
 movieList.replaceChildren();
-let visible=0;
+let visible = 0;
 
-const filtered=allMovies.filter(movie=>{
-const text=[movie.title,movie.year,movie.genre,movie.story].join(" ").toLowerCase();
-const categoryMatch=activeCategory==="All"||
-movie.genre.toLowerCase().includes(activeCategory.toLowerCase());
-return text.includes(query)&&categoryMatch;
+const filtered = allMovies.filter(movie => {
+
+  const text = normalizeMovieText([
+    movie.title,
+    movie.year,
+    movie.genre,
+    movie.story
+  ].join(" "));
+
+  const category = normalizeMovieText(movie.genre);
+
+  const selectedCategory = normalizeMovieText(activeCategory);
+
+  const categoryMatch =
+    selectedCategory === "all" ||
+    category.includes(selectedCategory);
+
+  return text.includes(query) && categoryMatch;
 });
 
-filtered.forEach(movie=>{
-visible++;
-const card=document.createElement("article");
-card.className="movie";
-card.dataset.category=movie.genre;
+filtered.forEach(movie => {
 
-const link=document.createElement("a");
-link.className="movie-link";
-link.href="movie.html?movie="+encodeURIComponent(movie.id);
+  visible++;
 
-const poster=document.createElement("div");
-poster.className="poster";
+  const card = document.createElement("article");
+  card.className = "movie";
+  card.dataset.category = movie.genre;
 
-if(movie.poster){
-const img=document.createElement("img");
-img.src=movie.poster;
-img.alt=movie.title+" poster";
-img.loading="lazy";
-img.onerror=()=>{
-img.remove();
-poster.append(makeText("div","poster-placeholder","Poster unavailable"));
-};
-poster.append(img);
-}else{
-poster.append(makeText("div","poster-placeholder","Poster unavailable"));
-}
+  const link = document.createElement("a");
+  link.className = "movie-link";
+  link.href = "movie.html?movie=" + encodeURIComponent(movie.id);
 
-const label=makeText("span","poster-label","MOVIE");
-poster.append(label);
+  const poster = document.createElement("div");
+  poster.className = "poster";
 
-const info=document.createElement("div");
-info.className="info";
-info.append(makeText("h3","",movie.title));
-info.append(makeText("p","",[movie.genre,movie.year].filter(Boolean).join(" • ")||"Movie"));
+  if(movie.poster){
 
-link.append(poster,info);
-card.append(link); 
-movieList.append(card);
+    const img = document.createElement("img");
+    img.src = movie.poster;
+    img.alt = movie.title + " poster";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.remove();
+      poster.append(makeText("div","poster-placeholder","Poster unavailable"));
+    };
+
+    poster.append(img);
+
+  }else{
+
+    poster.append(makeText("div","poster-placeholder","Poster unavailable"));
+
+  }
+
+  const label = makeText("span","poster-label","MOVIE");
+  poster.append(label);
+
+  const info = document.createElement("div");
+  info.className = "info";
+
+  info.append(makeText("h3","",movie.title));
+
+  info.append(makeText(
+    "p",
+    "",
+    [movie.genre,movie.year].filter(Boolean).join(" • ") || "Movie"
+  ));
+
+  link.append(poster,info);
+  card.append(link);
+  movieList.append(card);
+
 });
 
-movieCount.textContent=visible+" MOVIES";
-empty.style.display=visible?"none":"block";
+movieCount.textContent = visible + " MOVIES";
+empty.style.display = visible ? "none" : "block";
+
 }
+
 
 document.getElementById("search").addEventListener("input",renderMovies);
 document.getElementById("searchForm").addEventListener("submit",event=>{
