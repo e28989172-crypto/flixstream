@@ -548,6 +548,18 @@ async function loadPhoto(){
     }
 
     const data = snap.data();
+    directDownloadUrl = "";
+directDownloadBtn.style.display = "none";
+
+try {
+  if(data.directDownloadUrl){
+    directDownloadUrl = safeHttpsUrl(data.directDownloadUrl);
+    directDownloadBtn.href = directDownloadUrl;
+    directDownloadBtn.style.display = "block";
+  }
+}catch(error){
+  console.warn("Invalid TeraBox URL:", error);
+}
 
     const safeImageUrl =
       safePixhostImageUrl(data.imageUrl);
