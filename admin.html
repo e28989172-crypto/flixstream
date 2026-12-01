@@ -354,6 +354,29 @@ function safePixhostImageUrl(value){
   }
 }
 
+function normalizeMovieText(value){
+
+  return String(value || "")
+    .normalize("NFKC")
+    .replace(/[\u{1D400}-\u{1D7FF}]/gu, char => {
+      const code = char.codePointAt(0);
+
+      // Mathematical Bold Capital Letters
+      if(code >= 0x1D400 && code <= 0x1D419){
+        return String.fromCharCode(65 + code - 0x1D400);
+      }
+
+      // Mathematical Bold Small Letters
+      if(code >= 0x1D41A && code <= 0x1D433){
+        return String.fromCharCode(97 + code - 0x1D41A);
+      }
+
+      return char;
+    })
+    .toLowerCase()
+    .trim();
+ }
+  
 function makeId(value){
  let slug=value.toLowerCase().trim()
   .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
