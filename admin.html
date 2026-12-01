@@ -479,6 +479,94 @@ message("message","Admin Dashboard connected successfully.");
  }finally{dashboardLoading=false;}
 });
 
+ 
+/* NUVIFLICKHUB MAINTENANCE MANAGER */
+
+async function loadMaintenanceSettings(){
+
+  try{
+
+    const ref = doc(db,"siteSettings","maintenance");
+    const snap = await getDoc(ref);
+
+    if(snap.exists()){
+
+      const data = snap.data();
+
+      $("maintenanceEnabled").checked =
+        data.enabled === true;
+
+      $("maintenanceMessage").value =
+        data.message ||
+        "We are updating NUVIFLICKHUB. Please visit again shortly!";
+
+    }else{
+
+      $("maintenanceEnabled").checked = false;
+
+    }
+
+  }catch(error){
+
+    message(
+      "maintenanceMessageBox",
+      "Settings load failed: " + error.message,
+      "error"
+    );
+
+  }
+
+}
+
+$("saveMaintenanceBtn").addEventListener("click",async()=>{
+
+  const btn = $("saveMaintenanceBtn");
+
+  if(!isAdmin(auth.currentUser)){
+    message(
+      "maintenanceMessageBox",
+      "Admin login required.",
+      "error"
+    );
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  try{
+
+    await setDoc(
+      doc(db,"siteSettings","maintenance"),
+      {
+        enabled: $("maintenanceEnabled").checked,
+        message: $("maintenanceMessage").value.trim(),
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    message(
+      "maintenanceMessageBox",
+      "Maintenance settings saved successfully!"
+    );
+
+  }catch(error){
+
+    message(
+      "maintenanceMessageBox",
+      "Save failed: " + error.message,
+      "error"
+    );
+
+  }finally{
+
+    btn.disabled = false;
+    btn.textContent = "Save Maintenance Settings";
+
+  }
+
+});
+ 
 /* MOVIE MANAGER */
 
 function clearForm(){
