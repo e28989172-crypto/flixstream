@@ -83,6 +83,37 @@ color:#94a3b8;
 font-size:13px;
 margin-top:15px;
 }
+  /* 18+ CATEGORY FILTERS */
+.category-filters{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:15px 0 5px;
+  margin-top:8px;
+  scrollbar-width:none;
+}
+
+.category-filters::-webkit-scrollbar{
+  display:none;
+}
+
+.category-btn{
+  flex-shrink:0;
+  padding:9px 15px;
+  border:1px solid #283546;
+  border-radius:20px;
+  background:#101522;
+  color:#aab4c4;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.category-btn.active{
+  background:#2563eb;
+  border-color:#2563eb;
+  color:white;
+}
 
 .load-more{
 display:block;
