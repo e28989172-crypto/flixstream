@@ -74,6 +74,31 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
 
 <section id="dashboard" class="hidden">
  <div id="message" aria-live="polite"></div>
+ 
+<section class="panel">
+  <h2>Website Maintenance Mode</h2>
+
+  <p class="note">
+    Website ko temporarily maintenance mode par rakhein.
+    Updates complete hone par ise OFF kar dein.
+  </p>
+
+  <div class="checkrow">
+    <input type="checkbox" id="maintenanceEnabled">
+    <label for="maintenanceEnabled">
+      Enable Maintenance Mode
+    </label>
+  </div>
+
+  <label>Maintenance Message</label>
+  <textarea id="maintenanceMessage">We are updating NUVIFLICKHUB. Please visit again shortly!</textarea>
+
+  <button id="saveMaintenanceBtn" type="button">
+    Save Maintenance Settings
+  </button>
+
+  <div id="maintenanceMessageBox" aria-live="polite"></div>
+</section>
 
  <section class="panel">
   <h2>Movie Manager</h2>
