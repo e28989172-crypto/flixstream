@@ -71,6 +71,43 @@ cursor:pointer;
 .home{background:#273444;color:white}
 button:disabled{opacity:.7;cursor:wait}
 #timer{color:#60a5fa;font-weight:bold;margin-top:15px}
+
+  /* NUVIFLICKHUB MAINTENANCE SCREEN */
+#maintenanceScreen{
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  z-index:999999;
+  background:#080b12;
+  color:#fff;
+  padding:20px;
+  overflow:hidden;
+  box-sizing:border-box;
+  text-align:center;
+}
+#maintenanceScreen.show{display:block;}
+#maintenanceScreen .maintenance-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:calc(100% - 40px);
+  max-width:380px;
+  text-align:center;
+}
+#maintenanceScreen h2{
+  color:#60a5fa;
+  font-size:24px;
+  margin-bottom:15px;
+}
+#maintenanceScreen p{
+  color:#aab4c4;
+  font-size:15px;
+  line-height:1.6;
+}
 </style>
 </head>
 
