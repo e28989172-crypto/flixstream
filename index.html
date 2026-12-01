@@ -537,7 +537,31 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
   const auth = getAuth(app);
+  /* CHECK WEBSITE MAINTENANCE */
+async function checkMaintenanceMode(){
+  try{
+    const snap = await getDoc(
+      doc(db,"siteSettings","maintenance")
+    );
 
+    if(snap.exists()){
+      const data = snap.data();
+
+      if(data.enabled === true){
+        document.getElementById("maintenanceText").textContent =
+          data.message ||
+          "We are updating NUVIFLICKHUB. Please visit again shortly!";
+
+        document.getElementById("maintenanceScreen").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+    }
+  }catch(error){
+    console.error("Maintenance check error:",error);
+  }
+}
+
+checkMaintenanceMode();
 
 // NUVIFLICKHUB PUSH NOTIFICATIONS
 
