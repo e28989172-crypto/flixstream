@@ -704,8 +704,8 @@ function renderMovies(){
  const search=normalizeMovieText($("movieSearch").value);
  list.replaceChildren();
  const filtered=allMovies.filter(m=>
-  String(m.title||m.name||m.id).toLowerCase().includes(search)
- );
+  normalizeMovieText(m.title||m.name||m.id).includes(search)
+);
  if(!filtered.length){list.textContent="No movies found.";return;}
 
  filtered.forEach(movie=>{
