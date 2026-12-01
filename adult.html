@@ -542,6 +542,7 @@ if(!imageUrl){
         encodeURIComponent(photoDoc.id);
 
       link.className = "movie-card";
+      link.dataset.category = getPhotoCategory(data.title);
 
       const img = document.createElement("img");
 
@@ -559,6 +560,7 @@ if(!imageUrl){
       gallery.appendChild(link);
 
     });
+    filterGallery();
 
     hasMore = snapshot.docs.length === PAGE_SIZE;
 
