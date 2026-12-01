@@ -246,6 +246,47 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+  /* CHECK WEBSITE MAINTENANCE */
+async function checkMaintenanceMode(){
+
+  const screen =
+    document.getElementById("maintenanceScreen");
+
+  try{
+
+    const snap = await getDoc(
+      doc(db,"siteSettings","maintenance")
+    );
+
+    if(snap.exists() && snap.data().enabled === true){
+
+      const data = snap.data();
+
+      document.getElementById("maintenanceText").textContent =
+        data.message ||
+        "We are updating NUVIFLICKHUB. Please visit again shortly!";
+
+      screen.classList.add("show");
+      document.body.style.overflow = "hidden";
+
+    }else{
+
+      screen.classList.remove("show");
+      document.body.style.overflow = "";
+
+    }
+
+  }catch(error){
+
+    console.error("Maintenance check error:",error);
+
+    screen.classList.remove("show");
+    document.body.style.overflow = "";
+
+  }
+}
+
+checkMaintenanceMode();
 
 const movies = {
   interstellar:{
