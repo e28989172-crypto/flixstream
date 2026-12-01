@@ -388,6 +388,86 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+  
+/* LOAD 4 MOVIES FOR AUTO BANNER */
+
+async function loadMovieBanner(){
+
+  const banner = document.getElementById("movieBanner");
+  const track = document.getElementById("movieBannerTrack");
+
+  try{
+
+    const snap = await getDocs(
+      query(collection(db,"movies"),limit(4))
+    );
+
+    const posters = [];
+
+    snap.forEach(movieDoc => {
+
+      const data = movieDoc.data();
+
+      if(typeof data.poster === "string"){
+
+        try{
+          const url = new URL(data.poster);
+
+          if(
+            url.protocol === "https:" &&
+            !url.username &&
+            !url.password
+          ){
+            posters.push(url.href);
+          }
+
+        }catch(error){}
+      }
+
+    });
+
+    if(posters.length === 0){
+      banner.style.display = "none";
+      return;
+    }
+
+    function addPosters(){
+
+      posters.forEach(url => {
+
+        const item = document.createElement("div");
+        item.className = "banner-movie";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Movie Poster";
+        img.loading = "eager";
+
+        item.appendChild(img);
+        track.appendChild(item);
+
+      });
+
+    }
+
+    addPosters();
+    addPosters();
+
+    if(posters.length < 4){
+      track.style.animation = "none";
+    }
+
+  }catch(error){
+
+    console.error("Movie banner error:",error);
+    banner.style.display = "none";
+
+  }
+
+}
+
+loadMovieBanner();
+  
 /* CHECK WEBSITE MAINTENANCE */
 async function checkMaintenanceMode(){
 
