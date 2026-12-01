@@ -1125,6 +1125,9 @@ $("addAdultPhotoBtn").addEventListener("click",async()=>{
     const imageUrl = safePixhostImageUrl($("adultPhotoImage").value.trim());
     const downloadUrl = validUrl($("adultPhotoDownload").value.trim());
     const downloadPassword = $("adultPhotoPassword").value.trim();
+   const directDownloadUrl = validUrl(
+  $("adultPhotoDirectDownload").value.trim()
+);
 
     if(!title)throw new Error("Photo title daalo.");
     if(!imageUrl){
