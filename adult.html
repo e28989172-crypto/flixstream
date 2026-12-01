@@ -173,10 +173,62 @@ background:#1d4ed8;
   font-weight:bold;
   cursor:pointer;
 }
-</style>
-</head>
+  /* NUVIFLICKHUB MAINTENANCE SCREEN */
+#maintenanceScreen{
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  z-index:9999999;
+  background:#080b12;
+  color:#fff;
+  padding:20px;
+  overflow:hidden;
+  box-sizing:border-box;
+  text-align:center;
+}
 
+#maintenanceScreen.show{
+  display:block;
+}
+
+#maintenanceScreen .maintenance-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:calc(100% - 40px);
+  max-width:380px;
+  text-align:center;
+}
+
+#maintenanceScreen h2{
+  color:#60a5fa;
+  font-size:24px;
+  margin-bottom:15px;
+}
+
+#maintenanceScreen p{
+  color:#aab4c4;
+  font-size:15px;
+  line-height:1.6;
+}
 <body>
+
+<!-- MAINTENANCE SCREEN -->
+<div id="maintenanceScreen" class="show">
+  <div class="maintenance-content">
+    <h2>NUVIFLICKHUB</h2>
+    <h2>Website Under Maintenance</h2>
+    <p id="maintenanceText">
+      We are updating NUVIFLICKHUB.
+      Please visit again shortly!
+    </p>
+    <p>Thank you for your patience.</p>
+  </div>
+</div>
 
 <header>
   <div>NUVIFLICKHUB 18+</div>
@@ -217,7 +269,44 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+/* CHECK WEBSITE MAINTENANCE */
+async function checkMaintenanceMode(){
 
+  const screen = document.getElementById("maintenanceScreen");
+
+  try{
+    const snap = await getDoc(
+      doc(db,"siteSettings","maintenance")
+    );
+
+    if(snap.exists() && snap.data().enabled === true){
+
+      const data = snap.data();
+
+      document.getElementById("maintenanceText").textContent =
+        data.message ||
+        "We are updating NUVIFLICKHUB. Please visit again shortly!";
+
+      screen.classList.add("show");
+      document.body.style.overflow = "hidden";
+
+    }else{
+
+      screen.classList.remove("show");
+      document.body.style.overflow = "";
+
+    }
+
+  }catch(error){
+
+    console.error("Maintenance check error:",error);
+    screen.classList.remove("show");
+    document.body.style.overflow = "";
+
+  }
+}
+
+checkMaintenanceMode();
 const gallery = document.getElementById("adultGallery");
 const status = document.getElementById("galleryStatus");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
