@@ -385,6 +385,58 @@ checkMaintenanceMode();
 const gallery = document.getElementById("adultGallery");
 const status = document.getElementById("galleryStatus");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
+  // 18+ CATEGORY FILTER SYSTEM
+
+let activeCategory = "All";
+
+function getPhotoCategory(title){
+
+  const match = (title || "").match(/\[([^\]]+)\]/);
+  const tag = match ? match[1].trim().toLowerCase() : "";
+
+  const categories = {
+    hindi: "Hindi",
+    english: "English",
+    japanese: "Japanese",
+    korean: "Korean",
+    chinese: "Chinese"
+  };
+
+  return categories[tag] || "Other";
+}
+
+function filterGallery(){
+
+  document.querySelectorAll("#adultGallery .movie-card")
+    .forEach(card => {
+
+      const category = card.dataset.category;
+
+      card.style.display =
+        activeCategory === "All" || category === activeCategory
+          ? ""
+          : "none";
+
+    });
+}
+
+document.querySelectorAll(".category-btn").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    activeCategory = button.dataset.category;
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterGallery();
+
+  });
+
+});
 
 const PAGE_SIZE = 12;
   
