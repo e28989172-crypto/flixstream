@@ -352,10 +352,61 @@ nav a{font-size:12px}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
 }
+  /* NUVIFLICKHUB MAINTENANCE SCREEN */
+#maintenanceScreen{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:#080b12;
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+
+#maintenanceScreen.show{
+  display:flex;
+}
+
+.maintenance-content{
+  max-width:450px;
+}
+
+.maintenance-content h1{
+  color:#60a5fa;
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.maintenance-content p{
+  color:#aab4c4;
+  line-height:1.7;
+  font-size:15px;
+}
 </style>
 </head>
+  
+  <body>
 
-<body>
+<!-- MAINTENANCE SCREEN -->
+<div id="maintenanceScreen">
+  <div class="maintenance-content">
+    <h1>NUVIFLICKHUB</h1>
+    <h2>Website Under Maintenance</h2>
+    <p id="maintenanceText">
+      We are updating NUVIFLICKHUB.
+      Please visit again shortly!
+    </p>
+    <p>Thank you for your patience.</p>
+  </div>
+</div>
+
+<header>
+<a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
+NUVI<span>FLICKHUB</span>
+</a>
 <header>
 <a href="index.html" class="logo" style="text-decoration:none;color:inherit;">
 NUVI<span>FLICKHUB</span>
