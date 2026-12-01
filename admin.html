@@ -701,7 +701,7 @@ renderMovies();
 
 function renderMovies(){
  const list=$("movieList");
- const search=$("movieSearch").value.trim().toLowerCase();
+ const search=normalizeMovieText($("movieSearch").value);
  list.replaceChildren();
  const filtered=allMovies.filter(m=>
   String(m.title||m.name||m.id).toLowerCase().includes(search)
