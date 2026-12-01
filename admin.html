@@ -1151,13 +1151,13 @@ $("addAdultPhotoBtn").addEventListener("click",async()=>{
     const id = editingAdultPhotoId || ("photo_"+Date.now());
 
     const photoData = {
-      title,
-      imageUrl,
-      downloadUrl,
-      downloadPassword,
-      updatedAt:serverTimestamp()
-    };
-
+  title,
+  imageUrl,
+  downloadUrl,
+  downloadPassword,
+  directDownloadUrl,
+  updatedAt:serverTimestamp()
+};
     if(!isEditing){
       photoData.createdAt = serverTimestamp();
     }
