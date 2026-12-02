@@ -1005,6 +1005,9 @@ $("cancelAdultPhotoEditBtn").addEventListener("click",()=>{
 });
 
 
+let adultPhotoVisibleCount = 3;
+let allAdultPhotoDocs = [];
+
 async function loadAdultPhotos(){
 
   const list = $("adultPhotoList");
@@ -1014,141 +1017,10 @@ async function loadAdultPhotos(){
 
     const snap = await getDocs(collection(db,"adultPhotos"));
 
-    list.replaceChildren();
+    allAdultPhotoDocs = snap.docs;
+    adultPhotoVisibleCount = 3;
 
-    if(snap.empty){
-      list.textContent = "Abhi koi photo add nahi hai.";
-      return;
-    }
-
-    snap.forEach(photoDoc=>{
-
-      const data = photoDoc.data();
-
-      const item = document.createElement("div");
-      item.className = "photo-item";
-
-      const title = document.createElement("p");
-      title.textContent = data.title || "Untitled";
-
-      const preview = document.createElement("img");
-
-const safePreviewUrl = safePixhostImageUrl(data.imageUrl);
-
-preview.src = safePreviewUrl;
-
-preview.alt = data.title || "Photo Preview";
-preview.style.width = "150px";
-preview.style.height = "auto";
-preview.style.borderRadius = "10px";
-preview.style.display = "block";
-
-      const status = document.createElement("p");
-      status.textContent = "Image loading...";
-
-      preview.onload = ()=>{
-        status.textContent = "Image loaded successfully";
-      };
-
-      preview.onerror = ()=>{
-        status.textContent = "Image link not working";
-      };
-
-      const urlText = document.createElement("p");
-      urlText.textContent = "Image URL: " + (data.imageUrl || "Missing");
-      urlText.style.wordBreak = "break-all";
-
-      const downloadText = document.createElement("p");
-      downloadText.textContent = "Download URL: " + (data.downloadUrl || "Missing");
-      downloadText.style.wordBreak = "break-all";
-
-      const passwordText = document.createElement("p");
-      passwordText.textContent = data.downloadPassword
-        ? "Download Password: Set"
-        : "Download Password: Not set";
-
-      const link = document.createElement("a");
-
-const safePhotoLink = safePixhostImageUrl(data.imageUrl);
-
-link.href = safePhotoLink || "#";
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "View Photo";
-
-if(!safePhotoLink){
-  link.removeAttribute("target");
-  link.textContent = "Invalid Photo URL";
-  link.style.pointerEvents = "none";
-}
-
-      const edit = document.createElement("button");
-      edit.type = "button";
-      edit.textContent = "Edit";
-
-      edit.addEventListener("click",()=>{
-
-        editingAdultPhotoId = photoDoc.id;
-
-        $("adultPhotoTitle").value = data.title || "";
-        $("adultPhotoImage").value = data.imageUrl || "";
-        $("adultPhotoDownload").value = data.downloadUrl || "";
-        $("adultPhotoPassword").value = data.downloadPassword || "";
-       $("adultPhotoDirectDownload").value = data.directDownloadUrl || "";
-
-        $("addAdultPhotoBtn").textContent = "Update Photo";
-        $("cancelAdultPhotoEditBtn").classList.remove("hidden");
-
-        $("adultPhotoTitle").scrollIntoView({
-          behavior:"smooth",
-          block:"center"
-        });
-
-        message("adultPhotoMessage","Editing photo: "+(data.title || photoDoc.id));
-      });
-
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "danger";
-      del.textContent = "Delete";
-
-      del.addEventListener("click",async()=>{
-
-        if(!confirm("Is photo ko delete karna hai?"))return;
-
-        try{
-
-          await deleteDoc(doc(db,"adultPhotos",photoDoc.id));
-
-          if(editingAdultPhotoId === photoDoc.id){
-            clearAdultPhotoForm();
-          }
-
-          message("adultPhotoMessage","Photo deleted.");
-          await loadAdultPhotos();
-
-        }catch(error){
-
-          message("adultPhotoMessage","Delete failed: "+error.message,"error");
-
-        }
-      });
-
-      item.append(
-        title,
-        preview,
-        status,
-        urlText,
-        downloadText,
-        passwordText,
-        link,
-        edit,
-        del
-      );
-
-      list.appendChild(item);
-
-    });
+    renderAdultPhotos();
 
   }catch(error){
 
@@ -1158,6 +1030,159 @@ if(!safePhotoLink){
   }
 }
 
+function renderAdultPhotos(){
+
+  const list = $("adultPhotoList");
+  list.replaceChildren();
+
+  if(!allAdultPhotoDocs.length){
+    list.textContent = "Abhi koi photo add nahi hai.";
+    return;
+  }
+
+  const visiblePhotos = allAdultPhotoDocs.slice(0,adultPhotoVisibleCount);
+
+  visiblePhotos.forEach(photoDoc=>{
+
+    const data = photoDoc.data();
+
+    const item = document.createElement("div");
+    item.className = "photo-item";
+
+    const title = document.createElement("p");
+    title.textContent = data.title || "Untitled";
+
+    const preview = document.createElement("img");
+    const safePreviewUrl = safePixhostImageUrl(data.imageUrl);
+
+    preview.src = safePreviewUrl;
+    preview.alt = data.title || "Photo Preview";
+    preview.style.width = "150px";
+    preview.style.height = "auto";
+    preview.style.borderRadius = "10px";
+    preview.style.display = "block";
+
+    const status = document.createElement("p");
+    status.textContent = "Image loading...";
+
+    preview.onload = ()=>{
+      status.textContent = "Image loaded successfully";
+    };
+
+    preview.onerror = ()=>{
+      status.textContent = "Image link not working";
+    };
+
+    const urlText = document.createElement("p");
+    urlText.textContent = "Image URL: " + (data.imageUrl || "Missing");
+    urlText.style.wordBreak = "break-all";
+
+    const downloadText = document.createElement("p");
+    downloadText.textContent = "Download URL: " + (data.downloadUrl || "Missing");
+    downloadText.style.wordBreak = "break-all";
+
+    const passwordText = document.createElement("p");
+    passwordText.textContent = data.downloadPassword
+      ? "Download Password: Set"
+      : "Download Password: Not set";
+
+    const link = document.createElement("a");
+    const safePhotoLink = safePixhostImageUrl(data.imageUrl);
+
+    link.href = safePhotoLink || "#";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View Photo";
+
+    if(!safePhotoLink){
+      link.removeAttribute("target");
+      link.textContent = "Invalid Photo URL";
+      link.style.pointerEvents = "none";
+    }
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.textContent = "Edit";
+
+    edit.addEventListener("click",()=>{
+
+      editingAdultPhotoId = photoDoc.id;
+
+      $("adultPhotoTitle").value = data.title || "";
+      $("adultPhotoImage").value = data.imageUrl || "";
+      $("adultPhotoDownload").value = data.downloadUrl || "";
+      $("adultPhotoPassword").value = data.downloadPassword || "";
+      $("adultPhotoDirectDownload").value = data.directDownloadUrl || "";
+
+      $("addAdultPhotoBtn").textContent = "Update Photo";
+      $("cancelAdultPhotoEditBtn").classList.remove("hidden");
+
+      $("adultPhotoTitle").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+      message("adultPhotoMessage","Editing photo: "+(data.title || photoDoc.id));
+    });
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger";
+    del.textContent = "Delete";
+
+    del.addEventListener("click",async()=>{
+
+      if(!confirm("Is photo ko delete karna hai?"))return;
+
+      try{
+
+        await deleteDoc(doc(db,"adultPhotos",photoDoc.id));
+
+        if(editingAdultPhotoId === photoDoc.id){
+          clearAdultPhotoForm();
+        }
+
+        message("adultPhotoMessage","Photo deleted.");
+        await loadAdultPhotos();
+
+      }catch(error){
+
+        message("adultPhotoMessage","Delete failed: "+error.message,"error");
+
+      }
+    });
+
+    item.append(
+      title,
+      preview,
+      status,
+      urlText,
+      downloadText,
+      passwordText,
+      link,
+      edit,
+      del
+    );
+
+    list.appendChild(item);
+
+  });
+
+  if(allAdultPhotoDocs.length > adultPhotoVisibleCount){
+
+    const more = document.createElement("button");
+    more.type = "button";
+    more.textContent = "Load More Photos";
+    more.className = "secondary";
+
+    more.addEventListener("click",()=>{
+      adultPhotoVisibleCount += 3;
+      renderAdultPhotos();
+    });
+
+    list.appendChild(more);
+  }
+}
 
 $("addAdultPhotoBtn").addEventListener("click",async()=>{
 
