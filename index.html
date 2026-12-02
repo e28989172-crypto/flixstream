@@ -852,6 +852,7 @@ const query = normalizeMovieText(
 );
 
 movieList.replaceChildren();
+loadStatus.textContent = "";
 let visible = 0;
 
 const filtered = allMovies.filter(movie => {
