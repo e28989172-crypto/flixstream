@@ -699,82 +699,131 @@ renderMovies();
  }
 }
 
+
+
+let movieVisibleCount = 3;
+
 function renderMovies(){
  const list=$("movieList");
  const search=normalizeMovieText($("movieSearch").value);
+
  list.replaceChildren();
+
  const filtered=allMovies.filter(m=>
   normalizeMovieText(m.title||m.name||m.id).includes(search)
-);
- if(!filtered.length){list.textContent="No movies found.";return;}
+ );
 
- filtered.forEach(movie=>{
+ if(!filtered.length){
+  list.textContent="No movies found.";
+  return;
+ }
+
+ const visibleMovies=filtered.slice(0,movieVisibleCount);
+
+ visibleMovies.forEach(movie=>{
   const item=document.createElement("div");
   item.className="movie-item";
+
   const poster=validUrl(movie.poster||movie.posterUrl||"");
+
   if(poster){
    const img=document.createElement("img");
-   img.src=poster;img.alt="";
-   img.onerror=()=>img.remove();
+   img.src=poster;
+   img.alt="";
+   img.loading="lazy";
    item.appendChild(img);
   }
+
   const info=document.createElement("div");
   info.className="movie-info";
+
   const title=document.createElement("strong");
   title.textContent=movie.title||movie.name||"Untitled";
+
   const detail=document.createElement("div");
   detail.className="small";
   detail.textContent="ID: "+movie.id+" | "+(movie.year||"Year not set");
+
   const actions=document.createElement("div");
   actions.className="actions";
+
   const edit=document.createElement("button");
   edit.textContent="Edit";
   edit.addEventListener("click",()=>editMovie(movie.id));
+
   const del=document.createElement("button");
-  del.textContent="Delete";del.className="danger";
+  del.textContent="Delete";
+  del.className="danger";
   del.addEventListener("click",()=>deleteMovie(movie.id));
+
   actions.append(edit,del);
   info.append(title,detail,actions);
   item.appendChild(info);
   list.appendChild(item);
  });
-}
 
-$("movieSearch").addEventListener("input",renderMovies);
+ if(filtered.length>movieVisibleCount){
 
-function editMovie(id){
- const m=allMovies.find(x=>x.id===id);
- if(!m)return;
- editingId=id;
- $("formTitle").textContent="Edit Movie";
- $("saveBtn").textContent="Update Movie";
- $("movieTitle").value=m.title||m.name||"";
- $("movieId").value=id;
- $("year").value=m.year||"";
- $("genre").value=m.genre||"";
- $("rating").value=m.rating||"";
- $("director").value=m.director||"";
- $("cast").value=Array.isArray(m.cast)?m.cast.join(", "):(m.cast||"");
- $("story").value=m.story||"";
- $("poster").value=m.poster||m.posterUrl||"";
- $("screenshots").value=Array.isArray(m.screenshots)?m.screenshots.join(", "):"";
- $("trailer").value=m.trailer||m.trailerUrl||"";
- $("watchLink").value=m.watch||m.watchUrl||m.watchLink||"";
- $("download720").value=m.download720||"";
-$("download1080").value=m.download1080||"";
-$("download2k").value=m.download2k||"";
- $("movieForm").scrollIntoView({behavior:"smooth"});
-}
+  const more=document.createElement("button");
+  more.textContent="Load More Movies";
+  more.className="secondary";
 
-async function deleteMovie(id){
- if(!confirm("Kya tum sach mein ye movie delete karna chahte ho?"))return;
- try{
-  await deleteDoc(doc(db,"movies",id));
-  message("message","Movie deleted successfully.");
-  if(editingId===id)clearForm();
-  await loadMovies();
- }catch(error){message("message","Delete failed: "+error.message,"error");}
+  more.addEventListener("click",()=>{
+   movieVisibleCount+=3;
+   renderMovies();
+  });
+
+  list.appendChild(more);
  }
+}
+
+$("movieSearch").addEventListener("input",()=>{
+ movieVisibleCount=3;
+ renderMovies();
+});
+
+  const detail=document.createElement("div");
+  detail.className="small";
+  detail.textContent="ID: "+movie.id+" | "+(movie.year||"Year not set");
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.addEventListener("click",()=>editMovie(movie.id));
+
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="danger";
+  del.addEventListener("click",()=>deleteMovie(movie.id));
+
+  actions.append(edit,del);
+  info.append(title,detail,actions);
+  item.appendChild(info);
+  list.appendChild(item);
+ });
+
+ if(filtered.length>movieVisibleCount){
+
+  const more=document.createElement("button");
+  more.textContent="Load More Movies";
+  more.className="secondary";
+
+  more.addEventListener("click",()=>{
+   movieVisibleCount+=3;
+   renderMovies();
+  });
+  $("movieSearch").addEventListener("input",()=>{
+ movieVisibleCount=3;
+ renderMovies();
+});
+  function editMovie(id){
+
+  list.appendChild(more);
+ }
+}
+
  /* GLOBAL THEME MANAGER */
 
 const allowedThemes=["auto","default","summer","winter","diwali","christmas","holi"];
