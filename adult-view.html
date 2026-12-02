@@ -615,7 +615,10 @@ try {
     photo.alt = data.title || "NUVIFLICKHUB Photo";
     title.textContent = data.title || "";
 
-    photo.src = safeImageUrl;
+    photo.loading = "eager";
+photo.decoding = "async";
+photo.fetchPriority = "high";
+photo.src = safeImageUrl;
 
     downloadUrl = "";
 
