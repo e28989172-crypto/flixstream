@@ -618,23 +618,24 @@ async function loadGallery(){
     : "Loading more photos...";
 
   try{
+const photosRef = collection(db,"adultPhotos");
 
-    const photosRef = collection(db,"adultPhotos");
+let photosQuery;
 
-    let photosQuery;
-
-    if(lastVisible){
-      photosQuery = query(
-        photosRef,
-        startAfter(lastVisible),
-        limit(PAGE_SIZE)
-      );
-    }else{
-      photosQuery = query(
-        photosRef,
-        limit(PAGE_SIZE)
-      );
-    }
+if(lastVisible){
+  photosQuery = query(
+    photosRef,
+    orderBy("createdAt","desc"),
+    startAfter(lastVisible),
+    limit(PAGE_SIZE)
+  );
+}else{
+  photosQuery = query(
+    photosRef,
+    orderBy("createdAt","desc"),
+    limit(PAGE_SIZE)
+  );
+}
 
     const snapshot = await getDocs(photosQuery);
 
