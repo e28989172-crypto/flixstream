@@ -527,6 +527,45 @@ let downloadPassword = "";
 
 let downloading = false;
 let copying = false;
+  
+let directDownloading = false;
+
+directDownloadBtn.addEventListener("click",(event)=>{
+
+  event.preventDefault();
+
+  if(directDownloading || !directDownloadUrl) return;
+
+  directDownloading = true;
+  directDownloadBtn.style.pointerEvents = "none";
+
+  let count = 10;
+
+  directDownloadBtn.textContent =
+    "PLEASE WAIT " + count + " SECONDS";
+
+  const interval = setInterval(()=>{
+
+    count--;
+
+    if(count > 0){
+
+      directDownloadBtn.textContent =
+        "PLEASE WAIT " + count + " SECONDS";
+
+    }else{
+
+      clearInterval(interval);
+
+      directDownloadBtn.textContent = "OPENING DOWNLOAD...";
+
+      window.location.href = directDownloadUrl;
+
+    }
+
+  },1000);
+
+});
 
 async function loadPhoto(){
 
