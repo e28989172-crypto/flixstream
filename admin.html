@@ -681,27 +681,35 @@ download2k:validUrl($("download2k").value.trim()),
  }
 });
 
+
 async function loadMovies(){
  const list=$("movieList");
  list.textContent="Loading movies...";
+
  try{
   const snap=await getDocs(collection(db,"movies"));
-  allMovies=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  allMovies=snap.docs.map(d=>({
+   id:d.id,
+   ...d.data()
+  }));
+
   allMovies.sort((a,b)=>{
- const ta=a.createdAt?.toMillis?.()||0;
- const tb=b.createdAt?.toMillis?.()||0;
- return tb-ta;
-});
-renderMovies();
+   const ta=a.createdAt?.toMillis?.()||0;
+   const tb=b.createdAt?.toMillis?.()||0;
+   return tb-ta;
+  });
+
+  movieVisibleCount=3;
+  renderMovies();
+
  }catch(error){
   list.textContent="Movies load error: "+error.message;
   throw error;
  }
 }
 
-
-
-let movieVisibleCount = 3;
+let movieVisibleCount=3;
 
 function renderMovies(){
  const list=$("movieList");
@@ -763,7 +771,6 @@ function renderMovies(){
  });
 
  if(filtered.length>movieVisibleCount){
-
   const more=document.createElement("button");
   more.textContent="Load More Movies";
   more.className="secondary";
@@ -781,48 +788,6 @@ $("movieSearch").addEventListener("input",()=>{
  movieVisibleCount=3;
  renderMovies();
 });
-
-  const detail=document.createElement("div");
-  detail.className="small";
-  detail.textContent="ID: "+movie.id+" | "+(movie.year||"Year not set");
-
-  const actions=document.createElement("div");
-  actions.className="actions";
-
-  const edit=document.createElement("button");
-  edit.textContent="Edit";
-  edit.addEventListener("click",()=>editMovie(movie.id));
-
-  const del=document.createElement("button");
-  del.textContent="Delete";
-  del.className="danger";
-  del.addEventListener("click",()=>deleteMovie(movie.id));
-
-  actions.append(edit,del);
-  info.append(title,detail,actions);
-  item.appendChild(info);
-  list.appendChild(item);
- });
-
- if(filtered.length>movieVisibleCount){
-
-  const more=document.createElement("button");
-  more.textContent="Load More Movies";
-  more.className="secondary";
-
-  more.addEventListener("click",()=>{
-   movieVisibleCount+=3;
-   renderMovies();
-  });
-  $("movieSearch").addEventListener("input",()=>{
- movieVisibleCount=3;
- renderMovies();
-});
-  function editMovie(id){
-
-  list.appendChild(more);
- }
-}
 
  /* GLOBAL THEME MANAGER */
 
