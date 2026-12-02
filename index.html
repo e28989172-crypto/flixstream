@@ -17,6 +17,47 @@
 <meta name="theme-color" content="#080b12">
 <title>NUVIFLICKHUB | Discover Movies</title>
 
+  
+<script>
+(function(){
+
+  const allowed = [
+    "default",
+    "summer",
+    "winter",
+    "diwali",
+    "christmas",
+    "holi"
+  ];
+
+  let theme = "";
+
+  try {
+    theme = localStorage.getItem("nuviflickhub_theme") || "";
+  } catch(e) {}
+
+  if(!allowed.includes(theme)){
+
+    const month = new Date().getMonth();
+
+    if(month === 11 || month <= 1){
+      theme = "winter";
+    }else if(month >= 3 && month <= 5){
+      theme = "summer";
+    }else{
+      theme = "default";
+    }
+  }
+
+  document.documentElement.dataset.theme=theme;
+
+try{
+  localStorage.setItem("nuviflickhub_theme",theme);
+}catch(e){}
+
+})();
+</script>
+  
 <style>
 :root{
 --bg:#080b12;
