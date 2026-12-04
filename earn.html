@@ -456,6 +456,22 @@ provider.setCustomParameters({
   prompt: "select_account"
 });
 
+  // SAVE INCOMING REFERRAL CODE
+
+const incomingReferral =
+  new URLSearchParams(window.location.search).get("ref");
+
+if (
+  incomingReferral &&
+  incomingReferral.length <= 128 &&
+  /^[a-zA-Z0-9_-]+$/.test(incomingReferral)
+) {
+  localStorage.setItem(
+    "nfh_pending_referral",
+    incomingReferral
+  );
+}
+  
 // ELEMENTS
 
 const loginSection =
