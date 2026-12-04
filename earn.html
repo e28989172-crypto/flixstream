@@ -617,14 +617,22 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
         // GENERATE UNIQUE REFERRAL LINK
 
-    const referralLink =
-      window.location.origin +
-      window.location.pathname +
-      "?ref=" +
-      encodeURIComponent(user.uid);
+    const referralHash = await crypto.subtle.digest(
+  "SHA-256",
+  new TextEncoder().encode(user.uid)
+);
 
-    document.getElementById("referralLink").value =
-      referralLink;
+const referralCode = Array.from(
+  new Uint8Array(referralHash)
+).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 20);
+
+const referralLink =
+  window.location.origin +
+  window.location.pathname +
+  "?ref=" + referralCode;
+
+document.getElementById("referralLink").value =
+  referralLink;
 
     loginSection.classList.add("hidden");
     dashboardSection.classList.remove("hidden");
