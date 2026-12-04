@@ -2202,6 +2202,196 @@ document.getElementById("animeList").addEventListener("click", async event => {
 
 loadAnime();
  
+ 
+/* ANIME ADVERTISEMENT SETTINGS */
+
+const animeAdPlacements = {
+  home: {
+    enabled: "animeHomeAdEnabled",
+    type: "animeHomeAdType",
+    media: "animeHomeAdMedia",
+    destination: "animeHomeAdDestination",
+    delay: "animeHomeAdDelay",
+    frequency: "animeHomeAdFrequency"
+  },
+  details: {
+    enabled: "animeDetailsAdEnabled",
+    type: "animeDetailsAdType",
+    media: "animeDetailsAdMedia",
+    destination: "animeDetailsAdDestination",
+    delay: "animeDetailsAdDelay",
+    frequency: "animeDetailsAdFrequency"
+  },
+  password: {
+    enabled: "animePasswordAdEnabled",
+    type: "animePasswordAdType",
+    media: "animePasswordAdMedia",
+    destination: "animePasswordAdDestination",
+    delay: "animePasswordAdDelay",
+    frequency: "animePasswordAdFrequency"
+  },
+  banner: {
+    enabled: "animeBannerAdEnabled",
+    type: "animeBannerAdType",
+    media: "animeBannerAdMedia",
+    destination: "animeBannerAdDestination",
+    interval: "animeBannerAdInterval"
+  }
+};
+
+function validAnimeAdUrl(value) {
+  if (!value) return true;
+
+  try {
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function loadAnimeAds() {
+  const msg = document.getElementById("animeAdsMessage");
+
+  try {
+    const snap = await getDoc(doc(db, "siteSettings", "animeAds"));
+
+    if (!snap.exists()) return;
+
+    const data = snap.data();
+
+    for (const [key, fields] of Object.entries(animeAdPlacements)) {
+      const ad = data[key] || {};
+
+      document.getElementById(fields.enabled).checked =
+        ad.enabled === true;
+
+      document.getElementById(fields.type).value =
+        ad.type === "video" ? "video" : "image";
+
+      document.getElementById(fields.media).value =
+        ad.mediaUrl || "";
+
+      document.getElementById(fields.destination).value =
+        ad.destinationUrl || "";
+
+      if (fields.delay) {
+        document.getElementById(fields.delay).value =
+          ad.delay ?? 3;
+      }
+
+      if (fields.frequency) {
+        document.getElementById(fields.frequency).value =
+          ad.frequency ?? 24;
+      }
+
+      if (fields.interval) {
+        document.getElementById(fields.interval).value =
+          ad.interval ?? 6;
+      }
+    }
+
+  } catch (error) {
+    msg.textContent = "Advertisement loading failed: " + error.message;
+  }
+}
+
+document.getElementById("saveAnimeAdsBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("saveAnimeAdsBtn");
+  const msg = document.getElementById("animeAdsMessage");
+
+  const settings = {};
+
+  for (const [key, fields] of Object.entries(animeAdPlacements)) {
+    const mediaUrl = document.getElementById(fields.media).value.trim();
+    const destinationUrl =
+      document.getElementById(fields.destination).value.trim();
+
+    const type = document.getElementById(fields.type).value;
+
+    if (!["image", "video"].includes(type)) {
+      msg.textContent = "Invalid advertisement type.";
+      return;
+    }
+
+    if (!validAnimeAdUrl(mediaUrl) || !validAnimeAdUrl(destinationUrl)) {
+      msg.textContent = "All advertisement URLs must be valid HTTPS URLs.";
+      return;
+    }
+
+    const ad = {
+      enabled: document.getElementById(fields.enabled).checked,
+      type,
+      mediaUrl,
+      destinationUrl
+    };
+
+    if (fields.delay) {
+      const value = Number(document.getElementById(fields.delay).value);
+
+      if (!Number.isInteger(value) || value < 0 || value > 120) {
+        msg.textContent = "Popup delay 0 se 120 seconds ke beech rakho.";
+        return;
+      }
+
+      ad.delay = value;
+    }
+
+    if (fields.frequency) {
+      const value = Number(document.getElementById(fields.frequency).value);
+
+      if (!Number.isInteger(value) || value < 1 || value > 720) {
+        msg.textContent = "Repeat frequency 1 se 720 hours ke beech rakho.";
+        return;
+      }
+
+      ad.frequency = value;
+    }
+
+    if (fields.interval) {
+      const value = Number(document.getElementById(fields.interval).value);
+
+      if (!Number.isInteger(value) || value < 2 || value > 20) {
+        msg.textContent = "Banner interval 2 se 20 cards ke beech rakho.";
+        return;
+      }
+
+      ad.interval = value;
+    }
+
+    settings[key] = ad;
+  }
+
+  btn.disabled = true;
+  msg.textContent = "Saving advertisement settings...";
+
+  try {
+    await setDoc(
+      doc(db, "siteSettings", "animeAds"),
+      {
+        ...settings,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    msg.textContent = "All 4 advertisement settings saved successfully!";
+
+  } catch (error) {
+    msg.textContent = "Save failed: " + error.message;
+
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+loadAnimeAds();
+ 
 /* INITIAL STATUS */
 
 message("loginMessage","Firebase connection starting...");
