@@ -1557,6 +1557,11 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
    typeof backup.data !== "object" ||
    !Array.isArray(backup.data.movies) ||
    !Array.isArray(backup.data.adultPhotos)
+   ||
+(
+ backup.data.anime !== undefined &&
+ !Array.isArray(backup.data.anime)
+)
   ){
    throw new Error("Invalid NUVIFLICKHUB backup file.");
   }
