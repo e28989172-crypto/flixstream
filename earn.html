@@ -605,6 +605,16 @@ try {
 onAuthStateChanged(auth, (user) => {
 
   if (user) {
+        // GENERATE UNIQUE REFERRAL LINK
+
+    const referralLink =
+      window.location.origin +
+      window.location.pathname +
+      "?ref=" +
+      encodeURIComponent(user.uid);
+
+    document.getElementById("referralLink").value =
+      referralLink;
 
     loginSection.classList.add("hidden");
     dashboardSection.classList.remove("hidden");
