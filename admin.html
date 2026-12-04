@@ -1992,21 +1992,24 @@ if(movies.length + photos.length + anime.length > 5000){
    await batch.commit();
   }
 
-  message(
+    message(
    "backupMessage",
    "Restore successful! Movies: "+movies.length+
-   ", Photos: "+photos.length+"."
+   ", Photos: "+photos.length+
+   ", Anime: "+anime.length+"."
   );
 
   fileInput.value="";
 
-  await Promise.all([
+    await Promise.all([
    loadMovies(),
    loadThemeSettings(),
    loadPopupSettings(),
-   loadAdultPhotos()
+   loadAdultPhotos(),
+   loadAnime(),
+   loadAnimeSettings(),
+   loadAnimeAds()
   ]);
-
  }catch(error){
 
   message(
