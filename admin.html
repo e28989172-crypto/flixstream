@@ -1487,13 +1487,16 @@ const [
    type:"FULL_BACKUP",
    version:1,
    createdAt:new Date().toISOString(),
-   data:{
-    movies:moviesSnap.docs.map(d=>({id:d.id,...d.data()})),
-    adultPhotos:photosSnap.docs.map(d=>({id:d.id,...d.data()})),
-    theme:themeSnap.exists()?themeSnap.data():null,
-    popup:popupSnap.exists()?popupSnap.data():null
-   }
-  };
+   
+data:{
+  movies:moviesSnap.docs.map(d=>({id:d.id,...d.data()})),
+  adultPhotos:photosSnap.docs.map(d=>({id:d.id,...d.data()})),
+  anime:animeSnap.docs.map(d=>({id:d.id,...d.data()})),
+  theme:themeSnap.exists()?themeSnap.data():null,
+  popup:popupSnap.exists()?popupSnap.data():null,
+  animeSettings:animeSettingsSnap.exists()?animeSettingsSnap.data():null,
+  animeAds:animeAdsSnap.exists()?animeAdsSnap.data():null
+}
 
   const blob=new Blob(
    [JSON.stringify(backup,null,2)],
