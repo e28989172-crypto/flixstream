@@ -1463,13 +1463,24 @@ $("downloadBackupBtn").addEventListener("click",async()=>{
   }
 
   message("backupMessage","Backup preparing...");
-
-  const [moviesSnap,photosSnap,themeSnap,popupSnap]=await Promise.all([
-   getDocs(collection(db,"movies")),
-   getDocs(collection(db,"adultPhotos")),
-   getDoc(doc(db,"siteSettings","theme")),
-   getDoc(doc(db,"siteSettings","popup"))
-  ]);
+  
+const [
+  moviesSnap,
+  photosSnap,
+  themeSnap,
+  popupSnap,
+  animeSnap,
+  animeSettingsSnap,
+  animeAdsSnap
+] = await Promise.all([
+  getDocs(collection(db,"movies")),
+  getDocs(collection(db,"adultPhotos")),
+  getDoc(doc(db,"siteSettings","theme")),
+  getDoc(doc(db,"siteSettings","popup")),
+  getDocs(collection(db,"anime")),
+  getDoc(doc(db,"siteSettings","animeSettings")),
+  getDoc(doc(db,"siteSettings","animeAds"))
+]);
 
   const backup={
    app:"NUVIFLICKHUB",
