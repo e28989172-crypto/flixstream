@@ -659,6 +659,86 @@ document.getElementById("logoutButton")
 
 });
 
+  // COPY REFERRAL LINK
+
+document.getElementById("copyReferral")
+.addEventListener("click", async () => {
+
+  const link =
+    document.getElementById("referralLink").value;
+
+  try {
+
+    await navigator.clipboard.writeText(link);
+
+    showMessage(
+      document.getElementById("referralMessage"),
+      "Referral link copied successfully!",
+      "success"
+    );
+
+  } catch (error) {
+
+    const input =
+      document.getElementById("referralLink");
+
+    input.select();
+
+    showMessage(
+      document.getElementById("referralMessage"),
+      "Link select ho gaya hai. Ab Copy karein.",
+      "success"
+    );
+
+  }
+
+});
+
+// SHARE REFERRAL LINK
+
+document.getElementById("shareReferral")
+.addEventListener("click", async () => {
+
+  const link =
+    document.getElementById("referralLink").value;
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: "NUVIFLICKHUB EARN",
+        text: "Join NUVIFLICKHUB EARN using my referral link!",
+        url: link
+      });
+
+    } catch (error) {}
+
+  } else {
+
+    try {
+
+      await navigator.clipboard.writeText(link);
+
+      showMessage(
+        document.getElementById("referralMessage"),
+        "Referral link copied. Share it with friends!",
+        "success"
+      );
+
+    } catch (error) {
+
+      showMessage(
+        document.getElementById("referralMessage"),
+        "Please copy your referral link manually."
+      );
+
+    }
+
+  }
+
+});
+  
 </script>
 
 </body>
