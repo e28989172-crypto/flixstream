@@ -1566,12 +1566,15 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
    throw new Error("Invalid NUVIFLICKHUB backup file.");
   }
 
-  const movies=backup.data.movies;
-  const photos=backup.data.adultPhotos;
-  const theme=backup.data.theme;
-  const popup=backup.data.popup;
+const movies=backup.data.movies;
+const photos=backup.data.adultPhotos;
+const anime=backup.data.anime || [];
+const theme=backup.data.theme;
+const popup=backup.data.popup;
+const animeSettings=backup.data.animeSettings;
+const animeAds=backup.data.animeAds;
 
-  if(movies.length + photos.length > 5000){
+if(movies.length + photos.length + anime.length > 5000){
    throw new Error("Backup mein bahut zyada records hain.");
   }
 
