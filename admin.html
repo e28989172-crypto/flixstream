@@ -1761,6 +1761,229 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
 
 });
 
+ 
+/* ANIME MANAGER */
+
+let animeEditingId = null;
+let animeRecords = [];
+
+function animeSafeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function loadAnime() {
+  const list = document.getElementById("animeList");
+
+  try {
+    const snapshot = await getDocs(collection(db, "anime"));
+
+    animeRecords = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    animeRecords.sort((a, b) =>
+      String(a.title || "").localeCompare(String(b.title || ""))
+    );
+
+    renderAnime();
+  } catch (error) {
+    list.textContent = "Anime loading failed: " + error.message;
+  }
+}
+
+function renderAnime() {
+  const list = document.getElementById("animeList");
+
+  if (!animeRecords.length) {
+    list.textContent = "No anime added yet.";
+    return;
+  }
+
+  list.innerHTML = animeRecords.map(item => `
+    <div class="movie-item">
+      <strong>${animeSafeText(item.title)}</strong>
+      <p class="note">
+        ${animeSafeText(item.year || "")}
+        · ${animeSafeText(item.genre || "")}
+      </p>
+      <button type="button" data-anime-edit="${animeSafeText(item.id)}">
+        Edit
+      </button>
+      <button type="button" class="secondary"
+        data-anime-delete="${animeSafeText(item.id)}">
+        Delete
+      </button>
+    </div>
+  `).join("");
+}
+
+function clearAnimeForm() {
+  animeEditingId = null;
+
+  [
+    "animeTitle",
+    "animePoster",
+    "animeYear",
+    "animeGenre",
+    "animeRating",
+    "animeLanguage",
+    "animeStory",
+    "animeEpisodes",
+    "animePassword"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("saveAnimeBtn").textContent = "Add Anime";
+  document.getElementById("cancelAnimeEditBtn").classList.add("hidden");
+}
+
+document.getElementById("saveAnimeBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("saveAnimeBtn");
+  const msg = document.getElementById("animeMessage");
+
+  const title = document.getElementById("animeTitle").value.trim();
+  const posterUrl = document.getElementById("animePoster").value.trim();
+  const year = document.getElementById("animeYear").value.trim();
+  const genre = document.getElementById("animeGenre").value.trim();
+  const rating = document.getElementById("animeRating").value.trim();
+  const language = document.getElementById("animeLanguage").value.trim();
+  const story = document.getElementById("animeStory").value.trim();
+  const episodesInfo = document.getElementById("animeEpisodes").value.trim();
+  const password = document.getElementById("animePassword").value.trim();
+
+  if (!title || !password) {
+    msg.textContent = "Anime title aur password required hain.";
+    return;
+  }
+
+  if (posterUrl) {
+    try {
+      const url = new URL(posterUrl);
+      if (url.protocol !== "https:" || url.username || url.password) {
+        throw new Error();
+      }
+    } catch {
+      msg.textContent = "Valid HTTPS poster URL daalo.";
+      return;
+    }
+  }
+
+  if (year && !/^\d{4}$/.test(year)) {
+    msg.textContent = "Valid 4-digit year daalo.";
+    return;
+  }
+
+  const animeData = {
+    title,
+    posterUrl,
+    year,
+    genre,
+    rating,
+    language,
+    story,
+    episodesInfo,
+    password,
+    updatedAt: serverTimestamp()
+  };
+
+  btn.disabled = true;
+  msg.textContent = "Saving anime...";
+
+  try {
+    if (animeEditingId) {
+      await setDoc(
+        doc(db, "anime", animeEditingId),
+        animeData,
+        { merge: true }
+      );
+    } else {
+      const newRef = doc(collection(db, "anime"));
+
+      await setDoc(newRef, {
+        ...animeData,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    msg.textContent = "Anime saved successfully!";
+    clearAnimeForm();
+    await loadAnime();
+
+  } catch (error) {
+    msg.textContent = "Save failed: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("cancelAnimeEditBtn").addEventListener("click", () => {
+  clearAnimeForm();
+  document.getElementById("animeMessage").textContent = "Edit cancelled.";
+});
+
+document.getElementById("animeList").addEventListener("click", async event => {
+  const editButton = event.target.closest("[data-anime-edit]");
+  const deleteButton = event.target.closest("[data-anime-delete]");
+
+  if (editButton) {
+    const item = animeRecords.find(
+      anime => anime.id === editButton.dataset.animeEdit
+    );
+
+    if (!item) return;
+
+    animeEditingId = item.id;
+
+    document.getElementById("animeTitle").value = item.title || "";
+    document.getElementById("animePoster").value = item.posterUrl || "";
+    document.getElementById("animeYear").value = item.year || "";
+    document.getElementById("animeGenre").value = item.genre || "";
+    document.getElementById("animeRating").value = item.rating || "";
+    document.getElementById("animeLanguage").value = item.language || "";
+    document.getElementById("animeStory").value = item.story || "";
+    document.getElementById("animeEpisodes").value = item.episodesInfo || "";
+    document.getElementById("animePassword").value = item.password || "";
+
+    document.getElementById("saveAnimeBtn").textContent = "Update Anime";
+    document.getElementById("cancelAnimeEditBtn").classList.remove("hidden");
+    document.getElementById("animeMessage").textContent = "Editing anime...";
+  }
+
+  if (deleteButton) {
+    const id = deleteButton.dataset.animeDelete;
+    const item = animeRecords.find(anime => anime.id === id);
+
+    if (!item) return;
+
+    if (!confirm("Delete " + item.title + "?")) return;
+
+    try {
+      await deleteDoc(doc(db, "anime", id));
+
+      if (animeEditingId === id) clearAnimeForm();
+
+      document.getElementById("animeMessage").textContent =
+        "Anime deleted successfully.";
+
+      await loadAnime();
+
+    } catch (error) {
+      document.getElementById("animeMessage").textContent =
+        "Delete failed: " + error.message;
+    }
+  }
+});
+
+loadAnime();
+ 
 /* INITIAL STATUS */
 
 message("loginMessage","Firebase connection starting...");
