@@ -1923,11 +1923,48 @@ if(movies.length + photos.length + anime.length > 5000){
     data:cleanPopup
    });
   }
+  // SAFE ANIME SETTINGS
+  if(animeSettings!==null && animeSettings!==undefined){
 
-  // CONFIRM RESTORE
+   if(
+    typeof animeSettings!=="object" ||
+    Array.isArray(animeSettings)
+   ){
+    throw new Error("Invalid anime settings.");
+   }
+
+   const cleanAnimeSettings=validateSettings(animeSettings);
+   cleanAnimeSettings.updatedAt=serverTimestamp();
+
+   operations.push({
+    ref:doc(db,"siteSettings","animeSettings"),
+    data:cleanAnimeSettings
+   });
+  }
+
+  // SAFE ANIME ADVERTISEMENT SETTINGS
+  if(animeAds!==null && animeAds!==undefined){
+
+   if(
+    typeof animeAds!=="object" ||
+    Array.isArray(animeAds)
+   ){
+    throw new Error("Invalid anime advertisement settings.");
+   }
+
+   const cleanAnimeAds=validateSettings(animeAds);
+   cleanAnimeAds.updatedAt=serverTimestamp();
+
+   operations.push({
+    ref:doc(db,"siteSettings","animeAds"),
+    data:cleanAnimeAds
+   });
+ }
+    // CONFIRM RESTORE
   const ok=confirm(
-   "Restore "+movies.length+" movies and "+
-   photos.length+" photos, along with available settings? "+
+   "Restore "+movies.length+" movies, "+
+   photos.length+" photos and "+
+   anime.length+" anime records, along with available settings? "+
    "Matching existing records will be updated. "+
    "Extra records will NOT be deleted."
   );
