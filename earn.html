@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>NUVIFLICKHUB EARN</title>
+
+<style>
+:root {
+  --bg:#080b12;
+  --header:#101522;
+  --card:#111522;
+  --surface:#151a27;
+  --blue:#3b82f6;
+  --bright:#60a5fa;
+  --muted:#aab4c4;
+  --white:#f4f7fc;
+  --border:#263044;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  height:65px;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 17px;
+}
+
+.logo {
+  color:white;
+  text-decoration:none;
+  font-size:19px;
+  font-weight:900;
+}
+
+.logo span {color:var(--bright)}
+
+.tag {
+  color:var(--bright);
+  font-size:12px;
+  font-weight:bold;
+}
+
+main {
+  max-width:480px;
+  margin:35px auto;
+  padding:15px;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:23px;
+}
+
+.hero h1 {
+  font-size:28px;
+  margin:0 0 10px;
+}
+
+.hero h1 span {color:var(--bright)}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.reward {
+  background:linear-gradient(135deg,#12264a,#111522);
+  border:1px solid #294a7b;
+  border-radius:15px;
+  text-align:center;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.reward small {color:#c4d7f5}
+
+.reward h2 {
+  color:var(--bright);
+  font-size:34px;
+  margin:10px 0;
+}
+
+.reward p {
+  color:var(--muted);
+  font-size:12px;
+  margin:0;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:23px;
+}
+
+.center {text-align:center}
+
+.google-btn {
+  width:100%;
+  background:white;
+  color:#202124;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  font-size:15px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  cursor:pointer;
+}
+
+.google-btn:disabled {
+  opacity:.65;
+  cursor:wait;
+}
+
+.google-logo {
+  width:21px;
+  height:21px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.message {
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+
+.error {
+  display:block;
+  background:#39171d;
+  color:#ffb5bd;
+}
+
+.success {
+  display:block;
+  background:#123326;
+  color:#a6f2c6;
+}
+
+.hidden {display:none!important}
+
+.profile {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.avatar {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--bright);
+  background:var(--surface);
+}
+
+.profile h2 {
+  font-size:21px;
+  margin:12px 0 5px;
+}
+
+.profile p {
+  color:var(--muted);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.info {
+  background:var(--surface);
+  border-radius:10px;
+  padding:15px;
+  margin-top:15px;
+}
+
+.info p {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 5px;
+}
+
+.info strong {
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.coming {
+  margin-top:15px;
+  background:#101d32;
+  border:1px solid #263e62;
+  border-radius:10px;
+  padding:15px;
+}
+
+.coming h3 {
+  color:var(--bright);
+  font-size:15px;
+  margin:0 0 8px;
+}
+
+.coming p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.logout {
+  width:100%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:white;
+  padding:13px;
+  border-radius:9px;
+  margin-top:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  color:#78869b;
+  font-size:12px;
+}
+
+footer a {
+  color:var(--bright);
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    NUVI<span>FLICKHUB</span>
+  </a>
+  <span class="tag">EARN</span>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>NUVIFLICKHUB <span>EARN</span></h1>
+    <p>
+      Share your referral link, bring genuine visitors
+      and earn rewards.
+    </p>
+  </section>
+
+  <section class="reward">
+    <small>REWARD RATE</small>
+    <h2>$2 / 1,000</h2>
+    <p>Verified unique visitors</p>
+  </section>
+
+  <!-- LOGIN SECTION -->
+
+  <section id="loginSection" class="card">
+
+    <div class="center">
+      <h2>Welcome!</h2>
+      <p class="muted">
+        Sign in securely using your Google account.
+      </p>
+    </div>
+
+    <button id="googleLogin" class="google-btn" type="button">
+
+      <svg class="google-logo" viewBox="0 0 48 48">
+        <path fill="#4285F4"
+          d="M43.6 24.5c0-1.5-.1-3-.4-4.5H24v8.5h11a9.4 9.4 0 0 1-4.1 6.2v5.2h6.7c3.9-3.6 6-9 6-15.4z"/>
+        <path fill="#34A853"
+          d="M24 44c5.4 0 10-1.8 13.3-4.9l-6.7-5.2c-1.8 1.2-4 1.9-6.6 1.9-5.1 0-9.4-3.4-10.9-8H6.2v5.4A20 20 0 0 0 24 44z"/>
+        <path fill="#FBBC05"
+          d="M13.1 27.8a12 12 0 0 1 0-7.6v-5.4H6.2a20 20 0 0 0 0 18.4l6.9-5.4z"/>
+        <path fill="#EA4335"
+          d="M24 12.2c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.2 29.4 4 24 4A20 20 0 0 0 6.2 14.8l6.9 5.4c1.5-4.6 5.8-8 10.9-8z"/>
+      </svg>
+
+      <span>Continue with Google</span>
+
+    </button>
+
+    <p class="muted center" style="margin-top:17px">
+      Only Google authentication is supported.
+      No password registration is available.
+    </p>
+
+    <div id="loginMessage" class="message"></div>
+
+  </section>
+
+  <!-- USER DASHBOARD -->
+
+  <section id="dashboardSection" class="card hidden">
+
+    <div class="profile">
+
+      <img id="userPhoto"
+        class="avatar"
+        alt="Profile photo">
+
+      <h2 id="userName">Welcome!</h2>
+
+      <p id="userEmail"></p>
+
+    </div>
+
+    <div class="info">
+      <p>ACCOUNT STATUS</p>
+      <strong>Google Connected</strong>
+    </div>
+
+    <div class="info">
+      <p>MINIMUM WITHDRAWAL</p>
+      <strong>$5 USD</strong>
+    </div>
+
+    <div class="info">
+      <p>PAYMENT METHODS</p>
+      <strong>UPI + PayPal</strong>
+    </div>
+
+    <div class="coming">
+      <h3>Your Earning Dashboard</h3>
+      <p>
+        Your referral link, verified visitor count,
+        earning wallet and withdrawal options
+        will be available in upcoming phases.
+      </p>
+    </div>
+
+    <button id="logoutButton" class="logout" type="button">
+      LOG OUT
+    </button>
+
+    <div id="dashboardMessage" class="message"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>NUVIFLICKHUB EARN</p>
+
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="privacy.html">Privacy Policy</a>
+  </p>
+
+  <p>Secure and Safe Browsing</p>
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+// EXISTING FIREBASE PROJECT
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
+  authDomain: "flixstream-b6d48.firebaseapp.com",
+  projectId: "flixstream-b6d48",
+  storageBucket: "flixstream-b6d48.firebasestorage.app",
+  messagingSenderId: "161127372124",
+  appId: "1:161127372124:web:5c91328cf68bd2b8021d99"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+// ELEMENTS
+
+const loginSection =
+  document.getElementById("loginSection");
+
+const dashboardSection =
+  document.getElementById("dashboardSection");
+
+const googleButton =
+  document.getElementById("googleLogin");
+
+const loginMessage =
+  document.getElementById("loginMessage");
+
+const dashboardMessage =
+  document.getElementById("dashboardMessage");
+
+// MESSAGE
+
+function showMessage(element, text, type="error") {
+  element.textContent = text;
+  element.className = "message " + type;
+}
+
+// ERROR HANDLING
+
+function readableError(error) {
+
+  const errors = {
+    "auth/popup-closed-by-user":
+      "Google login was cancelled. Please try again.",
+
+    "auth/popup-blocked":
+      "Google popup was blocked. Please allow popups and try again.",
+
+    "auth/unauthorized-domain":
+      "This domain is not authorized in Firebase.",
+
+    "auth/operation-not-allowed":
+      "Enable Google Sign-In in Firebase Authentication.",
+
+    "auth/network-request-failed":
+      "Internet connection problem.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with another sign-in method.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later."
+  };
+
+  return errors[error.code] ||
+    "Login failed: " + error.code;
+
+}
+
+// GOOGLE LOGIN
+
+googleButton.addEventListener("click", async () => {
+
+  googleButton.disabled = true;
+  googleButton.querySelector("span").textContent =
+    "Connecting to Google...";
+
+  loginMessage.style.display = "none";
+
+  try {
+
+    await signInWithPopup(auth, provider);
+
+  } catch (error) {
+
+    // Redirect fallback for popup-blocked environments
+
+    if (
+      error.code === "auth/popup-blocked" ||
+      error.code === "auth/operation-not-supported-in-this-environment"
+    ) {
+
+      try {
+
+        await signInWithRedirect(auth, provider);
+
+        return;
+
+      } catch (redirectError) {
+
+        showMessage(
+          loginMessage,
+          readableError(redirectError)
+        );
+
+      }
+
+    } else {
+
+      showMessage(
+        loginMessage,
+        readableError(error)
+      );
+
+    }
+
+  } finally {
+
+    googleButton.disabled = false;
+    googleButton.querySelector("span").textContent =
+      "Continue with Google";
+
+  }
+
+});
+
+// HANDLE REDIRECT LOGIN RESULT
+
+try {
+
+  await getRedirectResult(auth);
+
+} catch (error) {
+
+  showMessage(
+    loginMessage,
+    readableError(error)
+  );
+
+}
+
+// AUTH STATE
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+
+    loginSection.classList.add("hidden");
+    dashboardSection.classList.remove("hidden");
+
+    document.getElementById("userName").textContent =
+      user.displayName || "NUVIFLICKHUB User";
+
+    document.getElementById("userEmail").textContent =
+      user.email || "";
+
+    const photo = document.getElementById("userPhoto");
+
+    photo.src = user.photoURL ||
+      "https://placehold.co/100x100/151a27/60a5fa?text=USER";
+
+  } else {
+
+    dashboardSection.classList.add("hidden");
+    loginSection.classList.remove("hidden");
+
+  }
+
+});
+
+// LOGOUT
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+  try {
+
+    await signOut(auth);
+
+  } catch (error) {
+
+    showMessage(
+      dashboardMessage,
+      readableError(error)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+  </html>
+  
