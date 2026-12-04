@@ -1760,7 +1760,63 @@ if(movies.length + photos.length + anime.length > 5000){
 
    });
   }
+  
+  // ANIME RECORD VALIDATION
+  for(const item of anime){
 
+   if(
+    !item ||
+    typeof item !== "object" ||
+    Array.isArray(item)
+   ){
+    throw new Error("Invalid anime record.");
+   }
+
+   const id=backupId(item.id,"anime");
+
+   const title=backupText(item.title,"anime title",300);
+
+   if(!title.trim()){
+    throw new Error("Anime title missing.");
+   }
+
+   const password=backupText(item.password,"anime password",500);
+
+   if(!password){
+    throw new Error("Anime password missing.");
+   }
+
+   const data={
+
+    title,
+
+    posterUrl:backupUrl(item.posterUrl,"anime poster"),
+
+    year:backupText(item.year,"anime year",20),
+    genre:backupText(item.genre,"anime genre",300),
+    rating:backupText(item.rating,"anime rating",30),
+    language:backupText(item.language,"anime language",200),
+
+    story:backupText(item.story,"anime story",10000),
+
+    episodesInfo:backupText(
+     item.episodesInfo,
+     "anime episodes information",
+     5000
+    ),
+
+    password,
+
+    updatedAt:serverTimestamp(),
+    createdAt:serverTimestamp()
+   };
+
+   operations.push({
+    ref:doc(db,"anime",id),
+    data
+   });
+  }
+  
   // SAFE THEME SETTINGS
   function validateSettings(value,depth=0){
 
