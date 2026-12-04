@@ -1792,6 +1792,77 @@ $("restoreBackupBtn").addEventListener("click",async()=>{
 
  
 /* ANIME MANAGER */
+ 
+/* ANIME SETTINGS */
+
+async function loadAnimeSettings() {
+  const msg = document.getElementById("animeSettingsMessage");
+
+  try {
+    const snap = await getDoc(doc(db, "siteSettings", "animeSettings"));
+
+    if (snap.exists()) {
+      const data = snap.data();
+
+      document.getElementById("animeMoviesChannel").value =
+        data.moviesChannelUrl || "";
+
+      document.getElementById("animeTelegramChannel").value =
+        data.animeChannelUrl || "";
+    }
+  } catch (error) {
+    msg.textContent = "Settings loading failed: " + error.message;
+  }
+}
+
+document.getElementById("saveAnimeSettingsBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("saveAnimeSettingsBtn");
+  const msg = document.getElementById("animeSettingsMessage");
+
+  const moviesUrl = document.getElementById("animeMoviesChannel").value.trim();
+  const animeUrl = document.getElementById("animeTelegramChannel").value.trim();
+
+  function validTelegramUrl(value) {
+    if (!value) return true;
+
+    try {
+      const url = new URL(value);
+
+      return (
+        url.protocol === "https:" &&
+        ["t.me", "telegram.me", "www.t.me", "www.telegram.me"].includes(url.hostname) &&
+        !url.username &&
+        !url.password
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  if (!validTelegramUrl(moviesUrl) || !validTelegramUrl(animeUrl)) {
+    msg.textContent = "Valid HTTPS Telegram channel URLs daalo.";
+    return;
+  }
+
+  btn.disabled = true;
+  msg.textContent = "Saving settings...";
+
+  try {
+    await setDoc(doc(db, "siteSettings", "animeSettings"), {
+      moviesChannelUrl: moviesUrl,
+      animeChannelUrl: animeUrl,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    msg.textContent = "Anime settings saved successfully!";
+  } catch (error) {
+    msg.textContent = "Save failed: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+loadAnimeSettings();
 
 let animeEditingId = null;
 let animeRecords = [];
