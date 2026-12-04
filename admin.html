@@ -290,6 +290,35 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
   <h3>All Anime</h3>
   <div id="animeList">Loading anime...</div>
 </section>
+ 
+<section class="panel">
+  <h2>Anime Settings</h2>
+  <p class="note">Manage your Movies and Anime Telegram channels.</p>
+
+  <label>Movies Channel URL</label>
+  <input
+    id="animeMoviesChannel"
+    type="url"
+    placeholder="https://t.me/your_movies_channel"
+  >
+
+  <p class="note">Button text: JOIN OUR MOVIES CHANNEL</p>
+
+  <label>Anime Channel URL</label>
+  <input
+    id="animeTelegramChannel"
+    type="url"
+    placeholder="https://t.me/your_anime_channel"
+  >
+
+  <p class="note">Button text: JOIN OUR ANIME CHANNEL</p>
+
+  <button id="saveAnimeSettingsBtn" type="button">
+    Save Anime Settings
+  </button>
+
+  <div id="animeSettingsMessage" aria-live="polite"></div>
+</section>
 
 </div>
 
