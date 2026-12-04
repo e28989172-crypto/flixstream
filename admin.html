@@ -320,6 +320,124 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
   <div id="animeSettingsMessage" aria-live="polite"></div>
 </section>
 
+<section class="panel">
+  <h2>Anime Advertisement Manager</h2>
+  <p class="note">Manage all four independent Anime advertisement placements.</p>
+
+  <!-- 1. HOME POPUP -->
+  <h3>1. Anime Home Popup</h3>
+
+  <label>
+    <input type="checkbox" id="animeHomeAdEnabled">
+    Enable Home Popup
+  </label>
+
+  <label>Advertisement Type</label>
+  <select id="animeHomeAdType">
+    <option value="image">Image</option>
+    <option value="video">Video</option>
+  </select>
+
+  <label>Image / Video URL</label>
+  <input id="animeHomeAdMedia" type="url" placeholder="https://...">
+
+  <label>Destination URL</label>
+  <input id="animeHomeAdDestination" type="url" placeholder="https://...">
+
+  <label>Display Delay (seconds)</label>
+  <input id="animeHomeAdDelay" type="number" min="0" max="120" value="3">
+
+  <label>Repeat After (hours)</label>
+  <input id="animeHomeAdFrequency" type="number" min="1" max="720" value="24">
+
+  <divider/>
+
+  <!-- 2. DETAILS POPUP -->
+  <h3>2. Anime Details Popup</h3>
+
+  <label>
+    <input type="checkbox" id="animeDetailsAdEnabled">
+    Enable Details Popup
+  </label>
+
+  <label>Advertisement Type</label>
+  <select id="animeDetailsAdType">
+    <option value="image">Image</option>
+    <option value="video">Video</option>
+  </select>
+
+  <label>Image / Video URL</label>
+  <input id="animeDetailsAdMedia" type="url" placeholder="https://...">
+
+  <label>Destination URL</label>
+  <input id="animeDetailsAdDestination" type="url" placeholder="https://...">
+
+  <label>Display Delay (seconds)</label>
+  <input id="animeDetailsAdDelay" type="number" min="0" max="120" value="3">
+
+  <label>Repeat After (hours)</label>
+  <input id="animeDetailsAdFrequency" type="number" min="1" max="720" value="24">
+
+  <divider/>
+
+  <!-- 3. PASSWORD POPUP -->
+  <h3>3. Anime Password Popup</h3>
+
+  <label>
+    <input type="checkbox" id="animePasswordAdEnabled">
+    Enable Password Popup
+  </label>
+
+  <label>Advertisement Type</label>
+  <select id="animePasswordAdType">
+    <option value="image">Image</option>
+    <option value="video">Video</option>
+  </select>
+
+  <label>Image / Video URL</label>
+  <input id="animePasswordAdMedia" type="url" placeholder="https://...">
+
+  <label>Destination URL</label>
+  <input id="animePasswordAdDestination" type="url" placeholder="https://...">
+
+  <label>Display Delay (seconds)</label>
+  <input id="animePasswordAdDelay" type="number" min="0" max="120" value="3">
+
+  <label>Repeat After (hours)</label>
+  <input id="animePasswordAdFrequency" type="number" min="1" max="720" value="24">
+
+  <divider/>
+
+  <!-- 4. LISTING BANNER -->
+  <h3>4. Anime Listing Banner</h3>
+
+  <label>
+    <input type="checkbox" id="animeBannerAdEnabled">
+    Enable Listing Banner
+  </label>
+
+  <label>Advertisement Type</label>
+  <select id="animeBannerAdType">
+    <option value="image">Image</option>
+    <option value="video">Video</option>
+  </select>
+
+  <label>Banner Media URL</label>
+  <input id="animeBannerAdMedia" type="url" placeholder="https://...">
+
+  <label>Destination URL</label>
+  <input id="animeBannerAdDestination" type="url" placeholder="https://...">
+
+  <label>Show After Every (Anime Cards)</label>
+  <input id="animeBannerAdInterval" type="number" min="2" max="20" value="6">
+
+  <button id="saveAnimeAdsBtn" type="button">
+    Save All Advertisement Settings
+  </button>
+
+  <div id="animeAdsMessage" aria-live="polite"></div>
+  </section>
+
 </div>
 
 <script>
