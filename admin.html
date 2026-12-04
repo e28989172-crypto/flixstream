@@ -245,6 +245,52 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
   <div id="adultPhotoList">Loading photos...</div>
 </section>
 
+ 
+<section class="panel">
+  <h2>Anime Manager</h2>
+  <p class="note">Anime information aur har anime ka separate password manage karein.</p>
+
+  <label>Anime Title</label>
+  <input id="animeTitle" type="text" placeholder="Enter anime title">
+
+  <label>Poster Image URL</label>
+  <input id="animePoster" type="url" placeholder="https://...">
+
+  <label>Release Year</label>
+  <input id="animeYear" type="number" placeholder="2026">
+
+  <label>Genre</label>
+  <input id="animeGenre" type="text" placeholder="Action, Adventure, Fantasy">
+
+  <label>Rating</label>
+  <input id="animeRating" type="text" placeholder="9.0">
+
+  <label>Language</label>
+  <input id="animeLanguage" type="text" placeholder="Hindi, Japanese">
+
+  <label>Story / Description</label>
+  <textarea id="animeStory" placeholder="Write anime story..."></textarea>
+
+  <label>Seasons & Episodes Information</label>
+  <textarea id="animeEpisodes" placeholder="Season 1 - 12 Episodes&#10;Season 2 - 24 Episodes"></textarea>
+
+  <label>Anime Password</label>
+  <input id="animePassword" type="text" placeholder="Enter this anime's password">
+
+  <p class="note">Har anime ka password alag hoga. Yahan streaming ya download links nahi dene hain.</p>
+
+  <button id="saveAnimeBtn" type="button">Add Anime</button>
+
+  <button id="cancelAnimeEditBtn" type="button" class="secondary hidden">
+    Cancel Edit
+  </button>
+
+  <div id="animeMessage" aria-live="polite"></div>
+
+  <h3>All Anime</h3>
+  <div id="animeList">Loading anime...</div>
+</section>
+
 </div>
 
 <script>
