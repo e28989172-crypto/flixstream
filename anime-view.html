@@ -406,8 +406,7 @@ async function loadAnime(){
   addMeta("Genre",data.genre);
   addMeta("Language",data.language);
 
-  renderEpisodes(data.seasons || []);
-
+  renderEpisodes(data.episodesInfo || "");
   animePassword = String(data.password || "");
 
     if(!animePassword){
