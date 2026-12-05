@@ -103,7 +103,17 @@ footer{
 .hidden{display:none!important}
 @media(max-width:650px){
  .details{grid-template-columns:1fr}
- .poster{height:350px;max-width:260px;display:block;margin:auto}
+
+.poster{
+ width:100%;
+ height:auto;
+ max-height:450px;
+ max-width:300px;
+ object-fit:contain;
+ display:block;
+ margin:auto;
+}
+
  h1{font-size:22px}
 }
 </style>
