@@ -325,39 +325,50 @@ function renderAd(elementId,ad){
  box.classList.remove("hidden");
 }
 
+
 let animePassword = "";
 let countdownTimer = null;
 
 async function copyPassword(){
+
  if(!animePassword) return;
 
  const btn = $("copyBtn");
  const message = $("copyMessage");
 
- try{
-  await navigator.clipboard.writeText(animePassword);
- }catch(error){
-  message.textContent = "Copy failed. Please try again.";
-  return;
- }
-
- clearInterval(countdownTimer);
+ if(btn.disabled) return;
 
  let seconds = 12;
  btn.disabled = true;
- btn.textContent = "COPIED (" + seconds + "s)";
- message.textContent = "Password copied successfully.";
+ btn.textContent = "COPYING IN " + seconds + "s";
+ message.textContent = "Please wait. Password is hidden.";
 
- countdownTimer = setInterval(()=>{
+ countdownTimer = setInterval(async ()=>{
+
   seconds--;
-  if(seconds <= 0){
-   clearInterval(countdownTimer);
-   btn.disabled = false;
-   btn.textContent = "COPY PASSWORD";
-   message.textContent = "";
+
+  if(seconds > 0){
+   btn.textContent = "COPYING IN " + seconds + "s";
    return;
   }
-  btn.textContent = "COPIED (" + seconds + "s)";
+
+  clearInterval(countdownTimer);
+
+  try{
+   await navigator.clipboard.writeText(animePassword);
+
+   btn.textContent = "PASSWORD COPIED!";
+   message.textContent = "Password copied successfully.";
+
+  }catch(error){
+
+   btn.disabled = false;
+   btn.textContent = "TRY COPY AGAIN";
+   message.textContent =
+    "Browser blocked automatic copying. Tap the button to try again.";
+
+  }
+
  },1000);
 }
 
