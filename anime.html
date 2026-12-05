@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>NUVIFLICKHUB Anime - Anime Information & Passwords</title>
+
+<meta name="description" content="Explore anime information, ratings, stories, seasons and passwords on NUVIFLICKHUB Anime.">
+
+<style>
+:root{
+ --bg:#080b12;
+ --header:#101522;
+ --surface:#111522;
+ --card:#151a27;
+ --accent:#3b82f6;
+ --bright:#60a5fa;
+ --text:#f1f5f9;
+ --muted:#aab4c4;
+ --border:#252d3d;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ background:var(--header);
+ padding:17px 15px;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.header-inner{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:900;
+ color:white;
+ text-decoration:none;
+}
+
+.logo span{
+ color:var(--bright);
+}
+
+.back-link{
+ color:var(--bright);
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.hero{
+ text-align:center;
+ padding:30px 15px 22px;
+}
+
+.hero h1{
+ font-size:25px;
+ margin-bottom:8px;
+}
+
+.hero h1 span{
+ color:var(--bright);
+}
+
+.hero p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
+.channels{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:0 15px 22px;
+}
+
+.channel-btn{
+ background:#172b4d;
+ border:1px solid #28518a;
+ color:#dbeafe;
+ padding:11px 15px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:bold;
+ text-decoration:none;
+ text-align:center;
+}
+
+.search-wrap{
+ max-width:650px;
+ margin:0 auto 22px;
+ padding:0 15px;
+}
+
+#animeSearch{
+ width:100%;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--surface);
+ color:white;
+ outline:none;
+ font-size:14px;
+}
+
+#animeSearch:focus{
+ border-color:var(--accent);
+}
+
+.section{
+ max-width:1100px;
+ margin:auto;
+ padding:0 15px 35px;
+}
+
+.section-title{
+ font-size:19px;
+ margin-bottom:17px;
+}
+
+.section-title span{
+ color:var(--bright);
+}
+
+.anime-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;
+}
+
+.anime-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:10px;
+ overflow:hidden;
+ min-width:0;
+}
+
+.poster-wrap{
+ width:100%;
+ aspect-ratio:3/4;
+ background:#0d1320;
+}
+
+.poster-wrap img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.anime-info{
+ padding:10px;
+}
+
+.anime-title{
+ font-size:13px;
+ line-height:1.4;
+ margin-bottom:7px;
+ overflow-wrap:anywhere;
+}
+
+.anime-meta{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+ min-height:32px;
+}
+
+.rating{
+ color:#fbbf24;
+ font-size:11px;
+ margin:7px 0;
+}
+
+.details-btn{
+ display:block;
+ width:100%;
+ padding:10px 5px;
+ margin-top:8px;
+ border:0;
+ border-radius:7px;
+ background:var(--accent);
+ color:white;
+ font-size:11px;
+ font-weight:bold;
+ text-align:center;
+ text-decoration:none;
+}
+
+.details-btn:active{
+ opacity:.8;
+}
+
+#loadingMessage,
+#emptyMessage{
+ text-align:center;
+ color:var(--muted);
+ padding:30px 10px;
+ font-size:13px;
+}
+
+.ad-banner{
+ display:none;
+ max-width:1100px;
+ margin:0 auto 22px;
+ padding:0 15px;
+}
+
+.ad-banner img,
+.ad-banner video{
+ width:100%;
+ max-height:180px;
+ object-fit:cover;
+ border-radius:10px;
+ display:block;
+}
+
+.ad-banner a{
+ display:block;
+}
+
+footer{
+ background:var(--header);
+ border-top:1px solid var(--border);
+ text-align:center;
+ padding:20px 12px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+
+footer a{
+ color:var(--bright);
+ text-decoration:none;
+ margin:0 5px;
+}
+
+@media(min-width:650px){
+ .anime-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+ }
+ .anime-info{
+  padding:13px;
+ }
+ .anime-title{
+  font-size:15px;
+ }
+}
+
+@media(min-width:950px){
+ .anime-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+ }
+}
+
+@media(max-width:360px){
+ .anime-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <a href="index.html" class="logo">
+   NUVI<span>FLICKHUB</span>
+  </a>
+
+  <a href="index.html" class="back-link">
+   ← MAIN WEBSITE
+  </a>
+ </div>
+</header>
+
+<section class="hero">
+ <h1><span>NUVIFLICKHUB</span> ANIME</h1>
+ <p>Explore Anime Information, Stories & Passwords</p>
+</section>
+
+<div class="channels">
+ <a href="#" id="moviesChannel" class="channel-btn">
+  JOIN OUR MOVIES CHANNEL
+ </a>
+
+ <a href="#" id="animeChannel" class="channel-btn">
+  JOIN OUR ANIME CHANNEL
+ </a>
+</div>
+
+<div class="search-wrap">
+ <input
+  type="search"
+  id="animeSearch"
+  placeholder="Search anime by title, genre or year..."
+ >
+</div>
+
+<div class="ad-banner" id="animeBanner">
+ <div id="animeBannerContent"></div>
+</div>
+
+<main class="section">
+ <h2 class="section-title">LATEST <span>ANIME</span></h2>
+
+ <div id="loadingMessage">Loading anime...</div>
+
+ <div class="anime-grid" id="animeGrid"></div>
+
+ <div id="emptyMessage" style="display:none;">
+  No anime found.
+ </div>
+</main>
+
+<footer>
+ <div>Discover Anime Information & Passwords.</div>
+ <div>Secure and Safe Browsing</div>
+
+ <div>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact Us</a>
+  <a href="privacy.html">Privacy Policy</a>
+ </div>
+
+ <div>© 2026 NUVIFLICKHUB. All Rights Reserved.</div>
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+ apiKey: "PASTE_YOUR_EXISTING_API_KEY",
+ authDomain: "flixstream-b6d48.firebaseapp.com",
+ projectId: "flixstream-b6d48",
+ storageBucket: "flixstream-b6d48.firebasestorage.app",
+ messagingSenderId: "PASTE_YOUR_EXISTING_MESSAGING_SENDER_ID",
+ appId: "PASTE_YOUR_EXISTING_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let animeRecords = [];
+
+/* SAFE URL */
+
+function safeUrl(value){
+ try{
+  const url = new URL(value);
+
+  if(
+   url.protocol !== "https:" ||
+   url.username ||
+   url.password
+  ) return "";
+
+  return url.href;
+
+ }catch{
+  return "";
+ }
+}
+
+/* LOAD ANIME */
+
+async function loadAnime(){
+
+ try{
+
+  const snapshot = await getDocs(collection(db,"anime"));
+
+  animeRecords = snapshot.docs.map(item => ({
+   id:item.id,
+   ...item.data()
+  }));
+
+  animeRecords.sort((a,b) =>
+   String(b.createdAt?.seconds || 0)
+   .localeCompare(String(a.createdAt?.seconds || 0))
+  );
+
+  $("loadingMessage").style.display="none";
+
+  renderAnime(animeRecords);
+
+ }catch(error){
+
+  $("loadingMessage").textContent =
+   "Anime loading failed. Please try again later.";
+
+  console.error("Anime load error:",error);
+
+ }
+
+}
+
+/* RENDER ANIME */
+
+function renderAnime(records){
+
+ const grid=$("animeGrid");
+
+ grid.replaceChildren();
+
+ if(!records.length){
+
+  $("emptyMessage").style.display="block";
+  return;
+
+ }
+
+ $("emptyMessage").style.display="none";
+
+ records.forEach(item=>{
+
+  const card=document.createElement("div");
+  card.className="anime-card";
+
+  const posterWrap=document.createElement("div");
+  posterWrap.className="poster-wrap";
+
+  const img=document.createElement("img");
+
+  const poster=safeUrl(item.posterUrl);
+
+  img.src=poster || "favicon.png";
+  img.alt=item.title || "Anime poster";
+  img.loading="lazy";
+
+  posterWrap.appendChild(img);
+
+  const info=document.createElement("div");
+  info.className="anime-info";
+
+  const title=document.createElement("h3");
+  title.className="anime-title";
+  title.textContent=item.title || "Untitled Anime";
+
+  const meta=document.createElement("div");
+  meta.className="anime-meta";
+  meta.textContent=
+   (item.year || "Year N/A")+" · "+
+   (item.genre || "Anime");
+
+  const rating=document.createElement("div");
+  rating.className="rating";
+  rating.textContent="★ "+(item.rating || "N/A");
+
+  const button=document.createElement("a");
+  button.className="details-btn";
+  button.textContent="VIEW DETAILS";
+  button.href="anime-view.html?anime="+encodeURIComponent(item.id);
+
+  info.append(title,meta,rating,button);
+  card.append(posterWrap,info);
+  grid.appendChild(card);
+
+ });
+
+}
+
+/* SEARCH */
+
+$("animeSearch").addEventListener("input",()=>{
+
+ const query=$("animeSearch").value.toLowerCase().trim();
+
+ const filtered=animeRecords.filter(item=>{
+
+  const searchable=[
+   item.title,
+   item.genre,
+   item.year,
+   item.language
+  ].join(" ").toLowerCase();
+
+  return searchable.includes(query);
+
+ });
+
+ renderAnime(filtered);
+
+});
+
+/* CHANNEL SETTINGS */
+
+async function loadAnimeSettings(){
+
+ try{
+
+  const snap=await getDoc(
+   doc(db,"siteSettings","animeSettings")
+  );
+
+  if(!snap.exists())return;
+
+  const data=snap.data();
+
+  const movies=safeUrl(data.moviesChannelUrl);
+  const anime=safeUrl(data.animeChannelUrl);
+
+  if(movies){
+   $("moviesChannel").href=movies;
+   $("moviesChannel").target="_blank";
+   $("moviesChannel").rel="noopener noreferrer";
+  }else{
+   $("moviesChannel").style.display="none";
+  }
+
+  if(anime){
+   $("animeChannel").href=anime;
+   $("animeChannel").target="_blank";
+   $("animeChannel").rel="noopener noreferrer";
+  }else{
+   $("animeChannel").style.display="none";
+  }
+
+ }catch(error){
+
+  console.error("Anime settings error:",error);
+
+ }
+
+}
+
+/* ANIME BANNER AD */
+
+async function loadAnimeBanner(){
+
+ try{
+
+  const snap=await getDoc(
+   doc(db,"siteSettings","animeAds")
+  );
+
+  if(!snap.exists())return;
+
+  const data=snap.data();
+  const ad=data.banner;
+
+  if(!ad || ad.enabled!==true)return;
+
+  const mediaUrl=safeUrl(ad.mediaUrl);
+
+  if(!mediaUrl)return;
+
+  const content=$("animeBannerContent");
+  content.replaceChildren();
+
+  let media;
+
+  if(ad.type==="video"){
+
+   media=document.createElement("video");
+   media.src=mediaUrl;
+   media.controls=true;
+   media.muted=true;
+   media.playsInline=true;
+
+  }else{
+
+   media=document.createElement("img");
+   media.src=mediaUrl;
+   media.alt="Anime advertisement";
+  }
+
+  const destination=safeUrl(ad.destinationUrl);
+
+  if(destination){
+
+   const link=document.createElement("a");
+   link.href=destination;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   link.appendChild(media);
+   content.appendChild(link);
+
+  }else{
+
+   content.appendChild(media);
+
+  }
+
+  $("animeBanner").style.display="block";
+
+ }catch(error){
+
+  console.error("Anime banner error:",error);
+
+ }
+
+}
+
+/* START */
+
+loadAnime();
+loadAnimeSettings();
+loadAnimeBanner();
+
+</script>
+
+</body>
+  </html>
