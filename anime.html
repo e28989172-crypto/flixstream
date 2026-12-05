@@ -165,7 +165,6 @@ header{
  width:100%;
  aspect-ratio:3/4;
  background:#0d1320;
- overflow:hidden;
 }
 
 .poster-wrap img{
@@ -174,7 +173,6 @@ header{
  object-fit:cover;
  display:block;
 }
-
 .anime-info{
  padding:10px;
 }
@@ -439,8 +437,8 @@ async function loadAnime(){
 
 }
 
-/* RENDER ANIME */
 
+/* RENDER ANIME */
 
 function renderAnime(records){
 
@@ -467,9 +465,7 @@ function renderAnime(records){
   posterLink.setAttribute("aria-label","View "+(item.title || "anime"));
 
   const img=document.createElement("img");
-  const poster=safeUrl(item.posterUrl);
-
-  img.src=poster || "favicon.png";
+  img.src=safeUrl(item.posterUrl) || "favicon.png";
   img.alt=item.title || "Anime poster";
   img.loading="lazy";
 
@@ -484,9 +480,7 @@ function renderAnime(records){
 
   const meta=document.createElement("div");
   meta.className="anime-meta";
-  meta.textContent=
-   (item.year || "Year N/A")+" · "+
-   (item.genre || "Anime");
+  meta.textContent=(item.year || "Year N/A")+" · "+(item.genre || "Anime");
 
   const rating=document.createElement("div");
   rating.className="rating";
@@ -502,7 +496,6 @@ function renderAnime(records){
   grid.appendChild(card);
 
  });
-
 }
 
 /* SEARCH */
