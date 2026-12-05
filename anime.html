@@ -496,21 +496,19 @@ function renderAnime(records){
   title.textContent=item.title || "Untitled Anime";
 
   const meta=document.createElement("div");
-  meta.className="anime-meta";
-  meta.textContent=(item.year || "Year N/A")+" · "+(item.genre || "Anime");
+meta.className="anime-meta";
 
-  const rating=document.createElement("div");
-  rating.className="rating";
-  rating.textContent="★ "+(item.rating || "N/A");
+const year=document.createElement("span");
+year.className="anime-year";
+year.textContent=item.year || "Year N/A";
 
-  const button=document.createElement("a");
-  button.className="details-btn";
-  button.textContent="VIEW DETAILS";
-  button.href=viewUrl;
+meta.append(year,document.createTextNode(" · "+(item.genre || "Anime")));
 
-  info.append(title,meta,rating);
-  card.append(posterLink,info);
-  grid.appendChild(card);
+const rating=document.createElement("div");
+rating.className="rating";
+rating.textContent="★ "+(item.rating || "N/A");
+
+info.append(title,meta,rating);
 
  });
 }
