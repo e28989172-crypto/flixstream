@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -395,7 +394,7 @@ async function loadAnime(){
   $("title").textContent = data.title || data.name || "Anime Details";
   $("story").textContent = data.story || "Story information not available.";
 
-  const posterUrl = safeImageUrl(data.poster || "");
+  const posterUrl = safeImageUrl(data.posterUrl || data.poster || "");
   if(posterUrl){
    $("poster").src = posterUrl;
   }else{
@@ -411,10 +410,12 @@ async function loadAnime(){
 
   animePassword = String(data.password || "");
 
-  if(!animePassword){
+    if(!animePassword){
    $("passwordSection").classList.add("hidden");
   }else{
-   $("passwordText").textContent = animePassword;
+   $("copyBtn").disabled = false;
+   $("copyBtn").textContent = "START 12-SECOND COPY";
+   $("copyMessage").textContent = "Password will remain hidden.";
   }
 
   $("loading").classList.add("hidden");
