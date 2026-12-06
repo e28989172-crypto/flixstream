@@ -390,18 +390,17 @@ const multiUrl=safeUrl(movie.multiDownload);
 if(multiUrl){
 
  const row=document.createElement("div");
- row.className="download-row";
+row.className="download-row";
 
- const name=document.createElement("span");
- name.textContent="MULTI DOWNLOAD";
+const name=document.createElement("span");
+name.textContent="MULTI DOWN...";
 
- const btn=document.createElement("button");
- btn.className="btn";
- btn.type="button";
- btn.textContent="Down...";
+const btn=document.createElement("button");
+btn.className="btn";
+btn.type="button";
+btn.textContent="Multi Down... ↓";
 
- btn.addEventListener("click",()=>{
-
+btn.addEventListener("click",()=>{
   let seconds=6;
   btn.disabled=true;
   btn.textContent="Wait "+seconds+"s...";
