@@ -446,6 +446,7 @@ function showMovie(movie){
     encodeURIComponent(movie.title);
 
   
+
 const downloadLinks=document.getElementById("downloadLinks");
 downloadLinks.replaceChildren();
 
@@ -453,42 +454,60 @@ const multiUrl=safeUrl(movie.multiDownload);
 
 if(multiUrl){
 
- const row=document.createElement("div");
-row.className="download-row";
+ const card=document.createElement("div");
+ card.className="multi-download-card";
 
-const name=document.createElement("span");
-name.textContent="MULTI DOWN...";
+ const title=document.createElement("div");
+ title.className="multi-download-title";
+ title.textContent="MULTI DOWNLOAD";
 
-const btn=document.createElement("button");
-btn.className="btn";
-btn.type="button";
-btn.textContent="Multi Down... ↓";
+ const info=document.createElement("div");
+ info.className="multi-download-info";
 
-btn.addEventListener("click",()=>{
+ const subtitle=document.createElement("span");
+ subtitle.className="multi-download-subtitle";
+ subtitle.textContent="Your movie download link";
+
+ const timer=document.createElement("span");
+ timer.className="multi-download-timer";
+ timer.textContent="6-second timer";
+
+ info.append(subtitle,timer);
+
+ const btn=document.createElement("button");
+ btn.className="multi-download-btn";
+ btn.type="button";
+ btn.textContent="Down... ↓";
+
+ const note=document.createElement("div");
+ note.className="multi-download-note";
+ note.textContent="Click the button and wait for the countdown. Your link will open automatically.";
+
+ btn.addEventListener("click",()=>{
+
   let seconds=6;
   btn.disabled=true;
   btn.textContent="Wait "+seconds+"s...";
 
-  const timer=setInterval(()=>{
+  const countdown=setInterval(()=>{
 
    seconds--;
 
    if(seconds>0){
     btn.textContent="Wait "+seconds+"s...";
    }else{
-    clearInterval(timer);
+    clearInterval(countdown);
     btn.textContent="Opening...";
     window.location.href=multiUrl;
    }
 
-  },1000);
+    },1000);
 
  });
 
- row.append(name,btn);
- downloadLinks.append(row);
+ card.append(title,info,btn,note);
+ downloadLinks.append(card);
 }
-
 
   const gallery = document.getElementById("gallery");
   gallery.replaceChildren();
@@ -499,19 +518,19 @@ btn.addEventListener("click",()=>{
   const validScreenshots = screenshots.map(safeUrl).filter(Boolean);
 
   if(validScreenshots.length){
-    validScreenshots.forEach(src => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = movie.title + " screenshot";
-      img.loading = "lazy";
-      gallery.appendChild(img);
-    });
-  }else{
-    const empty = document.createElement("div");
-    empty.className = "gallery-empty";
-    empty.textContent = "Movie screenshots will be added soon.";
-    gallery.appendChild(empty);
-  }
+  validScreenshots.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = movie.title + " screenshot";
+    img.loading = "lazy";
+    gallery.appendChild(img);
+  });
+}else{
+  const empty = document.createElement("div");
+  empty.className = "gallery-empty";
+  empty.textContent = "Movie screenshots will be added soon.";
+  gallery.appendChild(empty);
+}
 
   const similar = document.getElementById("similar");
   similar.replaceChildren();
