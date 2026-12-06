@@ -634,8 +634,6 @@ photo.src = safeImageUrl;
 
     }
 
-    downloadBtn.disabled = !downloadUrl;
-
     downloadPassword =
       typeof data.downloadPassword === "string"
         ? data.downloadPassword
@@ -656,7 +654,6 @@ photo.src = safeImageUrl;
     downloadTimer.textContent =
       "Photo load error: " + error.message;
 
-    downloadBtn.disabled = true;
     copyPasswordBtn.disabled = true;
 
   }
