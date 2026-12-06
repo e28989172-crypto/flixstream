@@ -800,6 +800,7 @@ function clearForm(){
  
 function editMovie(id){
  const movie = allMovies.find(m => m.id === id);
+ console.log("EDIT MOVIE DATA:", id, movie);
 
  if(!movie){
   message("message","Movie nahi mili. List refresh karo.","error");
