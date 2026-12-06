@@ -873,9 +873,7 @@ $("movieForm").addEventListener("submit",async e=>{
   screenshots,
   trailer:validUrl($("trailer").value.trim()),
   watch,watchUrl:watch,watchLink:watch,
-  download720:validUrl($("download720").value.trim()),
-download1080:validUrl($("download1080").value.trim()),
-download2k:validUrl($("download2k").value.trim()),
+  multiDownload:validUrl($("multiDownload").value.trim()),
   updatedAt:serverTimestamp()
  };
 
