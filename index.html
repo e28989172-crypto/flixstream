@@ -933,38 +933,7 @@ function renderMovies(){
     link.append(poster,info);
     card.append(link);
     movieList.append(card);
-
-    // ADSTERRA BANNER AFTER EVERY 6 MOVIES
-    if((index + 1) % 4 === 0){
-      const adWrapper = document.createElement("div");
-      adWrapper.style.cssText =
-        "grid-column:1/-1;width:100%;display:flex;" +
-        "justify-content:center;align-items:center;" +
-        "margin:20px auto;overflow:hidden;";
-
-      const adBox = document.createElement("div");
-      adBox.style.cssText =
-        "width:300px;max-width:100%;min-height:250px;";
-
-      adWrapper.append(adBox);
-      movieList.append(adWrapper);
-
-      window.atOptions = {
-        'key': '6c4b4b04ee1f3f532584809d85e3788d',
-        'format': 'iframe',
-        'height': 250,
-        'width': 300,
-        'params': {}
-      };
-
-      const adScript = document.createElement("script");
-      adScript.setAttribute("data-cfasync", "false");
-      adScript.src =
-        "https://bancadeltempoidea.org/22/6c4b4b04ee1f3f532584809d85e3788d";
-
-      adBox.append(adScript);
-    }
-
+    
   });
 
   movieCount.textContent = visible + " MOVIES";
