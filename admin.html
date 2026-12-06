@@ -797,8 +797,16 @@ function clearForm(){
  ].forEach(id=>$(id).value="");
 }
  
- function editMovie(id){
-  editingId = id;
+ 
+function editMovie(id){
+ const movie = allMovies.find(m => m.id === id);
+
+ if(!movie){
+  message("message","Movie nahi mili. List refresh karo.","error");
+  return;
+ }
+
+ editingId = id;
 
  $("formTitle").textContent = "Edit Movie";
  $("saveBtn").textContent = "Update Movie";
@@ -818,12 +826,13 @@ function clearForm(){
  $("trailer").value = movie.trailer || "";
  $("watchLink").value = movie.watchLink || movie.watchUrl || movie.watch || "";
 
-$("multiDownload").value =
- movie.multiDownload ||
- movie.download720 ||
- movie.download1080 ||
- movie.download2k ||
- "";
+ $("multiDownload").value =
+  movie.multiDownload ||
+  movie.download720 ||
+  movie.download1080 ||
+  movie.download2k ||
+  "";
+
  $("movieForm").scrollIntoView({
   behavior:"smooth",
   block:"start"
