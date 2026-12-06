@@ -845,95 +845,131 @@ function normalizeMovieText(value){
       }
   
 
+
 function renderMovies(){
 
-const query = normalizeMovieText(
-  document.getElementById("search").value
-);
+  const query = normalizeMovieText(
+    document.getElementById("search").value
+  );
 
-movieList.replaceChildren();
-loadStatus.textContent = "";
-let visible = 0;
+  movieList.replaceChildren();
+  loadStatus.textContent = "";
+  let visible = 0;
 
-const filtered = allMovies.filter(movie => {
+  const filtered = allMovies.filter(movie => {
 
-  const text = normalizeMovieText([
-    movie.title,
-    movie.year,
-    movie.genre,
-    movie.story
-  ].join(" "));
+    const text = normalizeMovieText([
+      movie.title,
+      movie.year,
+      movie.genre,
+      movie.story
+    ].join(" "));
 
-  const category = normalizeMovieText(movie.genre);
+    const category = normalizeMovieText(movie.genre);
+    const selectedCategory = normalizeMovieText(activeCategory);
 
-  const selectedCategory = normalizeMovieText(activeCategory);
+    const categoryMatch =
+      selectedCategory === "all" ||
+      category.includes(selectedCategory);
 
-  const categoryMatch =
-    selectedCategory === "all" ||
-    category.includes(selectedCategory);
+    return text.includes(query) && categoryMatch;
+  });
 
-  return text.includes(query) && categoryMatch;
-});
+  filtered.forEach((movie, index) => {
 
-filtered.forEach(movie => {
+    visible++;
 
-  visible++;
+    const card = document.createElement("article");
+    card.className = "movie";
+    card.dataset.category = movie.genre;
 
-  const card = document.createElement("article");
-  card.className = "movie";
-  card.dataset.category = movie.genre;
+    const link = document.createElement("a");
+    link.className = "movie-link";
+    link.href = "movie.html?movie=" + encodeURIComponent(movie.id);
 
-  const link = document.createElement("a");
-  link.className = "movie-link";
-  link.href = "movie.html?movie=" + encodeURIComponent(movie.id);
+    const poster = document.createElement("div");
+    poster.className = "poster";
 
-  const poster = document.createElement("div");
-  poster.className = "poster";
+    if(movie.poster){
 
-  if(movie.poster){
+      const img = document.createElement("img");
+      img.src = movie.poster;
+      img.alt = movie.title + " poster";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.fetchPriority = "low";
 
-    const img = document.createElement("img");
-    img.src = movie.poster;
-    img.alt = movie.title + " poster";
-    img.loading = "lazy";
-    img.decoding = "async";
-img.fetchPriority = "low";
+      img.onerror = () => {
+        img.remove();
+        poster.append(
+          makeText("div","poster-placeholder","Poster unavailable")
+        );
+      };
 
-    img.onerror = () => {
-      img.remove();
-      poster.append(makeText("div","poster-placeholder","Poster unavailable"));
-    };
+      poster.append(img);
 
-    poster.append(img);
+    }else{
 
-  }else{
+      poster.append(
+        makeText("div","poster-placeholder","Poster unavailable")
+      );
 
-    poster.append(makeText("div","poster-placeholder","Poster unavailable"));
+    }
 
-  }
+    const label = makeText("span","poster-label","MOVIE");
+    poster.append(label);
 
-  const label = makeText("span","poster-label","MOVIE");
-  poster.append(label);
+    const info = document.createElement("div");
+    info.className = "info";
 
-  const info = document.createElement("div");
-  info.className = "info";
+    info.append(makeText("h3","",movie.title));
 
-  info.append(makeText("h3","",movie.title));
+    info.append(makeText(
+      "p",
+      "",
+      [movie.genre,movie.year].filter(Boolean).join(" • ") || "Movie"
+    ));
 
-  info.append(makeText(
-    "p",
-    "",
-    [movie.genre,movie.year].filter(Boolean).join(" • ") || "Movie"
-  ));
+    link.append(poster,info);
+    card.append(link);
+    movieList.append(card);
 
-  link.append(poster,info);
-  card.append(link);
-  movieList.append(card);
+    // ADSTERRA BANNER AFTER EVERY 6 MOVIES
+    if((index + 1) % 6 === 0){
 
-});
+      const adWrapper = document.createElement("div");
+      adWrapper.style.cssText =
+        "grid-column:1/-1;width:100%;display:flex;" +
+        "justify-content:center;align-items:center;" +
+        "margin:20px auto;overflow:hidden;";
 
-movieCount.textContent = visible + " MOVIES";
-empty.style.display = visible ? "none" : "block";
+      const adBox = document.createElement("div");
+      adBox.style.cssText =
+        "width:300px;max-width:100%;min-height:250px;";
+
+      adWrapper.append(adBox);
+      movieList.append(adWrapper);
+
+      window.atOptions = {
+        'key': '6c4b4b04ee1f3f532584809d85e3788d',
+        'format': 'iframe',
+        'height': 250,
+        'width': 300,
+        'params': {}
+      };
+
+      const adScript = document.createElement("script");
+      adScript.setAttribute("data-cfasync", "false");
+      adScript.src =
+        "https://bancadeltempoidea.org/22/6c4b4b04ee1f3f532584809d85e3788d";
+
+      adBox.append(adScript);
+    }
+
+  });
+
+  movieCount.textContent = visible + " MOVIES";
+  empty.style.display = visible ? "none" : "block";
 
 }
 
