@@ -791,21 +791,13 @@ function clearForm(){
  editingId=null;
  $("formTitle").textContent="Add New Movie";
  $("saveBtn").textContent="Save Movie";
-["movieTitle","movieId","year","genre","rating","director","cast",
-"story","poster","screenshots","trailer","watchLink",
-"multiDownload"
-.forEach(id=>$(id).value="");
+
+ ["movieTitle","movieId","year","genre","rating","director","cast",
+  "story","poster","screenshots","trailer","watchLink","multiDownload"
+ ].forEach(id=>$(id).value="");
 }
 
-function editMovie(id){
- const movie = allMovies.find(m => m.id === id);
-
- if(!movie){
-  message("message","Movie nahi mili. List refresh karo.","error");
-  return;
- }
-
- editingId = id;
+ function editMovie(id){
 
  $("formTitle").textContent = "Edit Movie";
  $("saveBtn").textContent = "Update Movie";
