@@ -796,8 +796,9 @@ function clearForm(){
   "story","poster","screenshots","trailer","watchLink","multiDownload"
  ].forEach(id=>$(id).value="");
 }
-
+ 
  function editMovie(id){
+  editingId = id;
 
  $("formTitle").textContent = "Edit Movie";
  $("saveBtn").textContent = "Update Movie";
