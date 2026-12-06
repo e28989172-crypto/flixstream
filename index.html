@@ -935,8 +935,7 @@ function renderMovies(){
     movieList.append(card);
 
     // ADSTERRA BANNER AFTER EVERY 6 MOVIES
-    if((index + 1) % 6 === 0){
-
+    if((index + 1) % 4 === 0){
       const adWrapper = document.createElement("div");
       adWrapper.style.cssText =
         "grid-column:1/-1;width:100%;display:flex;" +
