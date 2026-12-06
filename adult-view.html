@@ -662,44 +662,6 @@ photo.src = safeImageUrl;
   }
 }
   
-// DOWNLOAD TIMER - 6 SECONDS
-
-downloadBtn.addEventListener("click",()=>{
-
-  if(downloading || !downloadUrl) return;
-
-  downloading = true;
-  downloadBtn.disabled = true;
-
-  let count = 6;
-
-  downloadTimer.textContent =
-    "Download starting in " + count + " seconds...";
-
-  const interval = setInterval(()=>{
-
-    count--;
-
-    if(count > 0){
-
-      downloadTimer.textContent =
-        "Download starting in " + count + " seconds...";
-
-    }else{
-
-      clearInterval(interval);
-
-      downloadTimer.textContent =
-        "Opening photo...";
-
-      window.location.href = downloadUrl;
-
-    }
-
-  },1000);
-
-});
-
 // REPORT PHOTO BY EMAIL
 
 reportPhotoBtn.addEventListener("click",()=>{
