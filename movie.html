@@ -381,35 +381,51 @@ function showMovie(movie){
     watch || "https://www.justwatch.com/in/search?q=" +
     encodeURIComponent(movie.title);
 
-  const downloadLinks=document.getElementById("downloadLinks");
+  
+const downloadLinks=document.getElementById("downloadLinks");
 downloadLinks.replaceChildren();
 
-const qualities=[
-["download720","720p HD","720"],
-["download1080","1080p Full HD","1080"],
-["download2k","2K Ultra HD","2k"]
-];
+const multiUrl=safeUrl(movie.multiDownload);
 
-qualities.forEach(([field,label,quality])=>{
-const url=safeUrl(movie[field]);
-if(url){
-const row=document.createElement("div");
-row.className="download-row";
+if(multiUrl){
 
-const name=document.createElement("span");
-name.textContent=label;
+ const row=document.createElement("div");
+ row.className="download-row";
 
-const btn=document.createElement("a");
-btn.className="btn";
-btn.href="https://t.me/NuviFlickHubBot?start=d_"+key+"_"+quality;
-btn.target="_blank";
-btn.rel="noopener";
-btn.textContent="Down...";
+ const name=document.createElement("span");
+ name.textContent="MULTI DOWNLOAD";
 
-row.append(name,btn);
-downloadLinks.append(row);
+ const btn=document.createElement("button");
+ btn.className="btn";
+ btn.type="button";
+ btn.textContent="DOWNLOAD";
+
+ btn.addEventListener("click",()=>{
+
+  let seconds=6;
+  btn.disabled=true;
+  btn.textContent="Wait "+seconds+"s...";
+
+  const timer=setInterval(()=>{
+
+   seconds--;
+
+   if(seconds>0){
+    btn.textContent="Wait "+seconds+"s...";
+   }else{
+    clearInterval(timer);
+    btn.textContent="Opening...";
+    window.location.href=multiUrl;
+   }
+
+  },1000);
+
+ });
+
+ row.append(name,btn);
+ downloadLinks.append(row);
 }
-});
+
 
   const gallery = document.getElementById("gallery");
   gallery.replaceChildren();
