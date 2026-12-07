@@ -1737,7 +1737,8 @@ if(movies.length + photos.length + anime.length > 5000){
     download720:backupUrl(item.download720,"download720"),
     download1080:backupUrl(item.download1080,"download1080"),
     download2k:backupUrl(item.download2k,"download2k"),
-
+multiDownload:backupUrl(item.multiDownload,"multiDownload"),
+downloadPassword:backupText(item.downloadPassword,"movie download password",500),
     updatedAt:serverTimestamp(),
     createdAt:serverTimestamp()
    };
