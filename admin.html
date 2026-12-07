@@ -834,6 +834,7 @@ function editMovie(id){
   movie.download720 ||
   movie.download1080 ||
   movie.download2k ||
+  $("downloadPassword").value = movie.downloadPassword || "";
   "";
 
  $("movieForm").scrollIntoView({
