@@ -447,61 +447,144 @@ function showMovie(movie){
 
   
 
-const downloadLinks=document.getElementById("downloadLinks");
+
+const downloadLinks = document.getElementById("downloadLinks");
 downloadLinks.replaceChildren();
 
-const multiUrl=safeUrl(movie.multiDownload);
+const multiUrl = safeUrl(movie.multiDownload);
+const moviePassword = movie.downloadPassword || "";
 
-if(multiUrl){
+if (multiUrl) {
 
- const card=document.createElement("div");
- card.className="multi-download-card";
+  const card = document.createElement("div");
+  card.className = "multi-download-card";
 
- const title=document.createElement("div");
- title.className="multi-download-title";
- title.textContent="MULTI DOWNLOAD";
+  const heading = document.createElement("div");
+  heading.className = "multi-download-title";
+  heading.textContent = "MULTI DOWNLOAD";
 
- const info=document.createElement("div");
- info.className="multi-download-info";
+  const info = document.createElement("div");
+  info.className = "multi-download-info";
 
- const subtitle=document.createElement("span");
- subtitle.className="multi-download-subtitle";
- subtitle.textContent="Your movie download link";
+  const subtitle = document.createElement("span");
+  subtitle.className = "multi-download-subtitle";
+  subtitle.textContent = "Unlock your movie download";
 
- const timer=document.createElement("span");
- timer.className="multi-download-timer";
- timer.textContent="6-second timer";
+  const timer = document.createElement("span");
+  timer.className = "multi-download-timer";
+  timer.textContent = "4-second timer";
 
- info.append(subtitle,timer);
+  info.append(subtitle, timer);
 
- const btn=document.createElement("button");
- btn.className="multi-download-btn";
- btn.type="button";
- btn.textContent="Down... ↓";
+  // MULTI DOWNLOAD BUTTON
+  const downloadBtn = document.createElement("button");
+  downloadBtn.className = "multi-download-btn";
+  downloadBtn.type = "button";
+  downloadBtn.textContent = "MULTI DOWNLOAD";
 
- const note=document.createElement("div");
- note.className="multi-download-note";
- note.textContent="Click the button and wait for the countdown. Your link will open automatically.";
+  const note = document.createElement("div");
+  note.className = "multi-download-note";
+  note.textContent = "Wait for the countdown. Telegram bot will open automatically.";
 
- btn.addEventListener("click",()=>{
+  downloadBtn.addEventListener("click", () => {
 
-  let seconds=6;
-  btn.disabled=true;
-  btn.textContent="Wait "+seconds+"s...";
+    let seconds = 4;
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = "Wait " + seconds + "s...";
 
-  const countdown=setInterval(()=>{
+    const countdown = setInterval(() => {
+      seconds--;
 
-   seconds--;
+      if (seconds > 0) {
+        downloadBtn.textContent = "Wait " + seconds + "s...";
+      } else {
+        clearInterval(countdown);
+        downloadBtn.textContent = "Opening Telegram...";
 
-   if(seconds>0){
-    btn.textContent="Wait "+seconds+"s...";
-   }else{
-    clearInterval(countdown);
-    btn.textContent="Opening...";
-    window.location.href=multiUrl;
-   }
+        const botUrl =
+          "https://t.me/NuviFlickHubBot?start=" +
+          encodeURIComponent(key);
 
-    },1000);
+        window.location.href = botUrl;
+      }
+    }, 1000);
+
+  });
+
+  card.append(heading, info, downloadBtn, note);
+
+  // COPY PASSWORD BUTTON
+  if (moviePassword) {
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "multi-download-btn";
+    copyBtn.type = "button";
+    copyBtn.style.background = "#273444";
+    copyBtn.style.marginTop = "5px";
+    copyBtn.textContent = "COPY PASSWORD";
+
+    const copyNote = document.createElement("div");
+    copyNote.className = "multi-download-note";
+    copyNote.textContent = "Click to start the 6-second password copy countdown.";
+
+    copyBtn.addEventListener("click", async () => {
+
+      let seconds = 6;
+      copyBtn.disabled = true;
+      copyBtn.textContent = "Copying in " + seconds + "s...";
+
+      const countdown = setInterval(async () => {
+
+        seconds--;
+
+        if (seconds > 0) {
+          copyBtn.textContent = "Copying in " + seconds + "s...";
+        } else {
+
+          clearInterval(countdown);
+
+          try {
+
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(moviePassword);
+            } else {
+              const textarea = document.createElement("textarea");
+              textarea.value = moviePassword;
+              textarea.style.position = "fixed";
+              textarea.style.opacity = "0";
+              document.body.appendChild(textarea);
+              textarea.select();
+
+              const copied = document.execCommand("copy");
+              textarea.remove();
+
+              if (!copied) {
+                throw new Error("Copy failed");
+              }
+            }
+
+            copyBtn.textContent = "✓ PASSWORD COPIED";
+            copyNote.textContent = "Your movie password has been copied.";
+
+          } catch (error) {
+
+            copyBtn.textContent = "COPY FAILED";
+            copyNote.textContent = "Please allow clipboard access and try again.";
+
+            copyBtn.disabled = false;
+          }
+        }
+
+      }, 1000);
+
+    });
+
+    card.append(copyBtn, copyNote);
+  }
+
+  downloadLinks.append(card);
+}
+
 
  });
 
