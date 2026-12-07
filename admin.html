@@ -831,13 +831,15 @@ function editMovie(id){
  $("trailer").value = movie.trailer || "";
  $("watchLink").value = movie.watchLink || movie.watchUrl || movie.watch || "";
 
- $("multiDownload").value =
+
+$("multiDownload").value =
   movie.multiDownload ||
   movie.download720 ||
   movie.download1080 ||
   movie.download2k ||
-  $("downloadPassword").value = movie.downloadPassword || "";
   "";
+
+$("downloadPassword").value = movie.downloadPassword || "";
 
  $("movieForm").scrollIntoView({
   behavior:"smooth",
