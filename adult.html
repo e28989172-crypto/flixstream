@@ -797,47 +797,7 @@ async function openTutorialPopup(){
         const parts = u.pathname.split("/").filter(Boolean);
 
         if(["shorts","embed","live","v"].includes(parts[0])){
-          youtubeId = parts[1] || "";
-        }else{
-          youtubeId = u.searchParams.get("v") || "";
-        }
-
-      }
-
-    }catch(error){
-      console.error("Tutorial URL error:",error);
-    }
-
-    if(!/^[a-zA-Z0-9_-]{11}$/.test(youtubeId)){
-      console.error("Invalid YouTube tutorial URL.");
-      return;
-    }
-
-    tutorialHolder.replaceChildren();
-
-    const frame = document.createElement("iframe");
-
-    frame.src =
-      "https://www.youtube-nocookie.com/embed/" +
-      youtubeId +
-      "?autoplay=1&mute=1&playsinline=1&rel=0";
-
-    frame.title = "How to Download Video Tutorial";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-
-    tutorialHolder.append(frame);
-
-    tutorialPopup.classList.add("show");
-
-  }catch(error){
-
-    console.error("Tutorial popup error:",error);
-
-  }
-
-}
-
+          
           youtubeId = parts[1] || "";
         }else{
           youtubeId = u.searchParams.get("v") || "";
