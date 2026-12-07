@@ -880,6 +880,7 @@ $("movieForm").addEventListener("submit",async e=>{
   trailer:validUrl($("trailer").value.trim()),
   watch,watchUrl:watch,watchLink:watch,
   multiDownload:validUrl($("multiDownload").value.trim()),
+  downloadPassword:$("downloadPassword").value.trim(),
   updatedAt:serverTimestamp()
  };
 
