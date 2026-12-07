@@ -1183,6 +1183,10 @@ async function loadPopupSettings(){
   $("popupMedia").value=data.mediaUrl||"";
   $("popupDestination").value=data.destinationUrl||"";
   $("popupEnabled").checked=data.enabled===true;
+  $("popupLocation").value=
+  ["index","adult","both","off"].includes(data.location)
+    ? data.location
+    : "index";
   makePopupPreview();
  }catch(error){
   message("popupMessage","Popup load error: "+error.message,"error");
@@ -1200,10 +1204,11 @@ $("savePopupBtn").addEventListener("click",async()=>{
    throw new Error("Valid YouTube URL daalo.");
 
   await setDoc(doc(db,"siteSettings","popup"),{
-   type,
-   mediaUrl,
-   destinationUrl,
-   enabled:$("popupEnabled").checked,
+   type:$("popupType").value,
+   mediaUrl:validUrl($("popupMedia").value.trim()),
+   destinationUrl:validUrl($("popupDestination").value.trim()),
+   location:$("popupLocation").value,
+   enabled:false,
    updatedAt:serverTimestamp()
   });
 
