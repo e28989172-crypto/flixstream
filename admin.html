@@ -795,11 +795,13 @@ function clearForm(){
  $("formTitle").textContent="Add New Movie";
  $("saveBtn").textContent="Save Movie";
 
- ["movieTitle","movieId","year","genre","rating","director","cast",
+ [
+  "movieTitle","movieId","year","genre","rating","director","cast",
   "story","poster","screenshots","trailer","watchLink","multiDownload",
   "downloadPassword"
  ].forEach(id=>$(id).value="");
- 
+}
+
 function editMovie(id){
  const movie = allMovies.find(m => m.id === id);
  console.log("EDIT MOVIE DATA:", id, movie);
