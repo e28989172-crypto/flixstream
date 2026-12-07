@@ -1043,7 +1043,12 @@ try{
 const snap=await getDoc(doc(db,"siteSettings","popup"));
 if(!snap.exists())return;
 const data=snap.data();
+
 if(data.enabled!==true)return;
+
+if(!["index","both"].includes(data.location || "index")){
+  return;
+}
 
 const mediaUrl=safeUrl(data.mediaUrl);
 const destination=safeUrl(data.destinationUrl);
