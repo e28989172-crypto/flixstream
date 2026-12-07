@@ -796,10 +796,9 @@ function clearForm(){
  $("saveBtn").textContent="Save Movie";
 
  ["movieTitle","movieId","year","genre","rating","director","cast",
-  "story","poster","screenshots","trailer","watchLink","multiDownload"
+  "story","poster","screenshots","trailer","watchLink","multiDownload",
+  "downloadPassword"
  ].forEach(id=>$(id).value="");
-}
- 
  
 function editMovie(id){
  const movie = allMovies.find(m => m.id === id);
