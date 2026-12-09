@@ -1382,26 +1382,6 @@ function applyTheme(theme){
   }
 }
 
-$("themeToggle").addEventListener("click",async()=>{
-  const nextTheme =
-    currentTheme === "netflix" ? "default" : "netflix";
-
-  applyTheme(nextTheme);
-
-  try{
-    await setDoc(
-      doc(db,"siteSettings","theme"),
-      {
-        theme:nextTheme,
-        updatedAt:serverTimestamp()
-      },
-      {merge:true}
-    );
-  }catch(error){
-    console.warn("Theme save error:",error);
-  }
-});
-
 onSnapshot(
   doc(db,"siteSettings","theme"),
   snapshot=>{
