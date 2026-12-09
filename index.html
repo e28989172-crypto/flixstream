@@ -1411,9 +1411,9 @@ function renderHero(movies){
   $("heroYear").textContent = movie.year || "Featured";
   $("heroGenre").textContent = movie.genre || "Movie";
   $("heroRating").textContent = movie.rating ? "★ " + movie.rating : "★ Featured";
-  $("heroDescription").textContent =
-    movie.story || "Explore this movie and discover more on NUVIFLICKHUB.";
-
+  $("heroDescription").textContent = movie.story
+  ? movie.story.slice(0,140).trim() + (movie.story.length > 140 ? "..." : "")
+  : "Explore this movie on NUVIFLICKHUB.";
   $("heroDetails").href = "movie.html?movie=" + encodeURIComponent(movie.id);
   $("heroDetails").textContent = "▶ View Details";
 
