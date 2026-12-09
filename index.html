@@ -939,7 +939,40 @@ footer{
     color:var(--accent);
   }
 }
+  
+/* PREMIUM BOTTOM NAV */
+.bottom-nav{
+  box-sizing:border-box;
+  height:calc(64px + env(safe-area-inset-bottom));
+  padding:5px 4px env(safe-area-inset-bottom);
+  background:var(--header);
+  box-shadow:0 -5px 22px rgba(0,0,0,.25);
+}
 
+.bottom-nav a{
+  text-decoration:none;
+  border-radius:12px;
+  margin:2px;
+  transition:background .2s ease,color .2s ease;
+}
+
+.bottom-nav a.active{
+  color:var(--accent);
+  background:rgba(59,130,246,.13);
+}
+
+body.netflix-theme .bottom-nav a.active{
+  background:rgba(229,9,20,.15);
+}
+
+.bottom-nav a .nav-icon{
+  font-size:20px;
+  transition:transform .2s ease;
+}
+
+.bottom-nav a.active .nav-icon{
+  transform:translateY(-2px) scale(1.08);
+}
 
 @media(min-width:601px) and (max-width:900px){
   .movie-row{grid-auto-columns:145px}
@@ -1130,12 +1163,35 @@ footer{
   <p class="footer-copy">© 2026 NUVIFLICKHUB. All rights reserved.</p>
 </footer>
 
+
 <!-- MOBILE BOTTOM NAV -->
-<nav class="bottom-nav">
-  <a href="#home" class="active"><span>⌂</span>Home</a>
-  <a href="#latest"><span>▣</span>Latest</a>
-  <a href="#categories"><span>▦</span>Categories</a>
-  <a href="#allMoviesSection"><span>🎬</span>Movies</a>
+<nav class="bottom-nav" aria-label="Main navigation">
+
+  <a href="#home" class="active" aria-label="Home">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+
+  <a href="#trendingSection" aria-label="Trending">
+    <span class="nav-icon">🔥</span>
+    <span>Trending</span>
+  </a>
+
+  <a href="#allMoviesSection" aria-label="Movies">
+    <span class="nav-icon">🎬</span>
+    <span>Movies</span>
+  </a>
+
+  <a href="anime.html" aria-label="Anime">
+    <span class="nav-icon">🍥</span>
+    <span>Anime</span>
+  </a>
+
+  <a href="#categories" aria-label="More">
+    <span class="nav-icon">☰</span>
+    <span>More</span>
+  </a>
+
 </nav>
 
 <!-- SITE POPUP -->
