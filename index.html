@@ -1478,15 +1478,21 @@ function movieCard(movie,rank=null){
     <a class="movie-card"
        href="movie.html?movie=${encodeURIComponent(movie.id)}">
 
-      ${rank !== null
-        ? `<div class="rank-number">${rank}</div>`
-        : ""}
+      <div class="movie-poster-wrap">
 
-      ${poster}
+        ${rank !== null
+          ? `<div class="rank-number">${rank}</div>`
+          : ""}
 
-      <div class="movie-placeholder"
-           style="${movie.poster ? "display:none" : "display:grid"}">
-        ${title}
+        ${poster}
+
+        <div class="movie-placeholder"
+             style="${movie.poster ? "display:none" : "display:grid"}">
+          ${title}
+        </div>
+
+        <span class="poster-rating">★ ${rating}</span>
+
       </div>
 
       <div class="movie-info">
@@ -1494,13 +1500,12 @@ function movieCard(movie,rank=null){
 
         <div class="movie-meta">
           <span>${year}</span>
-          <span class="movie-rating">★ ${rating}</span>
         </div>
       </div>
+
     </a>
   `;
 }
-
 
 /* =====================================
    RENDER MOVIE LIST
