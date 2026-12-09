@@ -1761,6 +1761,8 @@ function loadMovies(){
   $("loadStatus").textContent = "Loading movies...";
 
   getDocs(collection(db,"movies"))
+   .then(snapshot=>{
+  console.log("FIRESTORE MOVIES:", snapshot.size);
     .then(snapshot=>{
       allMovies = snapshot.docs
         .map(item=>normalizeMovie(item.id,item.data()))
