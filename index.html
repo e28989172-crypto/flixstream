@@ -1531,7 +1531,22 @@ document.querySelectorAll(".category-card").forEach(card=>{
 
 let heroMovies = [];
 let heroIndex = 0;
+/* HERO AUTO SLIDER */
 
+let heroAutoTimer = null;
+
+function startHeroAutoSlider(){
+  if(heroAutoTimer){
+    clearInterval(heroAutoTimer);
+  }
+
+  if(heroMovies.length <= 1) return;
+
+  heroAutoTimer = setInterval(()=>{
+    const nextIndex = (heroIndex + 1) % heroMovies.length;
+    showHero(nextIndex);
+  },3000);
+ }
 function showHero(index){
   if(!heroMovies.length) return;
 
@@ -1565,18 +1580,18 @@ $("heroDots").addEventListener("click",event=>{
   showHero(Number(dot.dataset.heroIndex));
 });
 
-const originalRenderHero = renderHero;
 function updateHeroSlider(){
   heroMovies = [...allMovies]
     .sort((a,b)=>movieDate(b)-movieDate(a))
     .slice(0,5);
 
   if(heroMovies.length){
-    renderHero(heroMovies);
     heroIndex = 0;
+    renderHero(heroMovies);
+    showHero(0);
+    startHeroAutoSlider();
   }
 }
-
 
 /* =====================================
    FIRESTORE THEME SYNC
