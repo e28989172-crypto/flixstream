@@ -1702,12 +1702,14 @@ function renderHero(movies){
 
   $("heroDots").innerHTML = dots;
 
-  const poster = safeUrl(movie.poster);
-  if(poster){
-    document.querySelector(".hero").style.backgroundImage =
-      `linear-gradient(90deg,var(--bg) 0%,rgba(8,11,18,.85) 35%,transparent 100%),linear-gradient(0deg,var(--bg),transparent 70%),url("${poster}")`;
-    document.querySelector(".hero").style.backgroundSize = "cover";
-document.querySelector(".hero").style.backgroundPosition = "center top";
+const poster = safeUrl(movie.poster);
+
+if(poster){
+  document.querySelector(".hero").style.backgroundImage =
+    `url("${poster}")`;
+
+  document.querySelector(".hero").style.backgroundSize = "cover";
+  document.querySelector(".hero").style.backgroundPosition = "center top";
   }
 }
 
