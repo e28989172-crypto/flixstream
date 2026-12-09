@@ -1854,15 +1854,11 @@ function showHero(index){
   const poster = safeUrl(movie.poster);
 
 if(poster){
-  document.querySelector(".hero").style.backgroundImage =
-    `url("${poster}")`;
-
-  document.querySelector(".hero").style.backgroundSize = "cover";
-  document.querySelector(".hero").style.backgroundPosition = "center top";
-}
-
-document.querySelectorAll(".hero-dot").forEach((dot,i)=>{
-  dot.classList.toggle("active",i===index);
+  $("heroPoster").src = poster;
+  $("heroPoster").style.display = "block";
+}else{
+  $("heroPoster").removeAttribute("src");
+  $("heroPoster").style.display = "none";
 });
 }
 
