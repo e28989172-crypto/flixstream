@@ -109,6 +109,7 @@ header{
 
 .header-icon:hover{background:var(--accent)}
 
+
 /* HERO */
 
 .hero{
@@ -118,7 +119,8 @@ header{
   align-items:flex-end;
   padding:50px 6% 45px;
   overflow:hidden;
-  background:#080b12;
+  background:var(--bg);
+  isolation:isolate;
 }
 
 .hero-poster{
@@ -136,8 +138,18 @@ header{
   inset:0;
   z-index:1;
   background:
-    linear-gradient(0deg,rgba(8,11,18,1) 0%,rgba(8,11,18,.78) 28%,rgba(8,11,18,.12) 75%),
-    linear-gradient(90deg,rgba(8,11,18,.65),transparent 100%);
+    linear-gradient(
+      to top,
+      var(--bg) 0%,
+      color-mix(in srgb,var(--bg) 85%,transparent) 28%,
+      color-mix(in srgb,var(--bg) 25%,transparent) 75%,
+      transparent 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb,var(--bg) 65%,transparent),
+      transparent 100%
+    );
   pointer-events:none;
 }
 
@@ -173,7 +185,10 @@ header{
   margin-bottom:14px;
 }
 
-.hero-rating{color:#fbbf24;font-weight:700}
+.hero-rating{
+  color:#fbbf24;
+  font-weight:700;
+}
 
 .hero-description{
   color:#d1d5db;
@@ -183,7 +198,10 @@ header{
   margin-bottom:20px;
 }
 
-.hero-buttons{display:flex;gap:10px}
+.hero-buttons{
+  display:flex;
+  gap:10px;
+}
 
 .primary-btn{
   display:inline-flex;
@@ -199,7 +217,9 @@ header{
   font-weight:800;
 }
 
-.primary-btn:hover{filter:brightness(1.15)}
+.primary-btn:hover{
+  filter:brightness(1.15);
+}
 
 .hero-dots{
   display:flex;
