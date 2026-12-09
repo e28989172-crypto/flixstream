@@ -341,10 +341,11 @@ header{
 .movie-card{
   min-width:0;
   overflow:hidden;
-  border-radius:8px;
+  border-radius:10px;
   background:var(--surface);
   border:1px solid var(--border);
   transition:transform .2s,border-color .2s;
+  scroll-snap-align:start;
 }
 
 .movie-card:hover{
@@ -372,12 +373,14 @@ header{
   background:var(--surface2);
 }
 
-.movie-info{padding:10px}
+.movie-info{
+  padding:10px;
+}
 
 .movie-title{
   font-size:12px;
-  font-weight:700;
-  line-height:1.5;
+  font-weight:800;
+  line-height:1.4;
   overflow:hidden;
   display:-webkit-box;
   -webkit-line-clamp:2;
@@ -393,22 +396,17 @@ header{
   margin-top:7px;
 }
 
-.movie-rating{color:#fbbf24}
-
-.loading-message,
-.empty-message{
-  color:var(--muted);
-  padding:25px 5%;
-  font-size:13px;
+.movie-rating{
+  color:#fbbf24;
 }
 
 /* TOP 10 */
-
 .rank-number{
   font-size:30px;
   font-weight:900;
   color:var(--accent);
   padding:7px 10px 0;
+  line-height:1;
 }
 
 /* CATEGORY */
