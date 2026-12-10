@@ -1449,7 +1449,11 @@ function normalizeMovie(id,data){
     download720:safeUrl(data.download720),
     download1080:safeUrl(data.download1080),
     download2k:safeUrl(data.download2k),
-    story:clean(data.story),
+        story:clean(data.story),
+    isTrending:data.isTrending === true,
+    top10Rank:(data.top10Rank === null || data.top10Rank === undefined || data.top10Rank === "") ? null : Number(data.top10Rank),
+    isPopular:data.isPopular === true,
+    isFeatured:data.isFeatured === true,
     createdAt:data.createdAt || null
   };
 }
