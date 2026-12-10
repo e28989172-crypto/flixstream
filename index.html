@@ -1604,34 +1604,26 @@ function renderSearchResults(){
   renderList("searchResults",results);
 }
 
-$("searchForm").addEventListener("submit",event=>{
-  event.preventDefault();
 
-  currentSearch = clean($("search").value);
+$("focusSearch").addEventListener("click",()=>{
+  const query = prompt("Enter movie name to search:");
+
+  if(query === null) return;
+
+  currentSearch = clean(query);
   renderSearchResults();
 
   if(currentSearch){
-    $("searchResultsSection").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
+    const section = $("searchResultsSection");
+
+    if(section){
+      section.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    }
   }
 });
-
-$("search").addEventListener("input",()=>{
-  currentSearch = clean($("search").value);
-  renderSearchResults();
-});
-
-$("focusSearch").addEventListener("click",()=>{
-  $("searchArea").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-
-  $("search").focus();
-});
-
 
 /* =====================================
    CATEGORY BUTTONS
