@@ -844,6 +844,11 @@ function clearForm(){
   "story","poster","screenshots","trailer","watchLink","multiDownload",
   "downloadPassword"
  ].forEach(id=>$(id).value="");
+
+ $("isTrending").checked=false;
+ $("top10Rank").value="";
+ $("isPopular").checked=false;
+ $("isFeatured").checked=false;
 }
 
 function editMovie(id){
@@ -884,6 +889,18 @@ $("multiDownload").value =
   "";
 
 $("downloadPassword").value = movie.downloadPassword || "";
+ $("isTrending").checked = movie.isTrending === true;
+
+$("top10Rank").value =
+ Number.isInteger(Number(movie.top10Rank)) &&
+ Number(movie.top10Rank) >= 1 &&
+ Number(movie.top10Rank) <= 10
+  ? String(movie.top10Rank)
+  : "";
+
+$("isPopular").checked = movie.isPopular === true;
+
+$("isFeatured").checked = movie.isFeatured === true;
 
  $("movieForm").scrollIntoView({
   behavior:"smooth",
