@@ -1755,12 +1755,12 @@ document.querySelectorAll("[data-category]").forEach(button=>{
   });
 });
 
-
 /* =====================================
    HOMEPAGE SECTIONS
 ===================================== */
 
 function renderHomepageSections(){
+
   const sorted = [...allMovies].sort(
     (a,b)=>movieDate(b)-movieDate(a)
   );
@@ -1792,16 +1792,40 @@ function renderHomepageSections(){
   $("popularSection").style.display =
     popular.length ? "" : "none";
 
-  renderList("trendingMovies",trending);
-  renderList("latestMovies",latest);
-  renderList("popularMovies",popular);
-  renderList("top10Movies",top10,true);
-
-  renderMovies();
-
+  // 1. HERO FIRST
   updateHeroSlider();
+
+  // 2. TRENDING
+  setTimeout(()=>{
+    renderList("trendingMovies",trending,false,true);
+  },50);
+
+  // 3. TOP 10
+  setTimeout(()=>{
+    renderList("top10Movies",top10,true);
+  },150);
+
+  // 4. POPULAR
+  setTimeout(()=>{
+    renderList("popularMovies",popular);
+  },250);
+
+  // 5. LATEST
+  setTimeout(()=>{
+    renderList("latestMovies",latest);
+  },350);
+
+  // 6. ALL MOVIES
+  setTimeout(()=>{
+    renderMovies();
+  },450);
+
+  // 7. CONTINUE WATCHING
+  setTimeout(()=>{
+    renderContinueWatching();
+  },550);
 }
-  
+
 /* =====================================
    CONTINUE WATCHING
 ===================================== */
@@ -1946,18 +1970,11 @@ async function loadMovies(){
       .map(item=>normalizeMovie(item.id,item.data()))
       .filter(movie=>movie.title);
 
-    if(!allMovies.length){
-      if(status){
-        status.textContent = "No movies available yet.";
-      }
-
-      renderHomepageSections();
-      renderContinueWatching();
-      return;
+    if(!allMovies.length && status){
+      status.textContent = "No movies available yet.";
     }
 
     renderHomepageSections();
-    renderContinueWatching();
 
   }catch(error){
     console.error("Movie loading error:",error);
@@ -1970,7 +1987,6 @@ async function loadMovies(){
 }
 
 loadMovies();
-
 
 /* =====================================
    MAINTENANCE MODE
@@ -2000,7 +2016,6 @@ onSnapshot(
   },
   error=>console.warn("Maintenance check error:",error)
 );
-
 
 /* =====================================
    SITE POPUP SYSTEM
