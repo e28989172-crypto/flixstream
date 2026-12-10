@@ -1697,19 +1697,38 @@ document.querySelectorAll("[data-category]").forEach(button=>{
    HOMEPAGE SECTIONS
 ===================================== */
 
+
 function renderHomepageSections(){
   const sorted = [...allMovies].sort(
     (a,b)=>movieDate(b)-movieDate(a)
   );
 
-  const trending = sorted.slice(0,10);
+  const trending = allMovies.filter(
+    movie=>movie.isTrending === true
+  );
+
   const latest = sorted.slice(0,20);
 
-  const popular = [...allMovies].sort(
-    (a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)
-  ).slice(0,20);
+  const popular = allMovies.filter(
+    movie=>movie.isPopular === true
+  );
 
-  const top10 = [...popular].slice(0,10);
+  const top10 = allMovies
+    .filter(movie=>
+      Number.isInteger(movie.top10Rank) &&
+      movie.top10Rank >= 1 &&
+      movie.top10Rank <= 10
+    )
+    .sort((a,b)=>a.top10Rank-b.top10Rank);
+
+  $("trendingSection").style.display =
+    trending.length ? "" : "none";
+
+  $("top10Section").style.display =
+    top10.length ? "" : "none";
+
+  $("popularSection").style.display =
+    popular.length ? "" : "none";
 
   renderList("trendingMovies",trending);
   renderList("latestMovies",latest);
@@ -1721,7 +1740,6 @@ function renderHomepageSections(){
 
   updateHeroSlider();
 }
-
 
 /* =====================================
    CONTINUE WATCHING
