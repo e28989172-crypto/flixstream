@@ -1604,7 +1604,6 @@ function renderSearchResults(){
   renderList("searchResults",results);
 }
 
-
 $("focusSearch").addEventListener("click",()=>{
   const query = prompt("Enter movie name to search:");
 
@@ -1614,14 +1613,10 @@ $("focusSearch").addEventListener("click",()=>{
   renderSearchResults();
 
   if(currentSearch){
-    const section = $("searchResultsSection");
-
-    if(section){
-      section.scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-      });
-    }
+    $("searchResultsSection").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
   }
 });
 
