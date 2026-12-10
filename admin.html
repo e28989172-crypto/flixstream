@@ -332,8 +332,7 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
 
   <!-- 1. HOME POPUP -->
   <h3>1. Anime Home Popup</h3>
-
-  <label>
+   <label>
     <input type="checkbox" id="animeHomeAdEnabled">
     Enable Home Popup
   </label>
@@ -896,7 +895,6 @@ $("movieForm").addEventListener("submit",async e=>{
   downloadPassword:$("downloadPassword").value.trim(),
   updatedAt:serverTimestamp()
  };
-
  const btn=$("saveBtn");
  btn.disabled=true;btn.textContent="Saving...";
  try{
@@ -1636,8 +1634,7 @@ const animeAds=backup.data.animeAds;
 
 if(movies.length + photos.length + anime.length > 5000){
    throw new Error("Backup mein bahut zyada records hain.");
-  }
-
+   }
   const operations=[];
   const usedIds=new Set();
 
@@ -2240,9 +2237,8 @@ function clearAnimeForm() {
 
   document.getElementById("saveAnimeBtn").textContent = "Add Anime";
   document.getElementById("cancelAnimeEditBtn").classList.add("hidden");
-}
-
-document.getElementById("saveAnimeBtn").addEventListener("click", async () => {
+ }
+ document.getElementById("saveAnimeBtn").addEventListener("click", async () => {
   const btn = document.getElementById("saveAnimeBtn");
   const msg = document.getElementById("animeMessage");
 
