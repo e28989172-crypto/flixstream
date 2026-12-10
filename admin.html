@@ -1062,17 +1062,17 @@ $("movieSearch").addEventListener("input",()=>{
 
  /* GLOBAL THEME MANAGER */
 
-const allowedThemes=["auto","default","summer","winter","diwali","christmas","holi"];
+const allowedThemes=["default","netflix","snow","summer","rain"];
+
 function showCurrentTheme(theme){
  const names={
-  auto:"Automatic - Season",
   default:"Default - Dark Navy + Blue",
-  summer:"Summer",
-  winter:"Winter",
-  diwali:"Diwali",
-  christmas:"Christmas",
-  holi:"Holi"
+  netflix:"Netflix - Cinematic Dark",
+  snow:"Snow - Falling Snow",
+  summer:"Summer - Fire & Embers",
+  rain:"Rain - Falling Rain"
  };
+
  $("currentTheme").textContent="Current theme: "+(names[theme]||names.default);
 }
 
@@ -1081,6 +1081,7 @@ async function loadThemeSettings(){
   const snap=await getDoc(doc(db,"siteSettings","theme"));
   const theme=snap.exists()?snap.data().theme:"default";
   const safe=allowedThemes.includes(theme)?theme:"default";
+
   $("themeSelect").value=safe;
   showCurrentTheme(safe);
  }catch(error){
@@ -1093,7 +1094,7 @@ async function saveTheme(theme){
 
  await setDoc(doc(db,"siteSettings","theme"),{
   theme,
-  mode:theme==="auto"?"auto":"manual",
+  mode:"manual",
   updatedAt:serverTimestamp()
  });
 
@@ -1104,7 +1105,7 @@ async function saveTheme(theme){
 $("saveThemeBtn").addEventListener("click",async()=>{
  try{
   await saveTheme($("themeSelect").value);
-  message("themeMessage","Theme setting saved. Homepage connection is still required.");
+  message("themeMessage","Theme setting saved successfully.");
  }catch(error){
   message("themeMessage","Theme save failed: "+error.message,"error");
  }
@@ -1112,6 +1113,7 @@ $("saveThemeBtn").addEventListener("click",async()=>{
 
 $("resetThemeBtn").addEventListener("click",async()=>{
  if(!confirm("Website theme ko Default par reset karna hai?"))return;
+
  try{
   await saveTheme("default");
   message("themeMessage","Default theme restored successfully.");
