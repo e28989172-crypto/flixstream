@@ -1661,51 +1661,68 @@ function renderMovies(){
 ===================================== */
 
 function renderSearchResults(){
-  const section = $("searchResultsSection");
-  const holder = $("searchResults");
-
-  if(!section || !holder) return;
-
-  if(!currentSearch){
-    section.style.display = "none";
-    return;
-  }
-
-  const query = currentSearch.toLowerCase();
-
-  const results = allMovies.filter(movie=>
-    [
-      movie.title,
-      movie.year,
-      movie.genre,
-      movie.language
-    ].join(" ").toLowerCase().includes(query)
-  );
-
-  section.style.display = "";
-
-  if(!results.length){
-    holder.innerHTML =
-      `<div class="empty-message">No movies found.</div>`;
-    return;
-  }
-
-  renderList("searchResults",results);
-}
+  
+const searchPanel = $("liveSearchPanel");
+const searchInput = $("liveSearchInput");
+const searchResults = $("liveSearchResults");
 
 $("focusSearch").addEventListener("click",()=>{
-  const query = prompt("Enter movie name to search:");
+  searchPanel.classList.toggle("show");
 
-  if(query === null) return;
+  if(searchPanel.classList.contains("show")){
+    searchInput.focus();
+  }else{
+    searchInput.value = "";
+    searchResults.innerHTML = "";
+    searchResults.classList.remove("show");
+  }
+});
 
-  currentSearch = clean(query);
-  renderSearchResults();
+searchInput.addEventListener("input",()=>{
+  const query = clean(searchInput.value).toLowerCase();
 
-  if(currentSearch){
-    $("searchResultsSection").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
+  if(!query){
+    searchResults.innerHTML = "";
+    searchResults.classList.remove("show");
+    return;
+  }
+
+  const matches = allMovies.filter(movie=>
+    movie.title.toLowerCase().includes(query)
+  ).slice(0,10);
+
+  searchResults.classList.add("show");
+
+  if(!matches.length){
+    searchResults.innerHTML =
+      `<div class="live-search-empty">No movies found.</div>`;
+    return;
+  }
+
+  searchResults.innerHTML = matches.map(movie=>{
+    const poster = movie.poster
+      ? `<img src="${escapeHTML(movie.poster)}" alt="">`
+      : `<div class="live-search-poster-placeholder"></div>`;
+
+    return `
+      <a class="live-search-item"
+         href="movie.html?movie=${encodeURIComponent(movie.id)}">
+        ${poster}
+        <div>
+          ${escapeHTML(movie.title)}
+          <small>${escapeHTML(movie.year || "Movie")}</small>
+        </div>
+      </a>
+    `;
+  }).join("");
+});
+
+document.addEventListener("click",event=>{
+  if(
+    !searchPanel.contains(event.target) &&
+    !$("focusSearch").contains(event.target)
+  ){
+    searchPanel.classList.remove("show");
   }
 });
 
