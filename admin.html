@@ -946,6 +946,15 @@ $("movieForm").addEventListener("submit",async e=>{
   watch,watchUrl:watch,watchLink:watch,
   multiDownload:validUrl($("multiDownload").value.trim()),
   downloadPassword:$("downloadPassword").value.trim(),
+  isTrending:$("isTrending").checked,
+
+top10Rank:$("top10Rank").value
+ ? Number($("top10Rank").value)
+ : null,
+
+isPopular:$("isPopular").checked,
+
+isFeatured:$("isFeatured").checked,
   updatedAt:serverTimestamp()
  };
  const btn=$("saveBtn");
