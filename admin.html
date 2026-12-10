@@ -129,10 +129,46 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
 
 <label>Download Password</label>
 <input id="downloadPassword" type="text" placeholder="Enter movie download password" autocomplete="off">
-   <button id="saveBtn" type="submit">Save Movie</button>
-   <button id="clearBtn" type="button" class="secondary">Clear Form</button>
-  </form>
- </section>
+
+<h3>Homepage Movie Placement</h3>
+<p class="note">
+  Choose where this movie should appear on the homepage.
+</p>
+
+<div class="checkrow">
+  <input id="isTrending" type="checkbox">
+  <label for="isTrending">Show in Trending</label>
+</div>
+
+<label>Top 10 Rank (1–10)</label>
+<select id="top10Rank">
+  <option value="">Not in Top 10</option>
+  <option value="1">Rank 1</option>
+  <option value="2">Rank 2</option>
+  <option value="3">Rank 3</option>
+  <option value="4">Rank 4</option>
+  <option value="5">Rank 5</option>
+  <option value="6">Rank 6</option>
+  <option value="7">Rank 7</option>
+  <option value="8">Rank 8</option>
+  <option value="9">Rank 9</option>
+  <option value="10">Rank 10</option>
+</select>
+
+<div class="checkrow">
+  <input id="isPopular" type="checkbox">
+  <label for="isPopular">Show in Popular</label>
+</div>
+
+<div class="checkrow">
+  <input id="isFeatured" type="checkbox">
+  <label for="isFeatured">Show in Hero Slider</label>
+</div>
+
+<button id="saveBtn" type="submit">Save Movie</button>
+<button id="clearBtn" type="button" class="secondary">Clear Form</button>
+</form>
+</section>
 
  <section class="panel">
   <h2>All Movies</h2>
