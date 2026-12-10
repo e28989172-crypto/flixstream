@@ -1735,6 +1735,41 @@ function applyTheme(theme){
   });
 
 })();
+  /* =====================================
+   LOAD GLOBAL THEME FROM FIRESTORE
+===================================== */
+
+onSnapshot(
+  doc(db,"siteSettings","theme"),
+  snapshot=>{
+
+    if(!snapshot.exists()){
+      applyTheme("default");
+      return;
+    }
+
+    const data = snapshot.data() || {};
+    const theme = clean(data.theme).toLowerCase();
+
+    const allowedThemes = [
+      "default",
+      "netflix",
+      "snow",
+      "summer",
+      "rain"
+    ];
+
+    applyTheme(
+      allowedThemes.includes(theme)
+        ? theme
+        : "default"
+    );
+
+  },
+  error=>{
+    console.warn("Theme loading error:",error);
+  }
+);
 
 /* =====================================
    MOVIE DATA
