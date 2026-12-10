@@ -300,6 +300,71 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
  
 <section class="panel">
   <h2>Anime Settings</h2>
+ 
+<section class="panel">
+  <h2>K-Drama Manager</h2>
+  <p class="note">Add, edit, publish aur manage all K-Dramas.</p>
+
+  <label>K-Drama Title</label>
+  <input id="kdramaTitle" type="text" placeholder="Enter K-Drama title">
+
+  <label>Poster Image URL</label>
+  <input id="kdramaPoster" type="url" placeholder="https://...">
+
+  <label>Backdrop Image URL</label>
+  <input id="kdramaBackdrop" type="url" placeholder="https://...">
+
+  <label>Release Year</label>
+  <input id="kdramaYear" type="number" placeholder="2026">
+
+  <label>Genre</label>
+  <input id="kdramaGenre" type="text" placeholder="Romance, Thriller, Action">
+
+  <label>Rating</label>
+  <input id="kdramaRating" type="text" placeholder="9.0">
+
+  <label>Language</label>
+  <input id="kdramaLanguage" type="text" placeholder="Korean, Hindi Dubbed">
+
+  <label>Story / Description</label>
+  <textarea id="kdramaStory" placeholder="Write K-Drama story..."></textarea>
+
+  <label>Seasons</label>
+  <input id="kdramaSeasons" type="number" min="1" placeholder="1">
+
+  <label>Total Episodes</label>
+  <input id="kdramaEpisodes" type="number" min="1" placeholder="16">
+
+  <label>Status</label>
+  <select id="kdramaStatus">
+    <option value="Ongoing">Ongoing</option>
+    <option value="Completed">Completed</option>
+    <option value="Upcoming">Upcoming</option>
+  </select>
+
+  <label>Cast</label>
+  <textarea id="kdramaCast" placeholder="Actor 1, Actor 2, Actor 3"></textarea>
+
+  <h3>Homepage Placement</h3>
+
+  <label><input type="checkbox" id="kdramaFeatured"> Hero Featured</label>
+  <label><input type="checkbox" id="kdramaTrending"> Trending</label>
+  <label><input type="checkbox" id="kdramaPopular"> Popular</label>
+  <label><input type="checkbox" id="kdramaCompleted"> Completed</label>
+  <label><input type="checkbox" id="kdramaPublished" checked> Publish K-Drama</label>
+
+  <button id="saveKdramaBtn" type="button">Add K-Drama</button>
+
+  <button id="cancelKdramaEditBtn" type="button" class="secondary hidden">
+    Cancel Edit
+  </button>
+
+  <div id="kdramaMessage" aria-live="polite"></div>
+
+  <h3>All K-Dramas</h3>
+  <div id="kdramaList">Loading K-Dramas...</div>
+</section>
+ 
   <p class="note">Manage your Movies and Anime Telegram channels.</p>
 
   <label>Movies Channel URL</label>
