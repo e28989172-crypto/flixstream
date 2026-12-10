@@ -1510,7 +1510,6 @@ function normalizeMovie(id,data){
   };
 }
 
-
 /* =====================================
    THEME SYSTEM
 ===================================== */
@@ -1518,17 +1517,36 @@ function normalizeMovie(id,data){
 let currentTheme = "default";
 
 function applyTheme(theme){
-  currentTheme = theme === "netflix" ? "netflix" : "default";
 
-  document.body.classList.toggle(
+  const allowedThemes = [
+    "default",
+    "netflix",
+    "snow",
+    "summer",
+    "rain"
+  ];
+
+  currentTheme = allowedThemes.includes(theme)
+    ? theme
+    : "default";
+
+  document.body.classList.remove(
     "netflix-theme",
-    currentTheme === "netflix"
+    "snow-theme",
+    "summer-theme",
+    "rain-theme"
   );
+
+  if(currentTheme !== "default"){
+    document.body.classList.add(currentTheme + "-theme");
+  }
 
   const button = $("themeToggle");
 
   if(button){
-    button.textContent = currentTheme === "netflix" ? "🔵" : "◐";
+    button.textContent =
+      currentTheme === "netflix" ? "🔵" : "◐";
+
     button.setAttribute(
       "aria-label",
       currentTheme === "netflix"
@@ -1537,29 +1555,6 @@ function applyTheme(theme){
     );
   }
 }
-
-onSnapshot(
-  doc(db,"siteSettings","theme"),
-  snapshot=>{
-    if(!snapshot.exists()) return;
-
-    const data = snapshot.data() || {};
-    const theme = clean(data.theme).toLowerCase();
-
-    const allowedThemes = [
-      "default",
-      "netflix",
-      "snow",
-      "summer",
-      "rain"
-    ];
-
-    applyTheme(
-      allowedThemes.includes(theme) ? theme : "default"
-    );
-  },
-  error=>console.warn("Theme loading error:",error)
-);
 
 /* =====================================
    MOVIE DATA
