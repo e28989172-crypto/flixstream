@@ -1917,13 +1917,23 @@ function showHero(index){
 
   const poster = safeUrl(movie.poster);
 
-  if(poster){
-    $("heroPoster").src = poster;
-    $("heroPoster").style.display = "block";
-  }else{
-    $("heroPoster").removeAttribute("src");
-    $("heroPoster").style.display = "none";
-  }
+  const heroImage = $("heroPoster");
+
+heroImage.style.display = "none";
+
+if(poster){
+  heroImage.onload = ()=>{
+    heroImage.style.display = "block";
+  };
+
+  heroImage.onerror = ()=>{
+    heroImage.style.display = "none";
+  };
+
+  heroImage.src = poster;
+}else{
+  heroImage.removeAttribute("src");
+}
 
   $("heroDetails").href =
     "movie.html?movie=" + encodeURIComponent(movie.id);
