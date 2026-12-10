@@ -1101,12 +1101,21 @@ body.netflix-theme .bottom-nav a.active{
 <header>
   <div class="header-inner">
     <a href="index.html" class="logo">NUVI<span>FLICKHUB</span></a>
+    
+<div class="header-actions" id="headerActions">
+  <button class="header-icon" id="focusSearch" type="button" aria-label="Search">⌕</button>
+  <button class="header-icon" id="notificationIcon" type="button" aria-label="Notifications">♧</button>
+</div>
 
-    <div class="header-actions" id="headerActions">
-      <button class="header-icon" id="focusSearch" type="button" aria-label="Search">⌕</button>
-      <button class="header-icon" id="notificationIcon" type="button" aria-label="Notifications">♧</button>
-    </div>
-  </div>
+<div class="live-search-panel" id="liveSearchPanel">
+  <input
+    type="search"
+    id="liveSearchInput"
+    placeholder="Search movies..."
+    autocomplete="off"
+  >
+  <div id="liveSearchResults" class="live-search-results"></div>
+</div>
 </header>
 
 <!-- HERO -->
