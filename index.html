@@ -1753,7 +1753,6 @@ document.querySelectorAll("[data-category]").forEach(button=>{
    HOMEPAGE SECTIONS
 ===================================== */
 
-
 function renderHomepageSections(){
   const sorted = [...allMovies].sort(
     (a,b)=>movieDate(b)-movieDate(a)
@@ -1792,11 +1791,10 @@ function renderHomepageSections(){
   renderList("top10Movies",top10,true);
 
   renderMovies();
-  renderSearchResults();
 
   updateHeroSlider();
 }
-
+  
 /* =====================================
    CONTINUE WATCHING
 ===================================== */
