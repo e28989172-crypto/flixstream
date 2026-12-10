@@ -29,20 +29,127 @@
 
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 
+/* =====================================
+   GLOBAL THEME SYSTEM
+===================================== */
+
 body{
   background:var(--bg);
   color:var(--text);
   font-family:Inter,Arial,sans-serif;
   min-height:100vh;
   overflow-x:hidden;
+  position:relative;
 }
 
+/* NETFLIX THEME */
+
 body.netflix-theme{
+  --bg:#080808;
+  --text:#ffffff;
   --accent:#e50914;
   --bright:#ff3340;
   --header:#111111;
   --surface:#181818;
   --surface2:#222222;
+}
+
+/* SNOW THEME */
+
+body.snow-theme{
+  --bg:#091827;
+  --text:#edf8ff;
+  --accent:#38bdf8;
+  --bright:#7dd3fc;
+  --header:#10283d;
+  --surface:#142f46;
+  --surface2:#1b3c55;
+}
+
+/* SUMMER THEME */
+
+body.summer-theme{
+  --bg:#1b1009;
+  --text:#fff2df;
+  --accent:#f97316;
+  --bright:#fb923c;
+  --header:#29170d;
+  --surface:#352014;
+  --surface2:#472817;
+}
+
+/* RAIN THEME */
+
+body.rain-theme{
+  --bg:#09131c;
+  --text:#e4f1fa;
+  --accent:#38bdf8;
+  --bright:#7dd3fc;
+  --header:#101f2c;
+  --surface:#142735;
+  --surface2:#1b3444;
+}
+
+/* ANIMATION OVERLAY */
+
+#themeEffects{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:999;
+  display:none;
+}
+
+body.snow-theme #themeEffects,
+body.summer-theme #themeEffects,
+body.rain-theme #themeEffects{
+  display:block;
+}
+
+.theme-particle{
+  position:absolute;
+  top:-30px;
+  left:var(--left);
+  pointer-events:none;
+  animation:themeFall var(--duration) linear infinite;
+  animation-delay:var(--delay);
+}
+
+body.snow-theme .theme-particle{
+  color:#ffffff;
+  font-size:var(--size);
+  opacity:.65;
+  text-shadow:0 0 8px #bdeaff;
+}
+
+body.summer-theme .theme-particle{
+  color:#ff9b35;
+  font-size:var(--size);
+  opacity:.65;
+  text-shadow:0 0 10px #ff4d00;
+}
+
+body.rain-theme .theme-particle{
+  width:1px;
+  height:18px;
+  background:rgba(125,211,252,.55);
+  box-shadow:0 0 5px rgba(125,211,252,.3);
+}
+
+@keyframes themeFall{
+  0%{
+    transform:translate3d(0,-5vh,0);
+  }
+  100%{
+    transform:translate3d(35px,110vh,0);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  #themeEffects{
+    display:none !important;
+  }
 }
 
 a{color:inherit;text-decoration:none}
