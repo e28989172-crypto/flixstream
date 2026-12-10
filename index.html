@@ -1567,18 +1567,22 @@ let heroMovies = [];
 let heroIndex = 0;
 let heroTimer = null;
 
-
 /* =====================================
    MOVIE CARD
 ===================================== */
 
-function movieCard(movie,rank=null){
+function movieCard(movie,rank=null,eager=false){
   const title = escapeHTML(movie.title || "Untitled Movie");
   const year = escapeHTML(movie.year || "N/A");
   const rating = escapeHTML(movieRating(movie));
 
   const poster = movie.poster
-    ? `<img src="${escapeHTML(movie.poster)}" alt="${title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
+    ? `<img src="${escapeHTML(movie.poster)}"
+        alt="${title}"
+        loading="${eager ? "eager" : "lazy"}"
+        fetchpriority="${eager ? "high" : "auto"}"
+        decoding="async"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
     : "";
 
   return `
@@ -1618,7 +1622,7 @@ function movieCard(movie,rank=null){
    RENDER MOVIE LIST
 ===================================== */
 
-function renderList(elementId,movies,ranked=false){
+function renderList(elementId,movies,ranked=false,prioritize=false){
   const holder = $(elementId);
   if(!holder) return;
 
@@ -1629,10 +1633,13 @@ function renderList(elementId,movies,ranked=false){
   }
 
   holder.innerHTML = movies.map((movie,index)=>
-    movieCard(movie,ranked ? index+1 : null)
+    movieCard(
+      movie,
+      ranked ? index+1 : null,
+      prioritize && index < 2
+    )
   ).join("");
 }
-
 
 /* =====================================
    CATEGORY FILTER
