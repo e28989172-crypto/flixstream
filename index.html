@@ -1860,14 +1860,14 @@ function startHeroAutoSlider(){
 }
 
 function updateHeroSlider(){
-  const featured = [...allMovies]
+  const featured = allMovies
+    .filter(movie=>movie.isFeatured === true)
     .sort((a,b)=>movieDate(b)-movieDate(a))
     .slice(0,5);
 
   renderHero(featured);
   startHeroAutoSlider();
 }
-
 
 /* =====================================
    LOAD MOVIES FROM FIRESTORE
