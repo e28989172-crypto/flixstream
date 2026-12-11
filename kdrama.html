@@ -724,7 +724,11 @@ if (debugBox) {
   debugBox.textContent =
     "K-Drama diagnostic: Firebase connected. Published dramas found: " + allDramas.length;
 }
-
+if (debugBox) {
+  debugBox.textContent =
+    "Rendering test: " + allDramas.length +
+    " drama | allList found: " + !!document.getElementById("allList");
+}    
 renderSections();
 
   }catch(error){
