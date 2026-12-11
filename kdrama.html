@@ -720,11 +720,18 @@ async function loadDramas(){
         ...item.data()
       }))
       .filter(drama=>drama.isPublished !== false);
+if (debugBox) {
+  debugBox.textContent =
+    "K-Drama diagnostic: Firebase connected. Published dramas found: " + allDramas.length;
+}
 
-    renderSections();
+renderSections();
 
   }catch(error){
     console.error("K-Drama loading error:",error);
+    if (debugBox) {
+  debugBox.textContent = "Firestore Error: " + error.code + " — " + error.message;
+    }
 
     $("resultCount").textContent = "LOAD ERROR";
     $("noResults").style.display = "block";
