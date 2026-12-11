@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1d">
+<title>K-Drama Details | NUVIFLICKHUB</title>
+
+<style>
+:root{
+ --bg:#100d1d;
+ --text:#f8f5ff;
+ --muted:#b9aecb;
+ --accent:#a855f7;
+ --bright:#d8b4fe;
+ --header:#171126;
+ --surface:#1c1630;
+ --surface2:#281d40;
+ --border:rgba(216,180,254,.15);
+}
+
+body.netflix-theme{
+ --bg:#080808;--text:#fff;--muted:#aaa;--accent:#e50914;
+ --bright:#ff3340;--header:#111;--surface:#181818;
+ --surface2:#222;--border:rgba(255,255,255,.12);
+}
+body.snow-theme{
+ --bg:#091827;--text:#edf8ff;--muted:#a9c8dc;--accent:#38bdf8;
+ --bright:#7dd3fc;--header:#10283d;--surface:#142f46;
+ --surface2:#1b3c55;--border:rgba(125,211,252,.18);
+}
+body.summer-theme{
+ --bg:#1b1009;--text:#fff2df;--muted:#d7b99a;--accent:#f97316;
+ --bright:#fb923c;--header:#29170d;--surface:#352014;
+ --surface2:#472817;--border:rgba(251,146,60,.18);
+}
+body.rain-theme{
+ --bg:#09131c;--text:#e4f1fa;--muted:#a9c5d8;--accent:#38bdf8;
+ --bright:#7dd3fc;--header:#101f2c;--surface:#142735;
+ --surface2:#1b3444;--border:rgba(125,211,252,.18);
+}
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ transition:background .3s,color .3s;
+ min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+header{
+ height:62px;background:var(--header);
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 17px;position:relative;z-index:5;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:.3px}
+.logo span{color:var(--bright)}
+.back{
+ background:var(--surface2);border:1px solid var(--border);
+ color:var(--text);padding:9px 13px;border-radius:9px;
+ font-weight:700;font-size:13px;
+}
+
+.hero{
+ height:310px;position:relative;
+ background:var(--surface);
+ overflow:hidden;
+}
+.hero img{
+ width:100%;height:100%;object-fit:cover;
+ opacity:.55;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,var(--bg) 0%,transparent 100%);
+}
+.hero-label{
+ position:absolute;bottom:24px;left:20px;z-index:2;
+ color:white;font-size:12px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase;
+}
+
+.container{
+ max-width:950px;margin:-65px auto 0;
+ padding:0 17px 45px;position:relative;z-index:2;
+}
+.main-info{
+ display:flex;gap:19px;align-items:flex-end;
+}
+.poster{
+ width:125px;height:180px;flex-shrink:0;
+ object-fit:cover;border-radius:12px;
+ background:var(--surface2);
+ border:2px solid var(--border);
+ box-shadow:0 12px 35px #0008;
+}
+.heading{padding-bottom:7px;min-width:0}
+.heading h1{
+ font-size:clamp(23px,5vw,34px);
+ margin:0 0 10px;line-height:1.15;
+ overflow-wrap:anywhere;
+}
+.meta{
+ display:flex;gap:8px;flex-wrap:wrap;
+ color:var(--muted);font-size:12px;
+}
+.meta span{
+ background:var(--surface2);border:1px solid var(--border);
+ border-radius:6px;padding:6px 8px;
+}
+.rating{color:#fbbf24!important;font-weight:800}
+
+.content{margin-top:27px}
+.section{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:14px;padding:18px;margin-bottom:15px;
+}
+.section h2{
+ font-size:17px;margin:0 0 14px;
+ display:flex;align-items:center;gap:8px;
+}
+.section h2:before{
+ content:"";width:4px;height:18px;
+ background:var(--accent);border-radius:5px;
+}
+.story{
+ color:var(--muted);font-size:14px;
+ line-height:1.8;white-space:pre-line;
+}
+.details-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.detail{
+ background:var(--surface2);padding:12px;
+ border-radius:9px;border:1px solid var(--border);
+ min-width:0;
+}
+.detail small{
+ display:block;color:var(--muted);
+ font-size:11px;margin-bottom:6px;
+}
+.detail strong{
+ font-size:13px;overflow-wrap:anywhere;
+}
+.cast{
+ color:var(--muted);font-size:14px;line-height:1.8;
+ white-space:pre-line;
+}
+.status{
+ display:inline-block;background:var(--accent);
+ color:white;padding:6px 10px;
+ border-radius:7px;font-size:12px;font-weight:800;
+}
+.loading,.error{
+ max-width:500px;margin:90px auto;
+ padding:25px;text-align:center;color:var(--muted);
+}
+.error h2{color:var(--text)}
+.retry{
+ border:0;background:var(--accent);color:white;
+ padding:11px 18px;border-radius:8px;font-weight:700;
+}
+
+footer{
+ text-align:center;padding:22px 12px;
+ color:var(--muted);font-size:12px;
+ border-top:1px solid var(--border);
+}
+
+/* THEME EFFECTS */
+#themeEffects{
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:10;display:none;
+}
+body.snow-theme #themeEffects,
+body.summer-theme #themeEffects,
+body.rain-theme #themeEffects{display:block}
+.theme-particle{
+ position:absolute;top:-30px;left:var(--left);
+ animation:themeFall var(--duration) linear infinite;
+ animation-delay:var(--delay);
+}
+body.snow-theme .theme-particle{
+ color:white;font-size:var(--size);opacity:.6;
+}
+body.summer-theme .theme-particle{
+ color:#ff9b35;font-size:var(--size);opacity:.6;
+}
+body.rain-theme .theme-particle{
+ width:1px;height:18px;background:rgba(125,211,252,.55);
+}
+@keyframes themeFall{
+ from{transform:translate3d(0,-5vh,0)}
+ to{transform:translate3d(35px,110vh,0)}
+}
+
+@media(min-width:700px){
+ .hero{height:390px}
+ .container{padding-left:25px;padding-right:25px}
+ .poster{width:155px;height:220px}
+ .details-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .poster{width:105px;height:155px}
+ .main-info{gap:13px}
+ .heading h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div id="themeEffects"></div>
+
+<header>
+ <a class="logo" href="index.html">NUVI<span>FLICKHUB</span></a>
+ <a class="back" href="kdrama.html">← K-Dramas</a>
+</header>
+
+<div id="loading" class="loading">Loading K-Drama details...</div>
+
+<div id="page" style="display:none">
+ <section class="hero">
+  <img id="backdrop" alt="">
+  <div class="hero-label">NUVIFLICKHUB K-DRAMA</div>
+ </section>
+
+ <main class="container">
+  <div class="main-info">
+   <img id="poster" class="poster" alt="K-Drama Poster">
+   <div class="heading">
+    <h1 id="title"></h1>
+    <div class="meta">
+     <span id="year"></span>
+     <span id="rating" class="rating"></span>
+     <span id="language"></span>
+    </div>
+   </div>
+  </div>
+
+  <div class="content">
+   <section class="section">
+    <h2>About This Drama</h2>
+    <div id="story" class="story"></div>
+   </section>
+
+   <section class="section">
+    <h2>Drama Information</h2>
+    <div class="details-grid">
+     <div class="detail">
+      <small>Genre</small>
+      <strong id="genre">—</strong>
+     </div>
+     <div class="detail">
+      <small>Release Year</small>
+      <strong id="infoYear">—</strong>
+     </div>
+     <div class="detail">
+      <small>Language</small>
+      <strong id="infoLanguage">—</strong>
+     </div>
+     <div class="detail">
+      <small>Seasons</small>
+      <strong id="seasons">—</strong>
+     </div>
+     <div class="detail">
+      <small>Episodes</small>
+      <strong id="episodes">—</strong>
+     </div>
+     <div class="detail">
+      <small>Status</small>
+      <strong id="status">—</strong>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="castSection">
+    <h2>Cast</h2>
+    <div id="cast" class="cast"></div>
+   </section>
+  </div>
+ </main>
+</div>
+
+<div id="error" class="error" style="display:none">
+ <h2>K-Drama Not Found</h2>
+ <p id="errorMessage">Drama details could not be loaded.</p>
+ <a class="back" href="kdrama.html">Back to K-Dramas</a>
+</div>
+
+<footer>
+ Discover K-Dramas with NUVIFLICKHUB.
+ <br><br>
+ <a href="index.html">Home</a> ·
+ <a href="about.html">About Us</a> ·
+ <a href="contact.html">Contact</a>
+</footer>
+
+<script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getFirestore,doc,getDoc,onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
+ authDomain:"flixstream-b6d48.firebaseapp.com",
+ projectId:"flixstream-b6d48",
+ storageBucket:"flixstream-b6d48.firebasestorage.app",
+ messagingSenderId:"161127372124",
+ appId:"1:161127372124:web:5c91328cf68bd2b8021d99"
+};
+
+const app=initializeApp(firebaseConfig,"kdrama-view-page");
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
+function safeImageUrl(value){
+ if(typeof value!=="string")return "";
+ try{
+  const url=new URL(value);
+  if(url.protocol!=="https:")return "";
+  return url.href;
+ }catch{return "";}
+}
+
+function setText(id,value,fallback="—"){
+ $(id).textContent=
+  value===undefined||value===null||value===""
+   ?fallback:String(value);
+}
+
+function renderDrama(data){
+ const poster=safeImageUrl(data.poster);
+ const backdrop=safeImageUrl(data.backdrop)||poster;
+
+ $("poster").src=poster||"";
+ $("backdrop").src=backdrop||"";
+
+ $("poster").style.display=poster?"block":"none";
+ $("backdrop").style.display=backdrop?"block":"none";
+
+ setText("title",data.title,"Untitled K-Drama");
+ setText("year",data.year);
+ setText("rating",data.rating ? "★ "+data.rating : "Rating N/A");
+ setText("language",data.language);
+ setText("story",data.story,"Story information coming soon.");
+ setText("genre",data.genre);
+ setText("infoYear",data.year);
+ setText("infoLanguage",data.language);
+ setText("seasons",data.seasons);
+ setText("episodes",data.episodes);
+ setText("status",data.status);
+
+ const cast=data.cast;
+ $("castSection").style.display=
+  cast && String(cast).trim() ? "block":"none";
+ setText("cast",cast,"");
+
+ document.title=
+  (data.title||"K-Drama Details")+" | NUVIFLICKHUB";
+
+ $("loading").style.display="none";
+ $("error").style.display="none";
+ $("page").style.display="block";
+}
+
+function showError(message){
+ $("loading").style.display="none";
+ $("page").style.display="none";
+ $("error").style.display="block";
+ $("errorMessage").textContent=message;
+}
+
+/* LOAD DRAMA USING FIRESTORE DOCUMENT ID */
+const params=new URLSearchParams(location.search);
+const dramaId=params.get("drama");
+
+if(!dramaId){
+ showError("Drama ID is missing from the page URL.");
+}else{
+ try{
+  const dramaRef=doc(db,"kdramas",dramaId);
+  const snap=await getDoc(dramaRef);
+
+  if(!snap.exists()){
+   showError("This K-Drama record does not exist.");
+  }else{
+   const data=snap.data();
+
+   if(data.isPublished===false){
+    showError("This K-Drama is currently unavailable.");
+   }else{
+    renderDrama(data);
+   }
+  }
+ }catch(error){
+  console.error("K-Drama load error:",error);
+  showError("Unable to load drama. Please check your connection and try again.");
+ }
+}
+
+/* GLOBAL THEME MANAGER - LIVE FIRESTORE SYNC */
+const allowedThemes=["default","netflix","snow","summer","rain"];
+
+function applyTheme(theme){
+ const safe=allowedThemes.includes(theme)?theme:"default";
+
+ document.body.classList.remove(
+  "netflix-theme","snow-theme","summer-theme","rain-theme"
+ );
+
+ if(safe!=="default"){
+  document.body.classList.add(safe+"-theme");
+ }
+
+ document.querySelector('meta[name="theme-color"]')
+  .setAttribute("content",
+   safe==="netflix"?"#080808":
+   safe==="snow"?"#091827":
+   safe==="summer"?"#1b1009":
+   safe==="rain"?"#09131c":"#100d1d"
+  );
+
+ createThemeEffects(safe);
+}
+
+function createThemeEffects(theme){
+ const container=$("themeEffects");
+ container.replaceChildren();
+
+ if(!["snow","summer","rain"].includes(theme))return;
+
+ const count=theme==="rain"?65:35;
+
+ for(let i=0;i<count;i++){
+  const particle=document.createElement("span");
+  particle.className="theme-particle";
+
+  particle.style.setProperty("--left",Math.random()*100+"%");
+  particle.style.setProperty("--duration",(5+Math.random()*9)+"s");
+  particle.style.setProperty("--delay",(-Math.random()*12)+"s");
+  particle.style.setProperty("--size",(8+Math.random()*12)+"px");
+
+  particle.textContent=
+   theme==="snow"?"❄":
+   theme==="summer"?"✦":"";
+
+  container.appendChild(particle);
+ }
+}
+
+onSnapshot(doc(db,"siteSettings","theme"),snap=>{
+ const theme=snap.exists()?snap.data().theme:"default";
+ applyTheme(theme);
+},error=>{
+ console.error("Theme sync error:",error);
+ applyTheme("default");
+});
+
+</script>
+</body>
+</html>
