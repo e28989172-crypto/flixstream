@@ -451,138 +451,79 @@ function showMovie(movie){
 const downloadLinks = document.getElementById("downloadLinks");
 downloadLinks.replaceChildren();
 
-const multiUrl = safeUrl(movie.multiDownload);
-const moviePassword = movie.downloadPassword || "";
+const moviePassword = String(movie.downloadPassword || "").trim();
 
-if (multiUrl) {
+if (moviePassword) {
 
   const card = document.createElement("div");
   card.className = "multi-download-card";
 
   const heading = document.createElement("div");
   heading.className = "multi-download-title";
-  heading.textContent = "MULTI DOWNLOAD";
+  heading.textContent = "MOVIE PASSWORD";
 
-  const info = document.createElement("div");
-  info.className = "multi-download-info";
-
-  const subtitle = document.createElement("span");
-  subtitle.className = "multi-download-subtitle";
-  subtitle.textContent = "Unlock your movie download";
-
-  const timer = document.createElement("span");
-  timer.className = "multi-download-timer";
-  timer.textContent = "4-second timer";
-
-  info.append(subtitle, timer);
-
-  // MULTI DOWNLOAD BUTTON
-  const downloadBtn = document.createElement("button");
-  downloadBtn.className = "multi-download-btn";
-  downloadBtn.type = "button";
-  downloadBtn.textContent = "MULTI DOWNLOAD";
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "multi-download-btn";
+  copyBtn.type = "button";
+  copyBtn.textContent = "COPY PASSWORD";
 
   const note = document.createElement("div");
   note.className = "multi-download-note";
-  note.textContent = "Wait for the countdown. Telegram bot will open automatically.";
+  note.textContent = "Copy the password after the countdown.";
 
-  downloadBtn.addEventListener("click", () => {
+  copyBtn.addEventListener("click", async () => {
 
-    let seconds = 4;
-    downloadBtn.disabled = true;
-    downloadBtn.textContent = "Wait " + seconds + "s...";
+    let seconds = 6;
+    copyBtn.disabled = true;
+    copyBtn.textContent = "WAIT " + seconds + "s";
 
-    const countdown = setInterval(() => {
+    const countdown = setInterval(async () => {
+
       seconds--;
 
       if (seconds > 0) {
-        downloadBtn.textContent = "Wait " + seconds + "s...";
-      } else {
-        clearInterval(countdown);
-        downloadBtn.textContent = "Opening Telegram...";
-
-        const botUrl =
-          "https://t.me/NuviFlickHubBot?start=" +
-          encodeURIComponent(key);
-
-        window.location.href = botUrl;
+        copyBtn.textContent = "WAIT " + seconds + "s";
+        return;
       }
+
+      clearInterval(countdown);
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(moviePassword);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = moviePassword;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          const copied = document.execCommand("copy");
+          textarea.remove();
+
+          if (!copied) throw new Error("Copy failed");
+        }
+
+        copyBtn.textContent = "✓ PASSWORD COPIED";
+        note.textContent = "Your movie password has been copied.";
+
+      } catch (error) {
+        copyBtn.textContent = "COPY FAILED";
+        note.textContent = "Please try again.";
+      }
+
+      setTimeout(() => {
+        copyBtn.textContent = "COPY PASSWORD";
+        copyBtn.disabled = false;
+      }, 1500);
+
     }, 1000);
 
   });
 
-  card.append(heading, info, downloadBtn, note);
-
-  // COPY PASSWORD BUTTON
-  if (moviePassword) {
-
-    const copyBtn = document.createElement("button");
-    copyBtn.className = "multi-download-btn";
-    copyBtn.type = "button";
-    copyBtn.style.background = "#273444";
-    copyBtn.style.marginTop = "5px";
-    copyBtn.textContent = "COPY PASSWORD";
-
-    const copyNote = document.createElement("div");
-    copyNote.className = "multi-download-note";
-    copyNote.textContent = "Click to start the 6-second password copy countdown.";
-
-    copyBtn.addEventListener("click", async () => {
-
-      let seconds = 6;
-      copyBtn.disabled = true;
-      copyBtn.textContent = "Copying in " + seconds + "s...";
-
-      const countdown = setInterval(async () => {
-
-        seconds--;
-
-        if (seconds > 0) {
-          copyBtn.textContent = "Copying in " + seconds + "s...";
-        } else {
-
-          clearInterval(countdown);
-
-          try {
-
-            if (navigator.clipboard && window.isSecureContext) {
-              await navigator.clipboard.writeText(moviePassword);
-            } else {
-              const textarea = document.createElement("textarea");
-              textarea.value = moviePassword;
-              textarea.style.position = "fixed";
-              textarea.style.opacity = "0";
-              document.body.appendChild(textarea);
-              textarea.select();
-
-              const copied = document.execCommand("copy");
-              textarea.remove();
-
-              if (!copied) {
-                throw new Error("Copy failed");
-              }
-            }
-
-            copyBtn.textContent = "✓ PASSWORD COPIED";
-            copyNote.textContent = "Your movie password has been copied.";
-
-          } catch (error) {
-
-            copyBtn.textContent = "COPY FAILED";
-            copyNote.textContent = "Please allow clipboard access and try again.";
-
-            copyBtn.disabled = false;
-          }
-        }
-
-      }, 1000);
-
-    });
-
-    card.append(copyBtn, copyNote);
-  }
-
-  downloadLinks.append(card);
+  card.append(heading, copyBtn, note);
+  downloadLinks.appendChild(card);
 }
 
   const gallery = document.getElementById("gallery");
