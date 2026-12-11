@@ -730,6 +730,15 @@ if (debugBox) {
     " drama | allList found: " + !!document.getElementById("allList");
 }    
 renderSections();
+    const allListTest = document.getElementById("allList");
+
+if (debugBox) {
+  debugBox.textContent =
+    "Render result: HTML length = " +
+    (allListTest?.innerHTML.length || 0) +
+    " | Cards = " +
+    (allListTest?.querySelectorAll(".drama-card").length || 0);
+}
 
   }catch(error){
     console.error("K-Drama loading error:",error);
