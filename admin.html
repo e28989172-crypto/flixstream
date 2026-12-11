@@ -2584,6 +2584,8 @@ async function editKdrama(id){
     $("kdramaEpisodes").value = data.episodes || "";
     $("kdramaStatus").value = data.status || "Ongoing";
     $("kdramaCast").value = data.cast || "";
+   $("kdramaPassword").value = data.downloadPassword || "";
+$("kdramaTelegram").value = data.telegramLink || "";
 
     $("kdramaFeatured").checked = data.isFeatured === true;
     $("kdramaTrending").checked = data.isTrending === true;
