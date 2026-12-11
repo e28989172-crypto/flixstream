@@ -378,6 +378,27 @@ body.rain-theme .theme-particle{width:1px;height:18px;background:rgba(125,211,25
   </div>
 </div>
 
+<script>
+(function(){
+  function showError(message){
+    const box = document.getElementById("kdramaDebug");
+    if(box){
+      box.style.display = "block";
+      box.style.background = "#481b25";
+      box.textContent = "K-Drama Error: " + message;
+    }
+  }
+
+  window.addEventListener("error", function(event){
+    showError(event.message || "JavaScript loading failed");
+  });
+
+  window.addEventListener("unhandledrejection", function(event){
+    showError(event.reason?.message || String(event.reason));
+  });
+})();
+</script>
+  
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
