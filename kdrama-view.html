@@ -448,37 +448,48 @@ $("copyPasswordBtn").addEventListener("click", async () => {
   if (!currentDramaPassword) return;
 
   const button = $("copyPasswordBtn");
-
-  try {
-    await navigator.clipboard.writeText(currentDramaPassword);
-  } catch (error) {
-    const textarea = document.createElement("textarea");
-    textarea.value = currentDramaPassword;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand("copy");
-    textarea.remove();
-  }
-
-  if (copyTimer) clearInterval(copyTimer);
+  if (button.disabled) return;
 
   let remaining = 6;
   button.disabled = true;
-  button.textContent = "COPIED " + remaining;
+  button.textContent = "WAIT " + remaining;
 
-  copyTimer = setInterval(() => {
+  if (copyTimer) clearInterval(copyTimer);
+
+  copyTimer = setInterval(async () => {
     remaining--;
 
     if (remaining > 0) {
-      button.textContent = "COPIED " + remaining;
-    } else {
-      clearInterval(copyTimer);
-      copyTimer = null;
+      button.textContent = "WAIT " + remaining;
+      return;
+    }
+
+    clearInterval(copyTimer);
+    copyTimer = null;
+    button.textContent = "COPYING...";
+
+    try {
+      await navigator.clipboard.writeText(currentDramaPassword);
+      button.textContent = "COPIED!";
+    } catch (error) {
+      const textarea = document.createElement("textarea");
+      textarea.value = currentDramaPassword;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      button.textContent = copied ? "COPIED!" : "COPY FAILED";
+    }
+
+    setTimeout(() => {
       button.textContent = "COPY HERE";
       button.disabled = false;
-    }
+    }, 1200);
+
   }, 1000);
 });
 function showError(message){
