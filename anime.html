@@ -307,7 +307,51 @@ header{
 .ad-banner a{
  display:block;
 }
+#themeEffects{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:15;
+ display:none;
+}
 
+body.snow-theme #themeEffects,
+body.summer-theme #themeEffects,
+body.rain-theme #themeEffects{
+ display:block;
+}
+
+.theme-particle{
+ position:absolute;
+ top:-30px;
+ left:var(--left);
+ animation:themeFall var(--duration) linear infinite;
+ animation-delay:var(--delay);
+}
+
+body.snow-theme .theme-particle{
+ color:white;
+ font-size:var(--size);
+ opacity:.6;
+}
+
+body.summer-theme .theme-particle{
+ color:#ff9b35;
+ font-size:var(--size);
+ opacity:.65;
+}
+
+body.rain-theme .theme-particle{
+ width:1px;
+ height:18px;
+ background:rgba(125,211,252,.55);
+}
+
+@keyframes themeFall{
+ from{transform:translate3d(0,-5vh,0)}
+ to{transform:translate3d(35px,110vh,0)}
+ }
 footer{
  background:var(--header);
  border-top:1px solid var(--border);
