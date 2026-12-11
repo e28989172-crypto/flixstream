@@ -443,7 +443,45 @@ telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
  $("error").style.display="none";
  $("page").style.display="block";
 }
+let copyTimer = null;
 
+$("copyPasswordBtn").addEventListener("click", async () => {
+  if (!currentDramaPassword) return;
+
+  const button = $("copyPasswordBtn");
+
+  try {
+    await navigator.clipboard.writeText(currentDramaPassword);
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = currentDramaPassword;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+
+  if (copyTimer) clearInterval(copyTimer);
+
+  let remaining = 6;
+  button.disabled = true;
+  button.textContent = "COPIED " + remaining;
+
+  copyTimer = setInterval(() => {
+    remaining--;
+
+    if (remaining > 0) {
+      button.textContent = "COPIED " + remaining;
+    } else {
+      clearInterval(copyTimer);
+      copyTimer = null;
+      button.textContent = "COPY HERE";
+      button.disabled = false;
+    }
+  }, 1000);
+});
 function showError(message){
  $("loading").style.display="none";
  $("page").style.display="none";
