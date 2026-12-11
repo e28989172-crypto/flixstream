@@ -743,7 +743,75 @@ async function loadAnimeBanner(){
  }
 
 }
+/* GLOBAL THEME SYNC FROM ADMIN PANEL */
 
+const allowedThemes = ["default", "netflix", "snow", "summer", "rain"];
+
+function applyTheme(theme) {
+  const safe = allowedThemes.includes(theme) ? theme : "default";
+
+  document.body.classList.remove(
+    "netflix-theme",
+    "snow-theme",
+    "summer-theme",
+    "rain-theme"
+  );
+
+  if (safe !== "default") {
+    document.body.classList.add(safe + "-theme");
+  }
+
+  const themeColors = {
+    default: "#080b12",
+    netflix: "#080808",
+    snow: "#091827",
+    summer: "#1b1009",
+    rain: "#09131c"
+  };
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", themeColors[safe]);
+  }
+
+  createThemeEffects(safe);
+}
+
+function createThemeEffects(theme) {
+  const container = $("themeEffects");
+  container.replaceChildren();
+
+  if (!["snow", "summer", "rain"].includes(theme)) return;
+
+  const count = theme === "rain" ? 65 : 35;
+
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement("span");
+    particle.className = "theme-particle";
+    particle.style.setProperty("--left", Math.random() * 100 + "%");
+    particle.style.setProperty("--duration", (5 + Math.random() * 9) + "s");
+    particle.style.setProperty("--delay", (-Math.random() * 12) + "s");
+    particle.style.setProperty("--size", (8 + Math.random() * 12) + "px");
+
+    particle.textContent =
+      theme === "snow" ? "❄" :
+      theme === "summer" ? "✦" : "";
+
+    container.appendChild(particle);
+  }
+}
+
+onSnapshot(
+  doc(db, "siteSettings", "theme"),
+  (snapshot) => {
+    const data = snapshot.exists() ? snapshot.data() : {};
+    applyTheme(data.theme || "default");
+  },
+  (error) => {
+    console.error("Theme loading error:", error);
+    applyTheme("default");
+  }
+);
 /* START */
 
 loadAnime();
