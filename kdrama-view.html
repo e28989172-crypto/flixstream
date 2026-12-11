@@ -384,7 +384,7 @@ function setText(id,value,fallback="—"){
   value===undefined||value===null||value===""
    ?fallback:String(value);
 }
-
+let currentDramaPassword = "";
 function renderDrama(data){
  const poster=safeImageUrl(data.poster);
  const backdrop=safeImageUrl(data.backdrop)||poster;
