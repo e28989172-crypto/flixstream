@@ -376,6 +376,21 @@ function renderDrama(data){
  setText("year",data.year);
  setText("rating",data.rating ? "★ "+data.rating : "Rating N/A");
  setText("language",data.language);
+ const telegramBtn = $("telegramBtn");
+let telegramUrl = "";
+
+try {
+  const url = new URL(data.telegramLink || "");
+  if (
+    url.protocol === "https:" &&
+    ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname)
+  ) {
+    telegramUrl = url.href;
+  }
+} catch {}
+
+telegramBtn.href = telegramUrl || "#";
+telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
  setText("story",data.story,"Story information coming soon.");
  setText("genre",data.genre);
  setText("infoYear",data.year);
