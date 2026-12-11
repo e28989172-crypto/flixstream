@@ -615,7 +615,7 @@ function startHeroSlider(){
   heroTimer = setInterval(()=>showHero(heroIndex+1),5000);
 }
 
-function openDrama(drama){
+function openDramaModal(drama){
   const poster = safeImage(drama.poster);
   $("modalPoster").style.display = poster ? "block" : "none";
   if(poster) $("modalPoster").src = poster;
