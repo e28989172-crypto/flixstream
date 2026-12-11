@@ -386,6 +386,15 @@ function setText(id,value,fallback="—"){
 }
 let currentDramaPassword = "";
 function renderDrama(data){
+ currentDramaPassword = typeof data.downloadPassword === "string"
+  ? data.downloadPassword.trim()
+  : "";
+
+$("passwordCopyWrap").style.display =
+  currentDramaPassword ? "block" : "none";
+
+$("copyPasswordBtn").textContent = "COPY HERE";
+$("copyPasswordBtn").disabled = false;
  const poster=safeImageUrl(data.poster);
  const backdrop=safeImageUrl(data.backdrop)||poster;
 
