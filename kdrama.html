@@ -589,4 +589,195 @@ function openDrama(drama){
   $("modalPoster").style.display = poster ? "block" : "none";
   if(poster) $("modalPoster").src = poster;
 
-  $("modalTitle").textContent
+  
+  $("modalTitle").textContent = drama.title || "K-Drama";
+  $("modalMeta").textContent = [
+    drama.year || "",
+    getGenres(drama),
+    drama.rating ? "★ " + drama.rating : "",
+    drama.language || ""
+  ].filter(Boolean).join(" • ");
+
+  $("modalStory").textContent =
+    drama.story || "No story information available.";
+
+  $("modalExtra").textContent = [
+    drama.seasons ? "Seasons: " + drama.seasons : "",
+    drama.episodes ? "Episodes: " + drama.episodes : "",
+    drama.status ? "Status: " + drama.status : "",
+    drama.cast ? "Cast: " + (
+      Array.isArray(drama.cast) ? drama.cast.join(", ") : drama.cast
+    ) : ""
+  ].filter(Boolean).join(" | ");
+
+  $("dramaModal").classList.add("show");
+}
+
+// Open separate K-Drama detail page
+function openDramaPage(dramaId){
+  if(!dramaId) return;
+  location.href = "kdrama-view.html?drama=" + encodeURIComponent(dramaId);
+}
+
+// Hero button opens detail page
+function openDrama(drama){
+  openDramaPage(drama.id);
+}
+
+// Card click navigation
+document.addEventListener("click",event=>{
+  const card = event.target.closest(".drama-card");
+  if(!card) return;
+
+  const dramaId = card.dataset.dramaId;
+  if(!dramaId) return;
+
+  openDramaPage(decodeURIComponent(dramaId));
+});
+
+// Modal close controls
+$("modalClose").addEventListener("click",()=>{
+  $("dramaModal").classList.remove("show");
+});
+
+$("dramaModal").addEventListener("click",event=>{
+  if(event.target === $("dramaModal")){
+    $("dramaModal").classList.remove("show");
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape"){
+    $("dramaModal").classList.remove("show");
+  }
+});
+
+// Search
+function performSearch(){
+  activeSearch = clean($("searchInput").value).toLowerCase();
+  renderAll();
+}
+
+$("searchBtn").addEventListener("click",performSearch);
+
+$("searchInput").addEventListener("input",performSearch);
+
+// Genre filters
+$("genreFilters").addEventListener("click",event=>{
+  const button = event.target.closest(".filter-btn");
+  if(!button) return;
+
+  activeGenre = button.dataset.genre || "All";
+
+  document.querySelectorAll(".filter-btn").forEach(item=>{
+    item.classList.toggle("active",item === button);
+  });
+
+  renderAll();
+});
+
+// Load K-Dramas from Firestore
+async function loadDramas(){
+  try{
+    $("resultCount").textContent = "LOADING...";
+
+    const snapshot = await getDocs(collection(db,"kdramas"));
+
+    allDramas = snapshot.docs
+      .map(item=>({
+        id:item.id,
+        ...item.data()
+      }))
+      .filter(drama=>drama.isPublished !== false);
+
+    renderSections();
+
+  }catch(error){
+    console.error("K-Drama loading error:",error);
+
+    $("resultCount").textContent = "LOAD ERROR";
+    $("noResults").style.display = "block";
+    $("noResults").textContent =
+      "Unable to load K-Dramas. Please try again later.";
+  }
+}
+
+// Global theme from Admin Panel
+function applyTheme(theme){
+  const allowedThemes = [
+    "default","netflix","snow","summer","rain"
+  ];
+
+  const safeTheme = allowedThemes.includes(theme)
+    ? theme
+    : "default";
+
+  document.body.classList.remove(
+    "netflix-theme",
+    "snow-theme",
+    "summer-theme",
+    "rain-theme"
+  );
+
+  if(safeTheme !== "default"){
+    document.body.classList.add(safeTheme + "-theme");
+  }
+
+  const themeColors = {
+    default:"#100d1d",
+    netflix:"#080808",
+    snow:"#091827",
+    summer:"#1b1009",
+    rain:"#09131c"
+  };
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content",themeColors[safeTheme]);
+
+  createThemeEffects(safeTheme);
+}
+
+// Animated theme effects
+function createThemeEffects(theme){
+  const holder = $("themeEffects");
+  holder.innerHTML = "";
+
+  if(!["snow","summer","rain"].includes(theme)) return;
+
+  const symbols = {
+    snow:"❄",
+    summer:"✦",
+    rain:""
+  };
+
+  for(let i=0;i<35;i++){
+    const particle = document.createElement("span");
+    particle.className = "theme-particle";
+
+    if(theme !== "rain"){
+      particle.textContent = symbols[theme];
+    }
+
+    particle.style.setProperty("--left",Math.random()*100+"%");
+    particle.style.setProperty("--duration",(5+Math.random()*9)+"s");
+    particle.style.setProperty("--delay",(Math.random()*-12)+"s");
+    particle.style.setProperty("--size",(7+Math.random()*10)+"px");
+
+    holder.appendChild(particle);
+  }
+}
+
+// Listen for Admin Panel theme changes
+onSnapshot(doc(db,"siteSettings","theme"),snapshot=>{
+  const data = snapshot.exists() ? snapshot.data() : {};
+  applyTheme(data.theme || "default");
+},error=>{
+  console.error("Theme loading error:",error);
+  applyTheme("default");
+});
+
+// Start page
+loadDramas();
+</script>
+</body>
+</html>
