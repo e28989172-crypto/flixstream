@@ -405,6 +405,12 @@ import {
   getFirestore, collection, getDocs, doc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  const debugBox = document.getElementById("kdramaDebug");
+
+if (debugBox) {
+  debugBox.textContent = "K-Drama diagnostic: Firebase module started...";
+}
+  
 const firebaseConfig = {
   apiKey: "AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
   authDomain: "flixstream-b6d48.firebaseapp.com",
