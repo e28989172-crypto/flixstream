@@ -1397,7 +1397,37 @@ onSnapshot(
     applyTheme("default");
   }
 );
+/* GLOBAL MOVIES TELEGRAM LINK - ADMIN CONTROLLED */
+onSnapshot(
+  doc(db, "siteSettings", "animeSettings"),
+  snapshot => {
+    const telegramBtn = $("telegramBtn");
+    const settings = snapshot.exists() ? snapshot.data() : {};
+    const value = String(settings.moviesChannelUrl || "").trim();
 
+    let telegramUrl = "";
+
+    try {
+      const url = new URL(value);
+
+      if (
+        url.protocol === "https:" &&
+        ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname) &&
+        !url.username &&
+        !url.password
+      ) {
+        telegramUrl = url.href;
+      }
+    } catch {}
+
+    telegramBtn.href = telegramUrl || "#";
+    telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
+  },
+  error => {
+    console.error("Global Telegram link error:", error);
+    $("telegramBtn").style.display = "none";
+  }
+);
 loadMovie();
 </script>
 
