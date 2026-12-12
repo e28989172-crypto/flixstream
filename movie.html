@@ -1028,20 +1028,21 @@ checkMaintenanceMode();
 
 /* Password copy: retains the six-second countdown and clipboard fallback. */
 function setupPassword(password) {
+function setupPassword(password) {
   currentMoviePassword = typeof password === "string" ? password.trim() : "";
+
   const wrap = $("passwordCopyWrap");
   const button = $("copyPasswordBtn");
-  const note = $("passwordNote");
 
   wrap.style.display = currentMoviePassword ? "block" : "none";
   button.textContent = "COPY HERE";
   button.disabled = false;
-  note.textContent = "Tap COPY HERE and wait for the countdown to finish.";
 
   if (copyTimer) {
     clearInterval(copyTimer);
     copyTimer = null;
   }
+
   if (copyResetTimer) {
     clearTimeout(copyResetTimer);
     copyResetTimer = null;
