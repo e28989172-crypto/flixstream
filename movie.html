@@ -1129,6 +1129,22 @@ function showMovie(movie) {
   setText("infoRating", movie.rating);
   setText("cast", movie.cast);
   setText("language", movie.language);
+ const telegramBtn = $("telegramBtn");
+let telegramUrl = "";
+
+try {
+  const url = new URL(movie.telegramLink || "");
+
+  if (
+    url.protocol === "https:" &&
+    ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname)
+  ) {
+    telegramUrl = url.href;
+  }
+} catch {}
+
+telegramBtn.href = telegramUrl || "#";
+telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
 
   if (poster) {
     posterElement.src = poster;
