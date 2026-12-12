@@ -583,7 +583,37 @@ onSnapshot(doc(db,"siteSettings","theme"),snap=>{
  console.error("Theme sync error:",error);
  applyTheme("default");
 });
+/* PERMANENT MOVIES TELEGRAM BUTTON */
+onSnapshot(
+  doc(db, "siteSettings", "animeSettings"),
+  snap => {
+    const btn = $("telegramBtn");
+    const settings = snap.exists() ? snap.data() : {};
+    const value = String(settings.moviesChannelUrl || "").trim();
 
+    let telegramUrl = "";
+
+    try {
+      const url = new URL(value);
+
+      if (
+        url.protocol === "https:" &&
+        ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname) &&
+        !url.username &&
+        !url.password
+      ) {
+        telegramUrl = url.href;
+      }
+    } catch {}
+
+    btn.href = telegramUrl || "#";
+    btn.style.display = telegramUrl ? "inline-flex" : "none";
+  },
+  error => {
+    console.error("Telegram link sync error:", error);
+    $("telegramBtn").style.display = "none";
+  }
+);
 </script>
 </body>
 </html>
