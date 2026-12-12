@@ -801,7 +801,7 @@ body.rain-theme .theme-particle{
       </div>
 
       <button type="button" id="copyPasswordBtn">
-       CLICK HERE
+       COPY HERE
       </button>
 
       <div class="password-note" id="passwordNote">
@@ -1029,9 +1029,9 @@ function setupPassword(password) {
   const note = $("passwordNote");
 
   wrap.style.display = currentMoviePassword ? "block" : "none";
-  button.textContent = "CLICK HERE";
+  button.textContent = "COPY HERE";
   button.disabled = false;
-  note.textContent = "Tap CLICK HERE and wait for the countdown to finish.";
+  note.textContent = "Tap COPY HERE and wait for the countdown to finish.";
 
   if (copyTimer) {
     clearInterval(copyTimer);
@@ -1104,7 +1104,7 @@ $("copyPasswordBtn").addEventListener("click", () => {
     }
 
     copyResetTimer = setTimeout(() => {
-      button.textContent = "CLICK HERE";
+      button.textContent = "COPY HERE";
       button.disabled = false;
     }, 1800);
   }, 1000);
