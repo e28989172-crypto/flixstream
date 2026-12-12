@@ -148,86 +148,159 @@ header{
 }
 
 
+
 .hero{
- height:420px;
- position:relative;
- background:var(--surface);
- overflow:hidden;
+  height:310px;
+  position:relative;
+  background:var(--surface);
+  overflow:hidden;
 }
 
 .hero img{
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:center 25%;
- opacity:.65;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 25%;
+  opacity:.55;
 }
 
 .hero:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(
-  180deg,
-  rgba(0,0,0,.08) 0%,
-  rgba(0,0,0,.18) 45%,
-  var(--bg) 100%
- );
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    0deg,
+    var(--bg) 0%,
+    transparent 100%
+  );
 }
 
 .hero-label{
- display:none;
+  display:none;
 }
+
 .container{
- max-width:950px;
- margin:-65px auto 0;
- padding:0 17px 45px;
- position:relative;
- z-index:2;
+  max-width:950px;
+  margin:-65px auto 0;
+  padding:0 17px 45px;
+  position:relative;
+  z-index:2;
 }
 
 .main-info{
- display:flex;
- gap:19px;
- align-items:flex-end;
+  display:flex;
+  gap:19px;
+  align-items:flex-end;
 }
 
-.poster{
- width:125px;
- height:180px;
- flex-shrink:0;
- object-fit:cover;
- border-radius:12px;
- background:var(--surface2);
- border:2px solid var(--border);
- box-shadow:0 12px 35px #0008;
+.poster,
+.poster-placeholder{
+  width:125px;
+  height:180px;
+  flex-shrink:0;
+  object-fit:cover;
+  border-radius:12px;
+  background:var(--surface2);
+  border:2px solid var(--border);
+  box-shadow:0 12px 35px #0008;
 }
 
 .poster-placeholder{
- width:125px;
- height:180px;
- flex-shrink:0;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- background:var(--surface2);
- border:2px solid var(--border);
- border-radius:12px;
- font-weight:900;
- color:var(--bright);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:900;
+  color:var(--bright);
 }
 
 .heading{
- padding-bottom:7px;
- min-width:0;
+  flex:1;
+  min-width:0;
+  padding-bottom:7px;
 }
 
 .heading h1{
- font-size:clamp(23px,5vw,34px);
- margin:0 0 10px;
- line-height:1.15;
- overflow-wrap:anywhere;
+  font-size:clamp(23px,5vw,34px);
+  margin:0 0 10px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+
+@media(min-width:700px){
+  .hero{height:390px}
+
+  .container{
+    padding-left:25px;
+    padding-right:25px;
+  }
+
+  .poster,
+  .poster-placeholder{
+    width:155px;
+    height:220px;
+  }
+}
+
+@media(max-width:380px){
+  .poster,
+  .poster-placeholder{
+    width:105px;
+    height:155px;
+  }
+
+  .main-info{gap:13px}
+
+  .heading h1{font-size:21px}
+}
+
+@media(max-width:600px){
+  .hero{height:310px}
+
+  .container{
+    margin:-65px auto 0;
+    padding-left:17px;
+    padding-right:17px;
+  }
+
+  .main-info{
+    gap:13px;
+    align-items:flex-end;
+  }
+
+  .poster,
+  .poster-placeholder{
+    width:105px;
+    height:155px;
+  }
+
+  .heading{padding-bottom:5px}
+
+  .heading h1{font-size:25px}
+
+  .meta{
+    gap:6px;
+  }
+
+  .meta span{
+    padding:7px;
+    font-size:12px;
+  }
+
+  .password-copy-wrap{
+    margin-top:14px;
+  }
+
+  .password-card{
+    padding:12px;
+  }
+
+  #copyPasswordBtn{
+    padding:13px 8px;
+    font-size:13px;
+  }
+
+  .content{margin-top:27px}
 }
 
 .meta{
