@@ -661,20 +661,10 @@ body.rain-theme .theme-particle{
  .meta span{padding:5px 6px}
  }
  
-/* MOVIE DETAILS TITLE AND POSTER LAYOUT */
+/* K-DRAMA STYLE MOVIE DETAILS */
 
-.movie-title-row{
-  display:flex;
-  justify-content:flex-end;
-  text-align:right;
-  margin-bottom:17px;
-}
-
-.movie-title-row h1{
-  font-size:clamp(23px,5vw,34px);
-  line-height:1.15;
-  margin:0;
-  overflow-wrap:anywhere;
+.container{
+  margin:-65px auto 0;
 }
 
 .main-info{
@@ -686,36 +676,57 @@ body.rain-theme .theme-particle{
 .heading{
   flex:1;
   min-width:0;
-  padding-top:5px;
-  padding-bottom:0;
+  padding-top:0;
 }
 
-@media(max-width:600px){
+.heading h1{
+  display:block;
+  font-size:25px;
+  line-height:1.2;
+  margin:0 0 12px;
+  overflow-wrap:anywhere;
+}
 
-  .movie-title-row{
-    margin-bottom:15px;
-  }
+.poster,
+.poster-placeholder{
+  width:105px;
+  height:155px;
+  flex-shrink:0;
+}
 
-  .movie-title-row h1{
-    font-size:25px;
-  }
+.password-copy-wrap{
+  margin-top:14px;
+}
 
-  .main-info{
-    gap:13px;
-    align-items:flex-start;
+.content{
+  margin-top:27px;
+}
+
+@media(min-width:700px){
+  .container{
+    margin:-65px auto 0;
   }
 
   .poster,
   .poster-placeholder{
-    width:105px;
-    height:155px;
+    width:155px;
+    height:220px;
   }
 
-  .heading{
-    padding-top:0;
+  .heading h1{
+    font-size:32px;
   }
- }
- 
+}
+
+@media(max-width:380px){
+  .main-info{
+    gap:10px;
+  }
+
+  .heading h1{
+    font-size:21px;
+  }
+}
 </style>
 </head>
 
