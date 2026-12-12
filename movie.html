@@ -1053,13 +1053,11 @@ $("copyPasswordBtn").addEventListener("click", () => {
   if (!currentMoviePassword) return;
 
   const button = $("copyPasswordBtn");
-  const note = $("passwordNote");
   if (button.disabled) return;
 
   let remaining = 6;
   button.disabled = true;
   button.textContent = "WAIT " + remaining;
-  note.textContent = "Please wait while your password is prepared.";
 
   if (copyTimer) clearInterval(copyTimer);
 
@@ -1076,13 +1074,14 @@ $("copyPasswordBtn").addEventListener("click", () => {
     button.textContent = "COPYING...";
 
     let copied = false;
+
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(currentMoviePassword);
         copied = true;
       }
     } catch (error) {
-      console.warn("Clipboard API unavailable; trying fallback.", error);
+      console.warn("Clipboard API unavailable.", error);
     }
 
     if (!copied) {
@@ -1101,18 +1100,13 @@ $("copyPasswordBtn").addEventListener("click", () => {
       }
     }
 
-    if (copied) {
-      button.textContent = "COPIED!";
-      note.textContent = "Your movie password has been copied.";
-    } else {
-      button.textContent = "COPY FAILED";
-      note.textContent = "Copy failed. Please try again.";
-    }
+    button.textContent = copied ? "COPIED!" : "COPY FAILED";
 
     copyResetTimer = setTimeout(() => {
       button.textContent = "COPY HERE";
       button.disabled = false;
     }, 1800);
+
   }, 1000);
 });
 
