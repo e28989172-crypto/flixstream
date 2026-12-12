@@ -147,8 +147,9 @@ header{
  font-size:13px;
 }
 
+
 .hero{
- height:310px;
+ height:420px;
  position:relative;
  background:var(--surface);
  overflow:hidden;
@@ -158,28 +159,25 @@ header{
  width:100%;
  height:100%;
  object-fit:cover;
- opacity:.55;
+ object-position:center 25%;
+ opacity:.65;
 }
 
 .hero:after{
  content:"";
  position:absolute;
  inset:0;
- background:linear-gradient(0deg,var(--bg) 0%,transparent 100%);
+ background:linear-gradient(
+  180deg,
+  rgba(0,0,0,.08) 0%,
+  rgba(0,0,0,.18) 45%,
+  var(--bg) 100%
+ );
 }
 
 .hero-label{
- position:absolute;
- bottom:24px;
- left:20px;
- z-index:2;
- color:white;
- font-size:12px;
- font-weight:800;
- letter-spacing:2px;
- text-transform:uppercase;
+ display:none;
 }
-
 .container{
  max-width:950px;
  margin:-65px auto 0;
