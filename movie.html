@@ -90,6 +90,19 @@ body.rain-theme{
  --border:rgba(125,211,252,.18);
 }
 
+
+body.kdrama-theme{
+ --bg:#100d1d;
+ --text:#f8f5ff;
+ --muted:#b9aecb;
+ --accent:#a855f7;
+ --bright:#d8b4fe;
+ --header:#171126;
+ --surface:#1c1630;
+ --surface2:#281d40;
+ --border:rgba(216,180,254,.15);
+}
+
 *{box-sizing:border-box}
 
 body{
@@ -371,34 +384,6 @@ header{
  color:var(--bright);
 }
 
-/* DOWNLOADS */
-
-.download-links{
- display:flex;
- flex-direction:column;
- gap:10px;
- margin-top:12px;
- width:100%;
-}
-
-.download-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:12px;
- background:var(--surface2);
- border:1px solid var(--border);
- border-radius:10px;
- color:var(--text);
- font-size:13px;
-}
-
-.download-row .btn{
- padding:9px 13px;
- flex-shrink:0;
-}
-
 /* PASSWORD */
 
 .password-copy-wrap{
@@ -604,13 +589,11 @@ body.rain-theme .theme-particle{
  .heading h1{font-size:21px}
  .meta{gap:5px}
  .meta span{padding:5px 6px}
- .download-row{gap:7px}
- .download-row .btn{padding:8px}
-}
+ }
 </style>
 </head>
 
-<body>
+<body class="kdrama-theme">
 
 <div id="themeEffects"></div>
 
@@ -665,24 +648,6 @@ body.rain-theme .theme-particle{
      <span id="genre"></span>
     </div>
 
-    <div class="buttons">
-
-     <a class="btn" id="trailer"
-        href="#" target="_blank"
-        rel="noopener noreferrer"
-        style="display:none">
-      ▶ Watch Trailer
-     </a>
-
-     <a class="btn secondary" id="watch"
-        href="#" target="_blank"
-        rel="noopener noreferrer"
-        style="display:none">
-      Where to Watch
-     </a>
-
-    </div>
-
     <div class="password-copy-wrap"
          id="passwordCopyWrap"
          style="display:none">
@@ -694,7 +659,7 @@ body.rain-theme .theme-particle{
       </div>
 
       <button type="button" id="copyPasswordBtn">
-       COPY HERE
+       CLICK HERE
       </button>
 
       <div class="password-note" id="passwordNote">
@@ -752,12 +717,6 @@ body.rain-theme .theme-particle{
     </div>
    </section>
 
-   <section class="section" id="downloadsSection"
-            style="display:none">
-    <h2>Download Information</h2>
-    <div id="downloadLinks" class="download-links"></div>
-   </section>
-
    <section class="section">
     <h2>Movie Screenshots</h2>
     <div class="gallery" id="gallery"></div>
@@ -808,803 +767,495 @@ body.rain-theme .theme-particle{
 </footer>
 
 <script type="module">
-
-import {initializeApp}
- from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
- getFirestore,
- doc,
- getDoc,
- onSnapshot
+  getFirestore, doc, getDoc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
- authDomain:"flixstream-b6d48.firebaseapp.com",
- projectId:"flixstream-b6d48",
- storageBucket:"flixstream-b6d48.firebasestorage.app",
- messagingSenderId:"161127372124",
- appId:"1:161127372124:web:5c91328cf68bd2b8021d99"
+const firebaseConfig = {
+  apiKey: "AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
+  authDomain: "flixstream-b6d48.firebaseapp.com",
+  projectId: "flixstream-b6d48",
+  storageBucket: "flixstream-b6d48.firebasestorage.app",
+  messagingSenderId: "161127372124",
+  appId: "1:161127372124:web:5c91328cf68bd2b8021d99"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
 
-const $=id=>document.getElementById(id);
-
-function safeUrl(value){
- if(typeof value!=="string")return "";
-
- try{
-  const url=new URL(value.trim());
-
-  if(url.protocol==="https:" || url.protocol==="http:"){
-   return url.href;
+function safeUrl(value) {
+  if (typeof value !== "string") return "";
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
   }
- }catch{}
-
- return "";
 }
 
-function safeImageUrl(value){
- if(typeof value!=="string")return "";
-
- try{
-  const url=new URL(value.trim());
-
-  if(url.protocol==="https:"){
-   return url.href;
+function safeImageUrl(value) {
+  if (typeof value !== "string") return "";
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
   }
- }catch{}
-
- return "";
 }
 
-function setText(id,value,fallback="—"){
- const element=$(id);
-
- if(!element)return;
-
- element.textContent=
-  value===undefined || value===null || value===""
-   ?fallback
-   :String(value);
+function setText(id, value, fallback = "—") {
+  const element = $(id);
+  if (!element) return;
+  element.textContent =
+    value === undefined || value === null || value === ""
+      ? fallback
+      : String(value);
 }
 
-/* FALLBACK MOVIES */
-
-const movies={
-
- interstellar:{
-  title:"Interstellar",
-  year:"2014",
-  genre:"Sci-Fi, Adventure, Drama",
-  rating:"8.7/10",
-  director:"Christopher Nolan",
-  cast:"Matthew McConaughey, Anne Hathaway, Jessica Chastain",
-  story:"A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars.",
-  poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M7C1g5h.jpg",
-  screenshots:[]
- },
-
- dune:{
-  title:"Dune",
-  year:"2021",
-  genre:"Sci-Fi, Adventure",
-  rating:"8.0/10",
-  director:"Denis Villeneuve",
-  cast:"Timothée Chalamet, Rebecca Ferguson, Zendaya",
-  story:"A young man travels to a dangerous desert planet to protect his family and his people.",
-  poster:"https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
-  screenshots:[]
- },
-
- spiderman:{
-  title:"Spider-Man: No Way Home",
-  year:"2021",
-  genre:"Action, Adventure, Sci-Fi",
-  rating:"8.2/10",
-  director:"Jon Watts",
-  cast:"Tom Holland, Zendaya, Benedict Cumberbatch",
-  story:"Peter Parker asks for help after his identity as Spider-Man is revealed, but things take an unexpected turn.",
-  poster:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
-  screenshots:[]
- },
-
- inception:{
-  title:"Inception",
-  year:"2010",
-  genre:"Sci-Fi, Action, Thriller",
-  rating:"8.8/10",
-  director:"Christopher Nolan",
-  cast:"Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page",
-  story:"A skilled thief enters people's dreams to steal secrets and is offered a chance to do something unusual.",
-  poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-  screenshots:[]
- }
-
+/* Local fallback records are retained for the original sample movie IDs. */
+const movies = {
+  interstellar: {
+    title: "Interstellar", year: "2014", genre: "Sci-Fi, Adventure, Drama",
+    rating: "8.7/10", director: "Christopher Nolan",
+    cast: "Matthew McConaughey, Anne Hathaway, Jessica Chastain",
+    story: "A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars.",
+    poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M7C1g5h.jpg",
+    screenshots: []
+  },
+  dune: {
+    title: "Dune", year: "2021", genre: "Sci-Fi, Adventure",
+    rating: "8.0/10", director: "Denis Villeneuve",
+    cast: "Timothée Chalamet, Rebecca Ferguson, Zendaya",
+    story: "A young man travels to a dangerous desert planet to protect his family and his people.",
+    poster: "https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+    screenshots: []
+  },
+  spiderman: {
+    title: "Spider-Man: No Way Home", year: "2021",
+    genre: "Action, Adventure, Sci-Fi", rating: "8.2/10",
+    director: "Jon Watts",
+    cast: "Tom Holland, Zendaya, Benedict Cumberbatch",
+    story: "Peter Parker asks for help after his identity as Spider-Man is revealed, but things take an unexpected turn.",
+    poster: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    screenshots: []
+  },
+  inception: {
+    title: "Inception", year: "2010", genre: "Sci-Fi, Action, Thriller",
+    rating: "8.8/10", director: "Christopher Nolan",
+    cast: "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page",
+    story: "A skilled thief enters people's dreams to steal secrets and is offered a chance to do something unusual.",
+    poster: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    screenshots: []
+  }
 };
 
-const params=new URLSearchParams(location.search);
-const key=params.get("movie") || "interstellar";
+const params = new URLSearchParams(location.search);
+const key = params.get("movie") || "interstellar";
+let currentMoviePassword = "";
+let copyTimer = null;
+let copyResetTimer = null;
 
-let currentMoviePassword="";
-let copyTimer=null;
-
-/* MAINTENANCE CHECK */
-
-async function checkMaintenanceMode(){
-
- const screen=$("maintenanceScreen");
-
- try{
-
-  const snap=await getDoc(
-   doc(db,"siteSettings","maintenance")
-  );
-
-  if(snap.exists() && snap.data().enabled===true){
-
-   const data=snap.data();
-
-   $("maintenanceText").textContent=
-    data.message ||
-    "We are updating NUVIFLICKHUB. Please visit again shortly!";
-
-   screen.classList.add("show");
-   document.body.style.overflow="hidden";
-
-  }else{
-
-   screen.classList.remove("show");
-   document.body.style.overflow="";
-
+async function checkMaintenanceMode() {
+  const screen = $("maintenanceScreen");
+  try {
+    const snap = await getDoc(doc(db, "siteSettings", "maintenance"));
+    if (snap.exists() && snap.data().enabled === true) {
+      const data = snap.data();
+      $("maintenanceText").textContent =
+        data.message || "We are updating NUVIFLICKHUB. Please visit again shortly!";
+      screen.classList.add("show");
+      document.body.style.overflow = "hidden";
+    } else {
+      screen.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+  } catch (error) {
+    console.error("Maintenance check error:", error);
+    screen.classList.remove("show");
+    document.body.style.overflow = "";
   }
-
- }catch(error){
-
-  console.error("Maintenance check error:",error);
-
-  screen.classList.remove("show");
-  document.body.style.overflow="";
-
- }
-
 }
-
 checkMaintenanceMode();
 
-/* DOWNLOAD LINK RENDERING */
+/* Password copy: retains the six-second countdown and clipboard fallback. */
+function setupPassword(password) {
+  currentMoviePassword = typeof password === "string" ? password.trim() : "";
+  const wrap = $("passwordCopyWrap");
+  const button = $("copyPasswordBtn");
+  const note = $("passwordNote");
 
-function addDownload(label,value,container,used){
+  wrap.style.display = currentMoviePassword ? "block" : "none";
+  button.textContent = "CLICK HERE";
+  button.disabled = false;
+  note.textContent = "Tap CLICK HERE and wait for the countdown to finish.";
 
- const url=safeUrl(value);
-
- if(!url || used.has(url))return;
-
- used.add(url);
-
- const row=document.createElement("div");
- row.className="download-row";
-
- const name=document.createElement("strong");
- name.textContent=label;
-
- const link=document.createElement("a");
- link.className="btn";
- link.href=url;
- link.target="_blank";
- link.rel="noopener noreferrer";
- link.textContent="OPEN LINK";
-
- row.append(name,link);
- container.appendChild(row);
-
+  if (copyTimer) {
+    clearInterval(copyTimer);
+    copyTimer = null;
+  }
+  if (copyResetTimer) {
+    clearTimeout(copyResetTimer);
+    copyResetTimer = null;
+  }
 }
 
-function renderDownloads(movie){
+$("copyPasswordBtn").addEventListener("click", () => {
+  if (!currentMoviePassword) return;
 
- const container=$("downloadLinks");
- const section=$("downloadsSection");
+  const button = $("copyPasswordBtn");
+  const note = $("passwordNote");
+  if (button.disabled) return;
 
- container.replaceChildren();
+  let remaining = 6;
+  button.disabled = true;
+  button.textContent = "WAIT " + remaining;
+  note.textContent = "Please wait while your password is prepared.";
 
- const used=new Set();
+  if (copyTimer) clearInterval(copyTimer);
 
- addDownload("Download Link",movie.downloadLink,container,used);
- addDownload("720p Download",movie.download720,container,used);
- addDownload("1080p Download",movie.download1080,container,used);
- addDownload("2K Download",movie.download2k,container,used);
+  copyTimer = setInterval(async () => {
+    remaining -= 1;
 
- /*
-  MULTI DOWNLOAD SUPPORT
-  Supports URL, array and object values.
- */
+    if (remaining > 0) {
+      button.textContent = "WAIT " + remaining;
+      return;
+    }
 
- let multi=movie.multiDownload;
+    clearInterval(copyTimer);
+    copyTimer = null;
+    button.textContent = "COPYING...";
 
- if(typeof multi==="string"){
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(currentMoviePassword);
+        copied = true;
+      }
+    } catch (error) {
+      console.warn("Clipboard API unavailable; trying fallback.", error);
+    }
 
-  const trimmed=multi.trim();
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = currentMoviePassword;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand("copy");
+        textarea.remove();
+      } catch (error) {
+        console.error("Password copy failed:", error);
+      }
+    }
 
-  if(trimmed){
+    if (copied) {
+      button.textContent = "COPIED!";
+      note.textContent = "Your movie password has been copied.";
+    } else {
+      button.textContent = "COPY FAILED";
+      note.textContent = "Copy failed. Please try again.";
+    }
 
-   try{
-    multi=JSON.parse(trimmed);
-   }catch{
-    multi=trimmed;
-   }
+    copyResetTimer = setTimeout(() => {
+      button.textContent = "CLICK HERE";
+      button.disabled = false;
+    }, 1800);
+  }, 1000);
+});
 
+function showMovie(movie) {
+  const title = movie.title || "Untitled Movie";
+  const poster = safeImageUrl(movie.poster || movie.posterUrl);
+  const backdrop = safeImageUrl(movie.backdrop || movie.backdropUrl);
+  const posterElement = $("poster");
+    const placeholder = $("posterPlaceholder");
+  const backdropElement = $("backdrop");
+
+  setText("title", title);
+  setText("year", movie.year || movie.releaseYear);
+  setText("rating", movie.rating);
+  setText("genre", movie.genre);
+  setText("story", movie.story, "Movie information will be added soon.");
+  setText("director", movie.director);
+  setText("infoYear", movie.year || movie.releaseYear);
+  setText("infoGenre", movie.genre);
+  setText("infoRating", movie.rating);
+  setText("cast", movie.cast);
+  setText("language", movie.language);
+
+  if (poster) {
+    posterElement.src = poster;
+    posterElement.alt = title + " poster";
+    posterElement.style.display = "block";
+    placeholder.style.display = "none";
+    posterElement.onerror = () => {
+      posterElement.style.display = "none";
+      placeholder.style.display = "flex";
+    };
+  } else {
+    posterElement.removeAttribute("src");
+    posterElement.style.display = "none";
+    placeholder.style.display = "flex";
   }
 
- }
+  if (backdrop) {
+    backdropElement.src = backdrop;
+    backdropElement.style.display = "block";
+  } else if (poster) {
+    backdropElement.src = poster;
+    backdropElement.style.display = "block";
+  } else {
+    backdropElement.removeAttribute("src");
+    backdropElement.style.display = "none";
+  }
+  backdropElement.onerror = () => {
+    backdropElement.style.display = "none";
+  };
 
- if(Array.isArray(multi)){
+  setupPassword(movie.downloadPassword || "");
 
-  multi.forEach((item,index)=>{
+  /* Screenshots */
+  const gallery = $("gallery");
+  gallery.replaceChildren();
+  const screenshots = Array.isArray(movie.screenshots) ? movie.screenshots : [];
+  const validScreenshots = screenshots.map(safeImageUrl).filter(Boolean);
 
-   if(typeof item==="string"){
-    addDownload("Download "+(index+1),item,container,used);
-   }else if(item && typeof item==="object"){
+  if (validScreenshots.length) {
+    validScreenshots.forEach((src, index) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = title + " screenshot " + (index + 1);
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      gallery.appendChild(img);
+    });
+  } else {
+    const empty = document.createElement("div");
+    empty.className = "gallery-empty";
+    empty.textContent = "Movie screenshots will be added soon.";
+    gallery.appendChild(empty);
+  }
 
-    addDownload(
-     item.label || item.quality || "Download "+(index+1),
-     item.url || item.link || item.href,
-     container,
-     used
-    );
+  /* Existing fallback similar-movie links */
+  const similar = $("similar");
+  similar.replaceChildren();
+  let similarCount = 0;
 
-   }
-
+  Object.keys(movies).filter(movieKey => movieKey !== key).forEach(movieKey => {
+    const link = document.createElement("a");
+    link.href = "movie.html?movie=" + encodeURIComponent(movieKey);
+    link.textContent = movies[movieKey].title + " →";
+    similar.appendChild(link);
+    similarCount += 1;
   });
 
- }else if(multi && typeof multi==="object"){
-
-  Object.entries(multi).forEach(([label,value])=>{
-
-   if(typeof value==="string"){
-    addDownload(label,value,container,used);
-   }else if(value && typeof value==="object"){
-
-    addDownload(
-     value.label || label,
-     value.url || value.link || value.href,
-     container,
-     used
-    );
-
-   }
-
-  });
-
- }else if(typeof multi==="string"){
-
-  addDownload("Multi Download",multi,container,used);
-
- }
-
- section.style.display=
-  container.children.length ? "block":"none";
-
-}
-/* PASSWORD COPY */
-
-function setupPassword(password){
-
-currentMoviePassword= typeof password==="string"? password.trim():"";
-
-$("passwordCopyWrap").style.display= currentMoviePassword? "block":"none";
-
-$("copyPasswordBtn").textContent="COPY HERE";
-
-$("copyPasswordBtn").disabled=false;
-
-$("passwordNote").textContent= "Copy the password after the countdown.";
-
-if(copyTimer){
-
-clearInterval(copyTimer);
-
-copyTimer=null;
-
+  $("similarSection").style.display = similarCount ? "block" : "none";
+  $("loading").style.display = "none";
+  $("error").style.display = "none";
+  $("page").style.display = "block";
 }
 
-}
-
-$
-
-("copyPasswordBtn").addEventListener("click",async()=>{
-
-if(!currentMoviePassword)return;
-
-const button=$("copyPasswordBtn");
-
-if(button.disabled) return;
-
-let remaining=6;
-
-button.disabled=true;
-
-button.textContent="WAIT "+remaining;
-
-if(copyTimer)clearInterval(copyTimer);
-
-copyTimer=setInterval(async()=>{
-
-remaining--;
-
-if(remaining>0){ button.textContent="WAIT "+remaining; return; }
-
-clearInterval(copyTimer); copyTimer=null;
-
-button.textContent="COPYING...";
-
-try{
-
-await
-
-navigator.clipboard.writeText(currentMoviePassword);
-
-button.textContent="COPIED!";
-
-$("passwordNote").textContent= "Your movie password has been copied.";
-
-}catch(error){
-
-try{
-
-const textarea=document.createElement("textarea");
-
-textarea.value=currentMoviePassword;
-
-textarea.style.position="fixed";
-
-textarea.style.opacity="0";
-
-document.body.appendChild(textarea);
-
-textarea.select();
-
-const copied=document.execCommand("copy");
-
-textarea.remove();
-
-if(!copied)throw new Error("Copy failed");
-
-  button.textContent="COPIED!"; $("passwordNote").textContent= "Your movie password has been copied.";
-
-}catch(copyError){
-
-}
-
-}
-
-button.textContent="COPY FAILED"; $("passwordNote").textContent= "Please try again.";
-
-setTimeout(()=>{
-
-button.textContent="COPY HERE";
-
-button.disabled=false;
-
-},1500);
-
-},1000);
-
-});
-
-if(backdrop){
-
-backdroplmage.src=backdrop;
-
-backdroplmage.style.display="block";
-
-}else{
-
-backdroplmage.style.display="none";
-
-}
-
-backdroplmage.onerror=()=>{ backdroplmage.style.display="none"; };
-
-/* TRAILER */
-
-const trailer=safeUrl(movie.trailer || movie.trailerUrl);
-
-const trailerButton=$("trailer");
-
-if(trailer){
-
-trailerButton.href=trailer; trailerButton.style.display="inline-flex";
-
-}else{
-
-trailerButton.style.display="none";
-
-  }
-  /* OFFICIAL WATCH */
-
-const watch=safeUrl(movie.watch || movie.watch Url);
-
-const watchButton=$("watch");
-
-if(watch){
-
-watchButton.href=watch;
-
-watchButton.style.display="inline-flex";
-
-}else{
-
-watch Button.style.display="none";
-
-}
-
-/* PASSWORD */
-
-setup Password(movie.downloadPassword);
-
-/* DOWNLOADS */
-
-renderDownloads(movie);
-
-/* SCREENSHOTS */
-
-const gallery=$("gallery");
-
-gallery.replaceChildren();
-
-const screenshots=Array.isArray(movie.screenshots) ? movie.screenshots:[];
-
-const validScreenshots=screenshots
-
-.map(safelmageUrl) .filter(Boolean);
-
-if(validScreenshots.length){
-  validScreenshots.forEach(src=>{
-
-const img=document.createElement("img");
-
-img.src=src;
-
-img.alt=title+" screenshot";
-
-img.loading="lazy";
-
-gallery.appendChild(img);
-
-});
-
-}else{
-
-const empty=document.createElement("div");
-
-empty.className="gallery-empty";
-
-empty.textContent="Movie screenshots will be added soon.";
-
-}
-
-gallery.appendChild(empty);
-
-/* SIMILAR MOVIES */
-
-const similar=$("similar");
-
-similar.replaceChildren();
-
-let similarCount=0;
-
-Object.keys(movies).filter(k=>k!==key).forEach(k=>{
-
-const link=document.createElement("a");
-
-link.href="movie.html?
-
-movie="+encodeURIComponent(k);
-
-link.textContent=movies[k].title+"→";
-  similar.appendChild(link); similarCount++;
-
-});
-
-Vo 4G
-
-$("similarSection").style.display= similarCount? "block":"none";
-
-$("loading").style.display="none"; $("error").style.display="none";
-
-$("page").style.display="block";
+function updateMovieSEO(movie) {
+  const title = movie.title || "Movie";
+  const description = (
+    movie.story ||
+    title + " movie details, release year, cast and ratings on NUVIFLICKHUB."
+  ).replace(/\s+/g, " ").slice(0, 155);
+  const poster = safeImageUrl(movie.poster || movie.posterUrl);
+
+  function setMeta(name, content, property = false) {
+    const selector = property
+      ? 'meta[property="' + name + '"]'
+      : 'meta[name="' + name + '"]';
+    let tag = document.querySelector(selector);
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute(property ? "property" : "name", name);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute("content", content);
   }
 
-/* SEO */
+  document.title = title + " - Movie Details | NUVIFLICKHUB";
+  setMeta("description", description);
+  setMeta("og:title", title + " | NUVIFLICKHUB", true);
+  setMeta("og:description", description, true);
+  setMeta("og:type", "video.movie", true);
+  setMeta("og:site_name", "NUVIFLICKHUB", true);
+  if (poster) {
+    setMeta("og:image", poster, true);
+    setMeta("twitter:image", poster);
+  }
+  setMeta("twitter:card", poster ? "summary_large_image" : "summary");
+  setMeta("twitter:title", title + " | NUVIFLICKHUB");
+  setMeta("twitter:description", description);
 
-function updateMovieSEO (movie){
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Movie",
+    "name": title,
+    "description": description,
+    "genre": movie.genre || undefined,
+    "image": poster || undefined,
+    "dateCreated": movie.year || movie.releaseYear || undefined,
+    "actor": movie.cast
+      ? String(movie.cast).split(",").map(name => ({
+          "@type": "Person",
+          "name": name.trim()
+        }))
+      : undefined,
+    "director": movie.director
+      ? { "@type": "Person", "name": movie.director }
+      : undefined
+  };
 
-const title=movie.title || "Movie";
-
-const description=( movie.story || title+" movie details, release year, cast, rating and viewing information on NUVIFLICKHUB." ).replace(/\s+/g," ").slice(0,155);
-
-const poster=safelmageUrl(movie.poster) || "";
-
-function setMeta (name,content, property=false){
-
-const selector=property ? 'meta[property="'+name+'"]' : 'meta[name=""+name+'"]';
-
-let tag=document.querySelector(selector);
-
-if(!tag){
-
-tag=document.createElement("meta");
-  if(property){ tag.setAttribute("property", name); }else{ } tag.setAttribute("name", name);
-
-document.head.appendChild(tag);
-
+  let schemaTag = $("movieSchema");
+  if (!schemaTag) {
+    schemaTag = document.createElement("script");
+    schemaTag.type = "application/ld+json";
+    schemaTag.id = "movieSchema";
+    document.head.appendChild(schemaTag);
+  }
+  schemaTag.textContent = JSON.stringify(schema);
 }
 
-tag.setAttribute("content", content);
+function showError(message) {
+  $("loading").style.display = "none";
+  $("page").style.display = "none";
+  $("error").style.display = "block";
+  $("errorMessage").textContent = message;
 }
 
-document.title=title+" - Movie Details | NUVIFLICKHUB";
+async function loadMovie() {
+  if (!key) {
+    showError("Movie ID is missing from the page URL.");
+    return;
+  }
 
-setMeta("description", description); setMeta("og:title", title+" | NUVIFLICKHUB", true); setMeta("og:description", description,true); setMeta("og:type","video.movie", true); setMeta("og:site_name","NUVIFLICKHUB", true);
+  try {
+    const movieRef = doc(db, "movies", key);
+    const movieSnap = await getDoc(movieRef);
 
-if(poster){ } setMeta("og:image", poster,true);
+    if (movieSnap.exists()) {
+      const data = movieSnap.data();
 
-setMeta( ); "twitter:card", poster?"summary_large_image":"summary"
+      /* Download fields are intentionally not rendered or used.
+         Firestore records themselves are not modified or deleted. */
+      const movie = {
+        title: data.title || data.name || "Untitled Movie",
+        year: data.year || data.releaseYear || "",
+        genre: data.genre || "",
+        rating: data.rating || "",
+        director: data.director || "",
+        cast: data.cast || "",
+        story: data.story || "",
+        poster: data.poster || data.posterUrl || "",
+        backdrop: data.backdrop || data.backdropUrl || "",
+        screenshots: data.screenshots || [],
+        language: data.language || "",
+        downloadPassword: data.downloadPassword || ""
+      };
 
-setMeta("twitter:title", title+" | NUVIFLICKHUB"); setMeta("twitter:description", description);
+      showMovie(movie);
+      updateMovieSEO(movie);
+      $("status").textContent = "";
+      return;
+    }
 
-if(poster){ } setMeta("twitter:image", poster);
+    if (movies[key]) {
+      showMovie(movies[key]);
+      updateMovieSEO(movies[key]);
+      $("status").textContent = "Showing saved movie information.";
+      return;
+    }
 
-const schema={ "@context":"https://schema.org",
- "@type":"Movie",
+    showError("This movie record does not exist.");
+  } catch (error) {
+    console.error("Firebase movie error:", error);
 
-"name":title,
-
-"description":description, "genre":movie.genre || undefined,
-
-"image":poster || undefined,
-
-"dateCreated":movie.year || undefined,
-
-"director":movie.director
-
-? {
-
-"@type":"Person",
-
-"name":movie.director
-
+    if (movies[key]) {
+      showMovie(movies[key]);
+      updateMovieSEO(movies[key]);
+      $("status").textContent =
+        "Showing saved movie information. Online details could not be loaded.";
+    } else {
+      showError("Unable to load movie. Please check your connection and try again.");
+    }
+  }
 }
 
+/* Live theme sync: reads the same siteSettings/theme document as Admin. */
+const themeMap = {
+  "default": "kdrama",
+  "auto": "kdrama",
+  "kdrama": "kdrama",
+  "netflix": "netflix",
+  "snow": "snow",
+  "winter": "snow",
+  "christmas": "snow",
+  "summer": "summer",
+  "diwali": "summer",
+  "holi": "summer",
+  "rain": "rain"
 };
 
-:undefined
+function createThemeEffects(theme) {
+  const container = $("themeEffects");
+  container.replaceChildren();
 
-let schemaTag=$("movieSchema");
+  if (!["snow", "summer", "rain"].includes(theme)) return;
 
-if(!schemaTag){
-
-schemaTag=document.createElement("script");
-
-schemaTag.type="application/Id+json";
-
-schemaTag.id="movieSchema";
-
-document.head.appendChild(schemaTag);
-
+  const count = theme === "rain" ? 65 : 35;
+  for (let i = 0; i < count; i += 1) {
+    const particle = document.createElement("span");
+    particle.className = "theme-particle";
+    particle.style.setProperty("--left", Math.random() * 100 + "%");
+    particle.style.setProperty("--duration", (5 + Math.random() * 9) + "s");
+    particle.style.setProperty("--delay", (-Math.random() * 12) + "s");
+    particle.style.setProperty("--size", (8 + Math.random() * 12) + "px");
+    particle.textContent = theme === "snow" ? "❄" : "";
+    container.appendChild(particle);
+  }
 }
 
-schemaTag.textContent=JSON.stringify(schema);
+function applyTheme(rawTheme) {
+  const theme = themeMap[String(rawTheme || "default").toLowerCase()] || "kdrama";
+  document.body.classList.remove(
+    "kdrama-theme", "netflix-theme", "snow-theme", "summer-theme", "rain-theme"
+  );
+  document.body.classList.add(theme + "-theme");
 
+  const colors = {
+    kdrama: "#100d1d",
+    netflix: "#080808",
+    snow: "#091827",
+    summer: "#1b1009",
+    rain: "#09131c"
+  };
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", colors[theme] || colors.kdrama);
+  createThemeEffects(theme);
 }
 
-/* ERROR */
-
-function showError(message){
-
-$("loading").style.display="none";
-
-$("page").style.display="none";
-
-$("error").style.display="block";
-
-$("errorMessage").textContent=message; 
-}
-
-  /* LOAD MOVIE FROM FIRESTORE */
-
-async function loadMovie(){
-
-if(!key){ showError("Movie ID is missing from the page URL."); return; }
-
-try{
-
-const movieRef=doc(db,"movies", key);
-
-const movieSnap await getDoc (movieRef);
-
-if(movieSnap.exists()){
-
-const data=movieSnap.data();
-
-const movie={
-
-title:data.title || data.name || "Untitled Movie",
-
-year:data.year || data.releaseYear || "",
-
-genre:data.genre || "",
-
-rating:data.rating || "",
-
-director:data.director || "",
-
-cast:data.cast || "",
-
-story:data.story || "",
-
-poster:data.poster || data.posterUrl || "",
-
-backdrop:data.backdrop || data.backdropUrl || "",
-
-screenshots:data.screenshots || [],
-
-trailer:data.trailer || data.trailerUrl || "",
-
-watch:data.watch || data.watchUrI || "",
-
-language:data.language || "",
-
-downloadLink:data.downloadLink || "",
-
-download720:data.download720 || "",
-
-download1080:data.download1080 || "",
-
-download2k:data.download2k || "",
-  multiDownload:data.multiDownload || "", downloadPassword:data.downloadPassword || ""
-
-};
-
-showMovie(movie); updateMovieSEO(movie);
-
-setText("status","");
-
-}else if(movies[key]){
-
-showMovie(movies[key]); updateMovieSEO (movies[key]);
-
-setText("status","");
-
-}else{
-
-}
-
-showError("This movie record does not exist.");
-
-}catch(error){
-
-console.error("Firebase movie error:", error);
-
-if(movies[key]){
-
-showMovie(movies[key]); updateMovieSEO (movies[key]);
-
-setText( "status", "Showing saved movie information. Online details could not be loaded." );
-
-}else{
-  showError("This movie record does not exist.");
-
-}
-
-}catch(error){
-
-console.error("Firebase movie error:", error);
-
-if(movies[key]){
-
-showMovie(movies[key]); updateMovieSEO (movies[key]);
-
-setText( "status", "Showing saved movie information. Online details could not be loaded." );
-
-}else{
-
-showError( "Unable to load movie. Please check your connection and try again." );
-
-}
-
-}
-
-}
-
-loadMovie();
-
-/* GLOBAL THEME MANAGER - LIVE FIRESTORE SYNC */
-
-const allowedThemes=[
-
-"default", "netflix",
-
-"snow",
-
-"summer",
-
-"rain"
-];
-  function applyTheme(theme){
-
-const safe=allowed Themes.includes (theme) ?theme:"default";
-
-document.body.classList.remove( "netflix-theme", "snow-theme", "summer-theme", "rain-theme" );
-
-if(safe!=="default"){
-
-document.body.classList.add(safe+"-theme");
-
-}
-
-document.querySelector('meta[name="theme-color"]') .setAttribute( "content", safe==="netflix"?"#080808": safe==="snow"?"#091827": safe==="summer"?"#1b1009": safe==="rain"?"#09131c": "#100d1d" );
-
-}
-
-createThemeEffects(safe);
-
-/* THEME ANIMATIONS */
-
-function createTheme Effects(theme){
-
-const container=$("themeEffects");
-
-container.replaceChildren();
-  if(!["snow","summer","rain"].includes (theme)){ return; }
-
-const count=theme==="rain"?65:35;
-
-for(let i=0;i<count;i++){
-
-const particle=document.createElement("span");
-
-particle.className="theme-particle";
-
-particle.style.setProperty( "--left", Math.random()*100+"%" );
-
-particle.style.setProperty( "--duration", (5+Math.random()*9)+"s" );
-
-particle.style.setProperty( "--delay", (-Math.random()*12)+"s" );
-
-particle.style.setProperty( "--size", (8+Math.random()*12)+"px" );
-
-particle.textContent= theme==="snow"?"*": theme==="summer"?"":"";
-
-} container.appendChild(particle);
-
-}
-  }  
-/* FIRESTORE LIVE THEME LISTENER */
-
-onSnapshot( doc(db,"siteSettings","theme"),
-
-snap=>{
-
-const theme=snap.exists() ?snap.data().theme :"default";
-
-applyTheme(theme);
-
-},
-
-error=>{
-
-}
-
+onSnapshot(
+  doc(db, "siteSettings", "theme"),
+  snapshot => {
+    const settings = snapshot.exists() ? snapshot.data() : {};
+    applyTheme(settings.theme || "default");
+  },
+  error => {
+    console.error("Theme sync error:", error);
+    applyTheme("default");
+  }
 );
 
-console.error("Theme sync error:",error);
-
-applyTheme("default");
-
+loadMovie();
 </script>
 
 <script data-cfasync="false"
