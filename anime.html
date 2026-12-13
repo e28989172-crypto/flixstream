@@ -657,26 +657,68 @@ grid.appendChild(card);
  });
 }
 
-/* SEARCH */
 
-$("animeSearch").addEventListener("input",()=>{
+/* SEARCH AND CATEGORY FILTER */
 
- const query=$("animeSearch").value.toLowerCase().trim();
+let activeCategory = "All";
 
- const filtered=animeRecords.filter(item=>{
+function filterAnime(){
 
-  const searchable=[
+ const query = $("animeSearch").value.toLowerCase().trim();
+
+ const filtered = animeRecords.filter(item=>{
+
+  const searchable = [
    item.title,
    item.genre,
+   item.category,
    item.year,
-   item.language
-  ].join(" ").toLowerCase();
+   item.language,
+   item.tags
+  ].flat().join(" ").toLowerCase();
 
-  return searchable.includes(query);
+  const searchMatch = searchable.includes(query);
+
+  let categoryMatch = true;
+
+  if(activeCategory !== "All"){
+
+   const genres = [
+    item.genre,
+    item.category,
+    item.tags
+   ].flat().filter(Boolean).join(" ")
+    .toLowerCase();
+
+   if(activeCategory === "18+"){
+    categoryMatch = /(^|[\s,;/])18\+($|[\s,;/])/.test(genres);
+   }else{
+    categoryMatch = genres.includes(activeCategory.toLowerCase());
+   }
+  }
+
+  return searchMatch && categoryMatch;
 
  });
 
  renderAnime(filtered);
+}
+
+$("animeSearch").addEventListener("input",filterAnime);
+
+$("animeCategories").addEventListener("click",event=>{
+
+ const button = event.target.closest(".category-btn");
+
+ if(!button)return;
+
+ activeCategory = button.dataset.category;
+
+ document.querySelectorAll(".category-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn === button);
+ });
+
+ filterAnime();
 
 });
 
