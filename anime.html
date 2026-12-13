@@ -736,21 +736,30 @@ async function loadAnimeSettings(){
   const movies=safeUrl(data.moviesChannelUrl);
   const anime=safeUrl(data.animeChannelUrl);
 
-  if(movies){
-   $("moviesChannel").href=movies;
-   $("moviesChannel").target="_blank";
-   $("moviesChannel").rel="noopener noreferrer";
-  }else{
-   $("moviesChannel").style.display="none";
-  }
+  const moviesButton = $("moviesChannel");
+const animeButton = $("animeChannel");
 
-  if(anime){
-   $("animeChannel").href=anime;
-   $("animeChannel").target="_blank";
-   $("animeChannel").rel="noopener noreferrer";
+if(moviesButton){
+  if(movies){
+    moviesButton.href = movies;
+    moviesButton.target = "_blank";
+    moviesButton.rel = "noopener noreferrer";
+    moviesButton.style.display = "";
   }else{
-   $("animeChannel").style.display="none";
+    moviesButton.style.display = "none";
   }
+}
+
+if(animeButton){
+  if(anime){
+    animeButton.href = anime;
+    animeButton.target = "_blank";
+    animeButton.rel = "noopener noreferrer";
+    animeButton.style.display = "";
+  }else{
+    animeButton.style.display = "none";
+  }
+}
 
  }catch(error){
 
