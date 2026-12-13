@@ -3,470 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1d">
+<meta name="description" content="Anime details, seasons, episodes and password information on NUVIFLICKHUB.">
 <title>Anime Details | NUVIFLICKHUB</title>
-<meta name="theme-color" content="#080b12">
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#080b12;color:#f1f5f9;
- font-family:Arial,sans-serif;line-height:1.6;
-}
-header{
- background:#101522;padding:15px 5%;
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;
- border-bottom:1px solid #222b3d;
-}
-.logo{font-size:20px;font-weight:900;color:#fff;text-decoration:none}
-.logo span{color:#3b82f6}
-.back{
- color:#60a5fa;text-decoration:none;
- border:1px solid #3b82f6;padding:7px 13px;
- border-radius:8px;font-size:13px;
-}
-.container{max-width:950px;margin:25px auto;padding:0 15px}
-.status{text-align:center;color:#aab4c4;padding:35px 10px}
-.details{
- display:grid;grid-template-columns:260px 1fr;
- gap:25px;background:#111522;padding:20px;
- border:1px solid #222b3d;border-radius:14px;
-}
-
-.poster{
- width:100%;
- height:auto;
- max-height:520px;
- object-fit:contain;
- object-position:center;
- display:block;
- margin:auto;
- border-radius:10px;
- background:#151a27;
-}
-
-h1{font-size:25px;line-height:1.3;margin-bottom:12px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tag{
- background:#1b2940;color:#93c5fd;
- padding:5px 10px;border-radius:6px;font-size:12px;
-}
-.story{color:#cbd5e1;font-size:14px;margin-top:15px;white-space:pre-wrap}
-.section{
- background:#111522;border:1px solid #222b3d;
- border-radius:12px;padding:18px;margin-top:20px;
-}
-.section h2{font-size:18px;margin-bottom:12px;color:#60a5fa}
-.season{margin-top:15px;padding:12px;background:#151a27;border-radius:9px}
-.season h3{font-size:15px;margin-bottom:8px}
-.episode{
- padding:8px 10px;border-bottom:1px solid #293246;
- color:#cbd5e1;font-size:13px;
-}
-.password-box{
- background:#151a27;padding:15px;border-radius:9px;
- border:1px solid #293246;
-}
-.password-text{
- color:#60a5fa;font-weight:bold;word-break:break-all;
- margin-bottom:12px;
-}
-button{
- border:0;background:#2563eb;color:white;
- padding:11px 16px;border-radius:8px;
- font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.65;cursor:not-allowed}
-.channels{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-.channel{
- display:inline-block;text-decoration:none;
- background:#172b4b;color:#93c5fd;
- border:1px solid #2563eb;border-radius:8px;
- padding:10px 13px;font-size:12px;font-weight:bold;
-}
-.ad-slot{
- margin-top:18px;padding:12px;
- background:#151a27;border:1px solid #293246;
- border-radius:10px;text-align:center;
-}
-.ad-slot img,.ad-slot video{
- max-width:100%;width:100%;border-radius:8px;
-}
-.ad-slot iframe{width:100%;height:220px;border:0;border-radius:8px}
-.ad-slot a{color:#60a5fa;text-decoration:none}
-footer{
- text-align:center;color:#8793a8;font-size:12px;
- padding:25px 12px;margin-top:25px;
- border-top:1px solid #222b3d;
-}
-.hidden{display:none!important}
-@media(max-width:650px){
- .details{grid-template-columns:1fr}
-
-.poster{
- width:100%;
- height:auto;
- max-height:450px;
- max-width:300px;
- object-fit:contain;
- display:block;
- margin:auto;
-}
-
- h1{font-size:22px}
-}
+:root{--bg:#100d1d;--text:#f8f5ff;--muted:#b9aecb;--accent:#a855f7;--bright:#d8b4fe;--header:#171126;--surface:#1c1630;--surface2:#281d40;--border:rgba(216,180,254,.15)}
+body.netflix-theme{--bg:#080808;--text:#fff;--muted:#aaa;--accent:#e50914;--bright:#ff3340;--header:#111;--surface:#181818;--surface2:#222;--border:rgba(255,255,255,.12)}
+body.snow-theme{--bg:#091827;--text:#edf8ff;--muted:#a9c8dc;--accent:#38bdf8;--bright:#7dd3fc;--header:#10283d;--surface:#142f46;--surface2:#1b3c55;--border:rgba(125,211,252,.18)}
+body.summer-theme{--bg:#1b1009;--text:#fff2df;--muted:#d7b99a;--accent:#f97316;--bright:#fb923c;--header:#29170d;--surface:#352014;--surface2:#472817;--border:rgba(251,146,60,.18)}
+body.rain-theme{--bg:#09131c;--text:#e4f1fa;--muted:#a9c5d8;--accent:#38bdf8;--bright:#7dd3fc;--header:#101f2c;--surface:#142735;--surface2:#1b3444;--border:rgba(125,211,252,.18)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:background .3s,color .3s}a{color:inherit;text-decoration:none}button{font:inherit}
+header{height:62px;background:var(--header);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:relative;z-index:5}.logo{font-size:19px;font-weight:900;letter-spacing:.3px}.logo span{color:var(--bright)}.back{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 13px;border-radius:9px;font-weight:700;font-size:13px}
+.hero{height:310px;position:relative;background:var(--surface);overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover;opacity:.55}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 100%)}.hero-label{position:absolute;bottom:24px;left:20px;z-index:2;color:white;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.container{max-width:950px;margin:-65px auto 0;padding:0 17px 45px;position:relative;z-index:2}.main-info{display:flex;gap:19px;align-items:flex-end}.poster,.poster-placeholder{width:125px;height:180px;flex-shrink:0;border-radius:12px;border:2px solid var(--border);box-shadow:0 12px 35px #0008}.poster{object-fit:cover;background:var(--surface2)}.poster-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surface2);font-weight:900;color:var(--bright)}.heading{padding-bottom:7px;min-width:0}.heading h1{font-size:clamp(23px,5vw,34px);margin:0 0 10px;line-height:1.15;overflow-wrap:anywhere}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.meta span{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 8px}.rating{color:#fbbf24!important;font-weight:800}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:9px;background:var(--accent);color:white;font-size:12px;font-weight:800;border:1px solid var(--border);cursor:pointer}.btn.secondary{background:var(--surface2);color:var(--text)}.btn:hover{opacity:.85}.hidden{display:none!important}
+.content{margin-top:27px}.section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:15px}.section h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:8px}.section h2:before{content:"";width:4px;height:18px;background:var(--accent);border-radius:5px}.story{color:var(--muted);font-size:14px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail{background:var(--surface2);padding:12px;border-radius:9px;border:1px solid var(--border);min-width:0}.detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.detail strong{font-size:13px;overflow-wrap:anywhere;line-height:1.5}
+.season{margin-top:12px;padding:13px;background:var(--surface2);border:1px solid var(--border);border-radius:10px}.season h3{font-size:14px;margin:0 0 8px}.episode{padding:8px 2px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}.empty{color:var(--muted);font-size:13px;padding:10px 0}.password-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px}#copyBtn{width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;cursor:pointer}#copyBtn:disabled{opacity:.7;cursor:default}.password-note{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6}
+.ad-slot{margin-top:15px;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;text-align:center}.ad-slot img,.ad-slot video{display:block;max-width:100%;width:100%;border-radius:8px}.ad-slot iframe{width:100%;height:220px;border:0;border-radius:8px}.ad-slot a{color:var(--bright);font-size:12px;font-weight:bold}.loading,.error{max-width:500px;margin:90px auto;padding:25px;text-align:center;color:var(--muted);line-height:1.6}.retry{border:0;background:var(--accent);color:white;padding:11px 18px;border-radius:8px;font-weight:700}
+footer{text-align:center;padding:22px 12px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);line-height:1.7}footer a{color:var(--bright)}#themeEffects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10;display:none}body.snow-theme #themeEffects,body.summer-theme #themeEffects,body.rain-theme #themeEffects{display:block}.theme-particle{position:absolute;top:-30px;left:var(--left);animation:themeFall var(--duration) linear infinite;animation-delay:var(--delay)}body.snow-theme .theme-particle{color:white;font-size:var(--size);opacity:.6}body.summer-theme .theme-particle{color:#ff9b35;font-size:var(--size);opacity:.6}body.rain-theme .theme-particle{width:1px;height:18px;background:rgba(125,211,252,.55)}@keyframes themeFall{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(35px,110vh,0)}}
+@media(min-width:700px){.hero{height:390px}.container{padding-left:25px;padding-right:25px}.poster,.poster-placeholder{width:155px;height:220px}.details-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.main-info{align-items:flex-end;gap:13px}.poster,.poster-placeholder{width:112px;height:160px}.heading h1{font-size:22px}.meta{gap:5px}.meta span{padding:5px 6px}.hero{height:260px}}
+@media(max-width:360px){.poster,.poster-placeholder{width:96px;height:142px}.heading h1{font-size:19px}}
 </style>
 </head>
-
 <body>
-<header>
- <a class="logo" href="index.html">NUVI<span>FLICKHUB</span></a>
- <a class="back" href="anime.html">← BACK TO ANIME</a>
-</header>
-
-<main class="container">
- <div id="loading" class="status">Loading anime details...</div>
- <div id="error" class="status hidden"></div>
-
- <div id="content" class="hidden">
-  <div class="details">
-   <img id="poster" class="poster" src="" alt="Anime Poster">
-
-   <div>
-    <h1 id="title"></h1>
-    <div class="meta" id="meta"></div>
-    <p id="story" class="story"></p>
+<div id="themeEffects"></div>
+<header><a class="logo" href="index.html">NUVI<span>FLICKHUB</span></a><a class="back" href="anime.html">← Anime</a></header>
+<div id="loading" class="loading">Loading Anime Details...</div>
+<div id="error" class="error hidden"><h2>Anime Not Found</h2><p id="errorMessage">Anime details could not be loaded.</p><p style="margin-top:16px"><a class="back" href="anime.html">Back to Anime</a></p></div>
+<div id="page" class="hidden">
+ <section class="hero"><img id="backdrop" alt=""><div class="hero-label">NUVIFLICKHUB ANIME</div></section>
+ <main class="container">
+  <div class="main-info">
+   <img id="poster" class="poster hidden" alt="Anime Poster">
+   <div id="posterPlaceholder" class="poster-placeholder">NUVIFLICKHUB</div>
+   <div class="heading"><h1 id="title"></h1><div class="meta"><span id="year"></span><span id="rating" class="rating"></span><span id="genre"></span><span id="language"></span></div>
+    <div class="buttons"><a id="telegramBtn" class="btn secondary hidden" href="#" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM CHANNEL</a></div>
    </div>
   </div>
-
-  <div id="detailsAd" class="ad-slot hidden"></div>
-
-  <section class="section" id="episodesSection">
-   <h2>Seasons & Episodes</h2>
-   <div id="episodes"></div>
-  </section>
-
-  <section class="section" id="passwordSection">
-   <h2>Anime Password</h2>
-   
-<div class="password-box">
- <button id="copyBtn" type="button">START 12-SECOND COPY</button>
- <p id="copyMessage" style="font-size:12px;color:#aab4c4;margin-top:10px">
-  Password will remain hidden.
- </p>
-</div>
-
-   <div id="passwordAd" class="ad-slot hidden"></div>
-  </section>
-
-  <div class="channels">
-   <a id="moviesChannel" class="channel hidden" href="#" target="_blank" rel="noopener">JOIN OUR MOVIES CHANNEL</a>
-   <a id="animeChannel" class="channel hidden" href="#" target="_blank" rel="noopener">JOIN OUR ANIME CHANNEL</a>
+  <div class="content">
+   <section class="section"><h2>About This Anime</h2><div id="story" class="story"></div></section>
+   <section class="section"><h2>Anime Information</h2><div class="details-grid">
+    <div class="detail"><small>Release Year</small><strong id="infoYear">—</strong></div>
+    <div class="detail"><small>Rating</small><strong id="infoRating">—</strong></div>
+    <div class="detail"><small>Genre</small><strong id="infoGenre">—</strong></div>
+    <div class="detail"><small>Language</small><strong id="infoLanguage">—</strong></div>
+    <div class="detail"><small>Seasons</small><strong id="seasonCount">—</strong></div>
+   </div></section>
+   <section class="section" id="episodesSection"><h2>Seasons & Episodes</h2><div id="episodes"></div></section>
+   <section class="section hidden" id="passwordSection"><h2>Anime Password</h2><div class="password-card"><button type="button" id="copyBtn">START 12-SECOND COPY</button><p id="copyMessage" class="password-note">Password will remain hidden.</p></div><div id="passwordAd" class="ad-slot hidden"></div></section>
+   <div id="detailsAd" class="ad-slot hidden"></div>
   </div>
- </div>
-</main>
-
-<footer>
- <p>NUVIFLICKHUB — Anime Information & Password Hub</p>
- <p style="margin-top:5px">Please use official and authorized platforms.</p>
- <p style="margin-top:5px"><a href="index.html" style="color:#60a5fa">Main Website</a></p>
-</footer>
-
+ </main>
+</div>
+<footer><strong>NUVIFLICKHUB</strong><br>Anime Information & Password Hub<br><p style="max-width:650px;margin:12px auto">Please use official and authorized platforms.</p><a href="index.html">Main Website</a> · <a href="anime.html">Anime</a><br><br>© 2026 NUVIFLICKHUB. All rights reserved.</footer>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {
- getFirestore, doc, getDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-/* APNA EXISTING FIREBASE CONFIG YAHAN COPY KARO */
-const firebaseConfig = {
- apiKey: "AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",
- authDomain: "flixstream-b6d48.firebaseapp.com",
- projectId: "flixstream-b6d48",
- storageBucket: "flixstream-b6d48.firebasestorage.app",
- messagingSenderId: "161127372124",
- appId: "1:161127372124:web:5c91328cf68bd2b8021d99"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-function showError(message){
- $("loading").classList.add("hidden");
- $("error").textContent = message;
- $("error").classList.remove("hidden");
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,doc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyA6Boo_uo8Ttw9GXd0GB16f6VTucF0s904",authDomain:"flixstream-b6d48.firebaseapp.com",projectId:"flixstream-b6d48",storageBucket:"flixstream-b6d48.firebasestorage.app",messagingSenderId:"161127372124",appId:"1:161127372124:web:5c91328cf68bd2b8021d99"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);const $=id=>document.getElementById(id);
+function safeHttps(value){if(typeof value!=="string")return "";try{const u=new URL(value.trim());return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}}
+function setText(id,value,fallback="—"){const el=$(id);if(el)el.textContent=value===undefined||value===null||value===""?fallback:String(value)}
+function showError(message){$("loading").classList.add("hidden");$("page").classList.add("hidden");$("errorMessage").textContent=message;$("error").classList.remove("hidden")}
+function renderEpisodes(raw){const box=$("episodes");box.replaceChildren();let seasons=raw;
+ if(typeof seasons==="string"){const value=seasons.trim();if(!value){seasons=[]}else{try{seasons=JSON.parse(value)}catch{seasons=[{name:"Episodes",episodes:value.split(/\r?\n/).filter(Boolean)}]}}}
+ if(!Array.isArray(seasons)){if(seasons&&typeof seasons==="object"){seasons=Array.isArray(seasons.seasons)?seasons.seasons:[seasons]}else seasons=[]}
+ if(!seasons.length){const p=document.createElement("p");p.className="empty";p.textContent="Season and episode information not available.";box.appendChild(p);$("seasonCount").textContent="—";return}
+ $("seasonCount").textContent=String(seasons.length);
+ seasons.forEach((season,index)=>{const wrap=document.createElement("div");wrap.className="season";const h=document.createElement("h3");h.textContent=season.name||season.title||("Season "+(season.number||index+1));wrap.appendChild(h);let eps=Array.isArray(season.episodes)?season.episodes:[];if(!eps.length){const p=document.createElement("div");p.className="episode";p.textContent="Episode information not available.";wrap.appendChild(p)}eps.forEach((ep,i)=>{const item=document.createElement("div");item.className="episode";if(typeof ep==="string")item.textContent=ep;else{const n=ep.number||i+1;const name=ep.title||ep.name||"";item.textContent="Episode "+n+(name?" — "+name:"")}wrap.appendChild(item)});box.appendChild(wrap)})
 }
-
-function safeImageUrl(value){
- try{
-  const u = new URL(value);
-  if(u.protocol !== "https:") return "";
-  if(u.username || u.password) return "";
-  return u.href;
- }catch{
-  return "";
- }
-}
-
-function addMeta(label,value){
- if(value === undefined || value === null || value === "") return;
- const span = document.createElement("span");
- span.className = "tag";
- span.textContent = label + ": " + value;
- $("meta").appendChild(span);
-}
-
-function renderEpisodes(seasons){
- const box = $("episodes");
- box.innerHTML = "";
-
- if(!Array.isArray(seasons) || !seasons.length){
-  box.textContent = "Season and episode information not available.";
-  return;
- }
-
- seasons.forEach((season,index)=>{
-  const wrap = document.createElement("div");
-  wrap.className = "season";
-
-  const heading = document.createElement("h3");
-  heading.textContent = season.name || season.title || ("Season " + (season.number || index+1));
-  wrap.appendChild(heading);
-
-  const episodes = Array.isArray(season.episodes) ? season.episodes : [];
-
-  if(!episodes.length){
-   const empty = document.createElement("div");
-   empty.className = "episode";
-   empty.textContent = "Episode information not available.";
-   wrap.appendChild(empty);
-  }
-
-  episodes.forEach((ep,i)=>{
-   const item = document.createElement("div");
-   item.className = "episode";
-
-   if(typeof ep === "string"){
-    item.textContent = ep;
-   }else{
-    const number = ep.number || i+1;
-    const name = ep.title || ep.name || "";
-    item.textContent = "Episode " + number + (name ? " — " + name : "");
-   }
-
-   wrap.appendChild(item);
-  });
-
-  box.appendChild(wrap);
- });
-}
-
-function renderAd(elementId,ad){
- const box = $(elementId);
- if(!ad || ad.enabled !== true || !ad.mediaUrl) return;
-
- const url = safeImageUrl(ad.mediaUrl);
- if(!url) return;
-
- const type = String(ad.type || "image").toLowerCase();
- let media;
-
- if(type === "image"){
-  media = document.createElement("img");
-  media.src = url;
-  media.alt = "Advertisement";
- }else if(type === "video"){
-  media = document.createElement("video");
-  media.src = url;
-  media.controls = true;
-  media.playsInline = true;
- }else if(type === "youtube"){
-  try{
-   const u = new URL(ad.mediaUrl);
-   let videoId = "";
-
-   if(u.hostname === "youtu.be"){
-    videoId = u.pathname.slice(1);
-   }else if(["youtube.com","www.youtube.com","m.youtube.com"].includes(u.hostname)){
-    videoId = u.searchParams.get("v") || "";
-    if(u.pathname.startsWith("/embed/")) videoId = u.pathname.split("/")[2] || "";
-   }
-
-   if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
-
-   media = document.createElement("iframe");
-   media.src = "https://www.youtube-nocookie.com/embed/" + videoId;
-   media.allowFullscreen = true;
-   media.title = "Advertisement";
-  }catch{return}
- }else{
-  return;
- }
-
- box.appendChild(media);
-
- if(ad.destinationUrl){
-  const destination = safeImageUrl(ad.destinationUrl);
-  if(destination){
-   const link = document.createElement("a");
-   link.href = destination;
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-   link.textContent = "VISIT";
-   link.style.display = "block";
-   link.style.marginTop = "10px";
-   box.appendChild(link);
-  }
- }
-
- box.classList.remove("hidden");
-}
-
-
-let animePassword = "";
-let countdownTimer = null;
-
-async function copyPassword(){
-
- if(!animePassword) return;
-
- const btn = $("copyBtn");
- const message = $("copyMessage");
-
- if(btn.disabled) return;
-
- let seconds = 12;
- btn.disabled = true;
- btn.textContent = "COPYING IN " + seconds + "s";
- message.textContent = "Please wait. Password is hidden.";
-
- countdownTimer = setInterval(async ()=>{
-
-  seconds--;
-
-  if(seconds > 0){
-   btn.textContent = "COPYING IN " + seconds + "s";
-   return;
-  }
-
-  clearInterval(countdownTimer);
-
-  try{
-   await navigator.clipboard.writeText(animePassword);
-
-   btn.textContent = "PASSWORD COPIED!";
-   message.textContent = "Password copied successfully.";
-
-  }catch(error){
-
-   btn.disabled = false;
-   btn.textContent = "TRY COPY AGAIN";
-   message.textContent =
-    "Browser blocked automatic copying. Tap the button to try again.";
-
-  }
-
- },1000);
-}
-
+function renderAd(id,ad){const box=$(id);box.replaceChildren();box.classList.add("hidden");if(!ad||ad.enabled!==true||!ad.mediaUrl)return;const url=safeHttps(ad.mediaUrl);if(!url)return;const type=String(ad.type||"image").toLowerCase();let media;
+ if(type==="image"){media=document.createElement("img");media.src=url;media.alt="Advertisement";media.loading="lazy"}
+ else if(type==="video"){media=document.createElement("video");media.src=url;media.controls=true;media.playsInline=true}
+ else if(type==="youtube"){try{const u=new URL(url);let idValue="";if(u.hostname==="youtu.be")idValue=u.pathname.slice(1);else if(["youtube.com","www.youtube.com","m.youtube.com"].includes(u.hostname)){idValue=u.searchParams.get("v")||"";if(u.pathname.startsWith("/embed/"))idValue=u.pathname.split("/")[2]||""}if(!/^[a-zA-Z0-9_-]{11}$/.test(idValue))return;media=document.createElement("iframe");media.src="https://www.youtube-nocookie.com/embed/"+idValue;media.allowFullscreen=true;media.title="Advertisement"}catch{return}}
+ else return;box.appendChild(media);if(ad.destinationUrl){const dest=safeHttps(ad.destinationUrl);if(dest){const a=document.createElement("a");a.href=dest;a.target="_blank";a.rel="noopener noreferrer";a.textContent="VISIT";a.style.display="block";a.style.marginTop="10px";box.appendChild(a)}}box.classList.remove("hidden")}
+let animePassword="",countdownTimer=null;
+async function copyPassword(){if(!animePassword||$("copyBtn").disabled)return;const btn=$("copyBtn"),message=$("copyMessage");let seconds=12;btn.disabled=true;btn.textContent="COPYING IN "+seconds+"s";message.textContent="Please wait. Password is hidden.";countdownTimer=setInterval(async()=>{seconds--;if(seconds>0){btn.textContent="COPYING IN "+seconds+"s";return}clearInterval(countdownTimer);countdownTimer=null;try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(animePassword);btn.textContent="PASSWORD COPIED!";message.textContent="Password copied successfully.";setTimeout(()=>{btn.disabled=false;btn.textContent="COPY PASSWORD"},1800)}catch(error){btn.disabled=false;btn.textContent="TRY COPY AGAIN";message.textContent="Browser blocked automatic copying. Tap the button to try again."}},1000)}
 $("copyBtn").addEventListener("click",copyPassword);
-
-async function loadAnime(){
- const animeId = new URLSearchParams(location.search).get("anime");
-
- if(!animeId){
-  showError("Anime ID missing. Please return to the Anime page.");
-  return;
- }
-
- try{
-  const snap = await getDoc(doc(db,"anime",animeId));
-
-  if(!snap.exists()){
-   showError("Anime not found.");
-   return;
-  }
-
-  const data = snap.data();
-
-  $("title").textContent = data.title || data.name || "Anime Details";
-  $("story").textContent = data.story || "Story information not available.";
-
-  const posterUrl = safeImageUrl(data.posterUrl || data.poster || "");
-  if(posterUrl){
-   $("poster").src = posterUrl;
-  }else{
-   $("poster").classList.add("hidden");
-  }
-
-  addMeta("Rating",data.rating);
-  addMeta("Year",data.year);
-  addMeta("Genre",data.genre);
-  addMeta("Language",data.language);
-
-  renderEpisodes(data.episodesInfo || "");
-  animePassword = String(data.password || "");
-
-    if(!animePassword){
-   $("passwordSection").classList.add("hidden");
-  }else{
-   $("copyBtn").disabled = false;
-   $("copyBtn").textContent = "COPY PASSWORD";
-  $("copyMessage").textContent = "";
-  }
-
-  $("loading").classList.add("hidden");
-  $("content").classList.remove("hidden");
-
-  loadAnimeSettings();
-  loadAnimeAds();
-
- }catch(error){
-  console.error(error);
-  showError("Unable to load anime. Please check your internet connection.");
- }
-}
-
-async function loadAnimeSettings(){
- try{
-  const snap = await getDoc(doc(db,"siteSettings","animeSettings"));
-  if(!snap.exists()) return;
-
-  const settings = snap.data();
-
-  if(settings.moviesChannelUrl){
-   $("moviesChannel").href = settings.moviesChannelUrl;
-   $("moviesChannel").classList.remove("hidden");
-  }
-
-  if(settings.animeChannelUrl){
-   $("animeChannel").href = settings.animeChannelUrl;
-   $("animeChannel").classList.remove("hidden");
-  }
- }catch(error){
-  console.error("Anime settings error:",error);
- }
-}
-
-async function loadAnimeAds(){
- try{
-  const snap = await getDoc(doc(db,"siteSettings","animeAds"));
-  if(!snap.exists()) return;
-
-  const ads = snap.data();
-  renderAd("detailsAd",ads.details);
-  renderAd("passwordAd",ads.password);
- }catch(error){
-  console.error("Anime ads error:",error);
- }
-}
-
+function setPoster(poster,backdrop){const posterEl=$("poster"),placeholder=$("posterPlaceholder"),backdropEl=$("backdrop");if(poster){posterEl.src=poster;posterEl.classList.remove("hidden");placeholder.classList.add("hidden");posterEl.onerror=()=>{posterEl.classList.add("hidden");placeholder.classList.remove("hidden")}}else{posterEl.classList.add("hidden");placeholder.classList.remove("hidden")}const bg=backdrop||poster;if(bg){backdropEl.src=bg;backdropEl.onerror=()=>{backdropEl.style.display="none"}}else backdropEl.style.display="none"}
+function showAnime(data){const title=data.title||data.name||"Anime Details";document.title=title+" | NUVIFLICKHUB";setText("title",title,"Anime Details");setText("year",data.year,"Year N/A");setText("rating",data.rating?"★ "+data.rating:"Rating N/A");setText("genre",data.genre,"Genre N/A");setText("language",data.language,"Language N/A");setText("infoYear",data.year);setText("infoRating",data.rating);setText("infoGenre",data.genre);setText("infoLanguage",data.language);setText("story",data.story,"Story information not available.");const poster=safeHttps(data.posterUrl||data.poster||"");const backdrop=safeHttps(data.backdropUrl||data.backdrop||"");setPoster(poster,backdrop);renderEpisodes(data.episodesInfo||data.seasons||data.episodes||[]);animePassword=String(data.password||"").trim();if(animePassword){$("passwordSection").classList.remove("hidden");$("copyBtn").disabled=false;$("copyBtn").textContent="START 12-SECOND COPY";$("copyMessage").textContent="Password will remain hidden."}else{$("passwordSection").classList.add("hidden")}}
+async function loadAnime(){const animeId=new URLSearchParams(location.search).get("anime");if(!animeId){showError("Anime ID missing. Please return to the Anime page.");return}try{const snap=await getDoc(doc(db,"anime",animeId));if(!snap.exists()){showError("Anime not found.");return}showAnime(snap.data());$("loading").classList.add("hidden");$("error").classList.add("hidden");$("page").classList.remove("hidden");loadAnimeAds()}catch(error){console.error("Anime load error:",error);showError("Unable to load anime. Please check your internet connection.")}}
+async function loadAnimeAds(){try{const snap=await getDoc(doc(db,"siteSettings","animeAds"));if(!snap.exists())return;const ads=snap.data();renderAd("detailsAd",ads.details);renderAd("passwordAd",ads.password)}catch(error){console.error("Anime ads error:",error)}}
+/* Same Admin-controlled Telegram destination used by Movie View: moviesChannelUrl in siteSettings/animeSettings. */
+onSnapshot(doc(db,"siteSettings","animeSettings"),snapshot=>{const settings=snapshot.exists()?snapshot.data():{};const value=String(settings.moviesChannelUrl||"").trim();let telegramUrl="";try{const u=new URL(value);if(u.protocol==="https:"&&["t.me","www.t.me","telegram.me","www.telegram.me"].includes(u.hostname)&&!u.username&&!u.password)telegramUrl=u.href}catch{}const btn=$("telegramBtn");btn.href=telegramUrl||"#";btn.classList.toggle("hidden",!telegramUrl)},error=>{console.error("Telegram link error:",error);$("telegramBtn").classList.add("hidden")});
+const themeMap={default:"kdrama",auto:"kdrama",kdrama:"kdrama",netflix:"netflix",snow:"snow",winter:"snow",christmas:"snow",summer:"summer",diwali:"summer",holi:"summer",rain:"rain"};
+function createThemeEffects(theme){const box=$("themeEffects");box.replaceChildren();if(!["snow","summer","rain"].includes(theme))return;const count=theme==="rain"?65:35;for(let i=0;i<count;i++){const p=document.createElement("span");p.className="theme-particle";p.style.setProperty("--left",Math.random()*100+"%");p.style.setProperty("--duration",(5+Math.random()*9)+"s");p.style.setProperty("--delay",(-Math.random()*12)+"s");p.style.setProperty("--size",(8+Math.random()*12)+"px");p.textContent=theme==="snow"?"❄":"";box.appendChild(p)}}
+function applyTheme(raw){const theme=themeMap[String(raw||"default").toLowerCase()]||"kdrama";document.body.classList.remove("kdrama-theme","netflix-theme","snow-theme","summer-theme","rain-theme");document.body.classList.add(theme+"-theme");const colors={kdrama:"#100d1d",netflix:"#080808",snow:"#091827",summer:"#1b1009",rain:"#09131c"};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",colors[theme]||colors.kdrama);createThemeEffects(theme)}
+onSnapshot(doc(db,"siteSettings","theme"),snapshot=>{const settings=snapshot.exists()?snapshot.data():{};applyTheme(settings.theme||"default")},error=>{console.error("Theme sync error:",error);applyTheme("default")});
 loadAnime();
 </script>
-
- <script data-cfasync="false" src="https://bancadeltempoidea.org/14/3bf5a4be90110b864cf543ebf65037d4"></script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/14/3bf5a4be90110b864cf543ebf65037d4"></script>
 </body>
-  </html>
-  
+</html>
