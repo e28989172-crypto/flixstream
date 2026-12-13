@@ -616,8 +616,6 @@ async function loadAnime(){
 
 }
 
-
-
 /* RENDER ANIME */
 
 function renderAnime(records){
@@ -664,54 +662,38 @@ function renderAnime(records){
   const year=document.createElement("span");
   year.className="anime-year";
   year.textContent=item.year || "Year N/A";
+  meta.appendChild(year);
 
-  meta.appendChild(year); 
+  // GENRE BADGES
+  const genreValues=[
+   item.genre,
+   item.category,
+   item.tags
+  ].flatMap(value=>{
+   if(Array.isArray(value)) return value;
+   if(typeof value==="string") return value.split(/[,|;/]+/);
+   return [];
+  }).map(value=>String(value).trim()).filter(Boolean);
+
+  const uniqueGenres=[...new Set(genreValues)];
+
+  uniqueGenres.forEach(genre=>{
+   const badge=document.createElement("span");
+   badge.className="genre-badge";
+   badge.textContent=genre;
+   meta.appendChild(badge);
+  });
+
+  const rating=document.createElement("div");
+  rating.className="rating";
+  rating.textContent="★ "+(item.rating || "N/A");
+
+  info.append(title,meta,rating);
 
   // ADD CARD TO GRID
   card.append(posterLink,info);
   grid.appendChild(card);
 
- });
-}
-
-// GENRE BADGES
-const genreValues = [
- item.genre,
- item.category,
- item.tags
-].flatMap(value => {
-
- if(Array.isArray(value)){
-  return value;
- }
-
- if(typeof value === "string"){
-  return value.split(/[,|;/]+/);
- }
-
- return [];
-
-}).map(value => String(value).trim())
- .filter(Boolean);
-
-const uniqueGenres = [...new Set(genreValues)];
-
-uniqueGenres.forEach(genre => {
-
- const badge=document.createElement("span");
- badge.className="genre-badge";
- badge.textContent=genre;
-
- meta.appendChild(badge);
-
-});
-
-const rating=document.createElement("div");
-rating.className="rating";
-rating.textContent="★ "+(item.rating || "N/A");
-
-info.append(title,meta,rating);
-  
  });
 }
 
