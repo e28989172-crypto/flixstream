@@ -112,39 +112,38 @@ header{
  background:var(--surface2);border:1px solid var(--border);
  border-radius:6px;padding:6px 8px;
 }
- .telegram-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  margin-top:12px;
-  padding:10px 14px;
-  border-radius:9px;
-  background:var(--accent);
-  color:#fff;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.3px;
-  border:1px solid var(--border);
-  text-decoration:none;
- }
- .password-copy-wrap{
-  margin-top:16px;
+.telegram-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ margin-top:12px;
+ padding:10px 14px;
+ border-radius:9px;
+ background:var(--accent);
+ color:#fff;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.3px;
+ border:1px solid var(--border);
+ text-decoration:none;
 }
-
-#copyPasswordBtn{
-  padding:10px 18px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:var(--accent);
-  color:#fff;
-  font-size:13px;
-  font-weight:800;
-  cursor:pointer;
+.multi-download-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ margin-top:12px;
+ padding:11px 16px;
+ border-radius:9px;
+ background:#16a34a;
+ color:#fff;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:.4px;
+ border:1px solid rgba(255,255,255,.15);
+ text-decoration:none;
 }
-
-#copyPasswordBtn:disabled{
-  opacity:.7;
-  cursor:default;
+.multi-download-btn:hover{
+ background:#15803d;
 }
 .rating{color:#fbbf24!important;font-weight:800}
 
@@ -272,19 +271,25 @@ body.rain-theme .theme-particle{
      <span id="rating" class="rating"></span>
      <span id="language"></span>
     </div>
+
     <a
-  id="telegramBtn"
-  class="telegram-btn"
-  href="#"
-  target="_blank"
-  rel="noopener noreferrer"
-  style="display:none"
->
-  JOIN TELEGRAM CHANNEL
-    </a>
-   <div class="password-copy-wrap" id="passwordCopyWrap" style="display:none">
- <button type="button" id="copyPasswordBtn">COPY HERE</button>
-   </div> 
+     id="telegramBtn"
+     class="telegram-btn"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display:none"
+    >JOIN TELEGRAM CHANNEL</a>
+
+    <a
+     id="multiDownloadBtn"
+     class="multi-download-btn"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display:none"
+    >⬇ MULTI DOWNLOAD</a>
+
    </div>
   </div>
 
@@ -323,7 +328,7 @@ body.rain-theme .theme-particle{
      </div>
     </div>
    </section>
-   
+
    <section class="section" id="castSection">
     <h2>Cast</h2>
     <div id="cast" class="cast"></div>
@@ -377,22 +382,32 @@ function safeImageUrl(value){
  }catch{return "";}
 }
 
+function safeDownloadUrl(value){
+ if(typeof value!=="string")return "";
+
+ try{
+  const url=new URL(value.trim());
+
+  if(
+   !["https:","http:"].includes(url.protocol) ||
+   url.username ||
+   url.password
+  )return "";
+
+  return url.href;
+ }catch{
+  return "";
+ }
+}
+
 function setText(id,value,fallback="—"){
  $(id).textContent=
   value===undefined||value===null||value===""
    ?fallback:String(value);
 }
-let currentDramaPassword = "";
+
 function renderDrama(data){
- currentDramaPassword = typeof data.downloadPassword === "string"
-  ? data.downloadPassword.trim()
-  : "";
 
-$("passwordCopyWrap").style.display =
-  currentDramaPassword ? "block" : "none";
-
-$("copyPasswordBtn").textContent = "COPY HERE";
-$("copyPasswordBtn").disabled = false;
  const poster=safeImageUrl(data.poster);
  const backdrop=safeImageUrl(data.backdrop)||poster;
 
@@ -406,21 +421,33 @@ $("copyPasswordBtn").disabled = false;
  setText("year",data.year);
  setText("rating",data.rating ? "★ "+data.rating : "Rating N/A");
  setText("language",data.language);
- const telegramBtn = $("telegramBtn");
-let telegramUrl = "";
 
-try {
-  const url = new URL(data.telegramLink || "");
-  if (
-    url.protocol === "https:" &&
-    ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname)
-  ) {
-    telegramUrl = url.href;
+ /* DRAMA TELEGRAM LINK */
+ const telegramBtn=$("telegramBtn");
+ let telegramUrl="";
+
+ try{
+  const url=new URL(data.telegramLink||"");
+
+  if(
+   url.protocol==="https:" &&
+   ["t.me","www.t.me","telegram.me","www.telegram.me"].includes(url.hostname)
+  ){
+   telegramUrl=url.href;
   }
-} catch {}
+ }catch{}
 
-telegramBtn.href = telegramUrl || "#";
-telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
+ telegramBtn.href=telegramUrl||"#";
+ telegramBtn.style.display=telegramUrl?"inline-flex":"none";
+
+ /* MULTI DOWNLOAD LINK */
+ const multiDownloadBtn=$("multiDownloadBtn");
+ const multiDownloadUrl=safeDownloadUrl(data.multiDownload||"");
+
+ multiDownloadBtn.href=multiDownloadUrl||"#";
+ multiDownloadBtn.style.display=
+  multiDownloadUrl?"inline-flex":"none";
+
  setText("story",data.story,"Story information coming soon.");
  setText("genre",data.genre);
  setText("infoYear",data.year);
@@ -431,7 +458,8 @@ telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
 
  const cast=data.cast;
  $("castSection").style.display=
-  cast && String(cast).trim() ? "block":"none";
+  cast && String(cast).trim()?"block":"none";
+
  setText("cast",cast,"");
 
  document.title=
@@ -441,56 +469,7 @@ telegramBtn.style.display = telegramUrl ? "inline-flex" : "none";
  $("error").style.display="none";
  $("page").style.display="block";
 }
-let copyTimer = null;
 
-$("copyPasswordBtn").addEventListener("click", async () => {
-  if (!currentDramaPassword) return;
-
-  const button = $("copyPasswordBtn");
-  if (button.disabled) return;
-
-  let remaining = 6;
-  button.disabled = true;
-  button.textContent = "WAIT " + remaining;
-
-  if (copyTimer) clearInterval(copyTimer);
-
-  copyTimer = setInterval(async () => {
-    remaining--;
-
-    if (remaining > 0) {
-      button.textContent = "WAIT " + remaining;
-      return;
-    }
-
-    clearInterval(copyTimer);
-    copyTimer = null;
-    button.textContent = "COPYING...";
-
-    try {
-      await navigator.clipboard.writeText(currentDramaPassword);
-      button.textContent = "COPIED!";
-    } catch (error) {
-      const textarea = document.createElement("textarea");
-      textarea.value = currentDramaPassword;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      const copied = document.execCommand("copy");
-      textarea.remove();
-
-      button.textContent = copied ? "COPIED!" : "COPY FAILED";
-    }
-
-    setTimeout(() => {
-      button.textContent = "COPY HERE";
-      button.disabled = false;
-    }, 1200);
-
-  }, 1000);
-});
 function showError(message){
  $("loading").style.display="none";
  $("page").style.display="none";
@@ -583,36 +562,37 @@ onSnapshot(doc(db,"siteSettings","theme"),snap=>{
  console.error("Theme sync error:",error);
  applyTheme("default");
 });
+
 /* PERMANENT MOVIES TELEGRAM BUTTON */
 onSnapshot(
-  doc(db, "siteSettings", "animeSettings"),
-  snap => {
-    const btn = $("telegramBtn");
-    const settings = snap.exists() ? snap.data() : {};
-    const value = String(settings.moviesChannelUrl || "").trim();
+ doc(db,"siteSettings","animeSettings"),
+ snap=>{
+  const btn=$("telegramBtn");
+  const settings=snap.exists()?snap.data():{};
+  const value=String(settings.moviesChannelUrl||"").trim();
 
-    let telegramUrl = "";
+  let telegramUrl="";
 
-    try {
-      const url = new URL(value);
+  try{
+   const url=new URL(value);
 
-      if (
-        url.protocol === "https:" &&
-        ["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(url.hostname) &&
-        !url.username &&
-        !url.password
-      ) {
-        telegramUrl = url.href;
-      }
-    } catch {}
+   if(
+    url.protocol==="https:" &&
+    ["t.me","www.t.me","telegram.me","www.telegram.me"].includes(url.hostname) &&
+    !url.username &&
+    !url.password
+   ){
+    telegramUrl=url.href;
+   }
+  }catch{}
 
-    btn.href = telegramUrl || "#";
-    btn.style.display = telegramUrl ? "inline-flex" : "none";
-  },
-  error => {
-    console.error("Telegram link sync error:", error);
-    $("telegramBtn").style.display = "none";
-  }
+  btn.href=telegramUrl||"#";
+  btn.style.display=telegramUrl?"inline-flex":"none";
+ },
+ error=>{
+  console.error("Telegram link sync error:",error);
+  $("telegramBtn").style.display="none";
+ }
 );
 </script>
 </body>
