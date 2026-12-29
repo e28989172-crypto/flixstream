@@ -281,6 +281,9 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
   <label>Seasons & Episodes Information</label>
   <textarea id="animeEpisodes" placeholder="Season 1 - 12 Episodes&#10;Season 2 - 24 Episodes"></textarea>
 
+  <label>Multi Download Link</label>
+  <input id="animeMultiDownload" type="url" placeholder="Paste anime multi download link">
+
   <label>Anime Password</label>
   <input id="animePassword" type="text" placeholder="Enter this anime's password">
 
@@ -344,6 +347,13 @@ hr{border:0;border-top:1px solid #293d42;margin:20px 0}
 
   <label>Cast</label>
   <textarea id="kdramaCast" placeholder="Actor 1, Actor 2, Actor 3"></textarea>
+ <label>Multi Download Link</label>
+<input
+  id="kdramaMultiDownload"
+  type="url"
+  placeholder="Paste K-Drama multi download link"
+>
+
  <label>Download Password</label>
 <input
   id="kdramaPassword"
@@ -2057,6 +2067,7 @@ function clearAnimeForm() {
     "animeLanguage",
     "animeStory",
     "animeEpisodes",
+    "animeMultiDownload",
     "animePassword"
   ].forEach(id => {
     document.getElementById(id).value = "";
@@ -2077,6 +2088,7 @@ function clearAnimeForm() {
   const language = document.getElementById("animeLanguage").value.trim();
   const story = document.getElementById("animeStory").value.trim();
   const episodesInfo = document.getElementById("animeEpisodes").value.trim();
+  const multiDownload = document.getElementById("animeMultiDownload").value.trim();
   const password = document.getElementById("animePassword").value.trim();
 
   if (!title || !password) {
@@ -2110,6 +2122,7 @@ function clearAnimeForm() {
     language,
     story,
     episodesInfo,
+    multiDownload: validUrl(multiDownload),
     password,
     updatedAt: serverTimestamp()
   };
@@ -2170,6 +2183,7 @@ document.getElementById("animeList").addEventListener("click", async event => {
     document.getElementById("animeLanguage").value = item.language || "";
     document.getElementById("animeStory").value = item.story || "";
     document.getElementById("animeEpisodes").value = item.episodesInfo || "";
+    document.getElementById("animeMultiDownload").value = item.multiDownload || "";
     document.getElementById("animePassword").value = item.password || "";
 
     document.getElementById("saveAnimeBtn").textContent = "Update Anime";
@@ -2416,7 +2430,7 @@ function clearKdramaForm(){
     "kdramaYear","kdramaGenre","kdramaRating",
     "kdramaLanguage","kdramaStory","kdramaSeasons",
     "kdramaEpisodes","kdramaCast",
-"kdramaPassword","kdramaTelegram"
+"kdramaMultiDownload","kdramaPassword","kdramaTelegram"
   ].forEach(id => $(id).value = "");
 
   $("kdramaStatus").value = "Ongoing";
@@ -2518,6 +2532,7 @@ async function saveKdrama(){
     seasons:Number($("kdramaSeasons").value) || 0,
     episodes:Number($("kdramaEpisodes").value) || 0,
     status,
+    multiDownload:validUrl($("kdramaMultiDownload").value.trim()),
     downloadPassword:$("kdramaPassword").value.trim(),
 telegramLink:$("kdramaTelegram").value.trim(),
     isFeatured:$("kdramaFeatured").checked,
@@ -2584,6 +2599,7 @@ async function editKdrama(id){
     $("kdramaEpisodes").value = data.episodes || "";
     $("kdramaStatus").value = data.status || "Ongoing";
     $("kdramaCast").value = data.cast || "";
+    $("kdramaMultiDownload").value = data.multiDownload || "";
    $("kdramaPassword").value = data.downloadPassword || "";
 $("kdramaTelegram").value = data.telegramLink || "";
 
