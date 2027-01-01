@@ -1041,6 +1041,37 @@ isFeatured:$("isFeatured").checked,
  }
 });
 
+async function deleteMovie(id) {
+  if (!isAdmin(auth.currentUser)) {
+    message("message", "Admin login required.", "error");
+    return;
+  }
+
+  const movie = allMovies.find(m => m.id === id);
+
+  if (!movie) {
+    message("message", "Movie not found. Refresh the list.", "error");
+    return;
+  }
+
+  if (!confirm(`Delete "${movie.title || movie.name || id}" permanently?`)) {
+    return;
+  }
+
+  try {
+    await deleteDoc(doc(db, "movies", id));
+
+    if (editingId === id) {
+      clearForm();
+    }
+
+    message("message", "Movie deleted successfully!");
+    await loadMovies();
+
+  } catch (error) {
+    message("message", "Movie delete failed: " + error.message, "error");
+  }
+}
 
 async function loadMovies(){
  const list=$("movieList");
